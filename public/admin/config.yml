@@ -5,7 +5,8 @@ backend:
   name: git-gateway
   branch: main
 
-# Yayına alırken kendi alan adınızla değiştirin.
+# Domain yokken Netlify'in verdiği ücretsiz adresi kullanın.
+# Kendi domain'inizi bağladığınızda burayı da değiştirin.
 site_url: https://lotax-tools.netlify.app
 
 media_folder: public/uploads

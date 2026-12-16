@@ -90,6 +90,26 @@ Tüm kodlar `src/styles/global.css` içindeki `@theme` bloğunda.
 
 Repo'lar klonlanmadı; sadece gerekli desenler alındı. `lucide-react`, Node SSR uyumu için `0.577.0` sürümüne sabitlendi. CMS için `decap-cms` CDN'den yüklenir, ek dependency yok.
 
+## Sıfırdan yayına alma (domain yokken)
+
+Domain gerekmez; Netlify ücretsiz `<site-adiniz>.netlify.app` adresi verir. Sonradan kendi domain'inizi bağlarsınız.
+
+1. **GitHub**: yeni repo oluşturun (adı örn. `lotax-tools`). Boş repo açın; README/LICENSE eklemeyin.
+2. **Yerel repo hazır** (şu an `main` dalında ilk commit atıldı). Kullanıcı adınızı güncelleyip push edin:
+   ```bash
+   git config user.name "Adınız"
+   git config user.email "mail@ornek.com"
+   git remote add origin https://github.com/KULLANICI/lotax-tools.git
+   git push -u origin main
+   ```
+3. **Netlify**: *Add new site → Import an existing repository → GitHub* → repo'yu seçin. `netlify.toml` build ayarlarını otomatik okur (`npm run build` → `dist`). **Deploy site**'e basın.
+4. **Site adı**: *Site configuration → Change site name* → örn. `lotax-tools`. Adresiniz `https://lotax-tools.netlify.app` olur.
+5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. Ardından `public/admin/config.yml` içindeki `site_url` değerini bu adresle değiştirip push edin.
+6. **Supabase**: proje oluşturun → `supabase/schema.sql` çalıştırın → URL ve anon key'i **Netlify → Site configuration → Environment variables** ekranına ekleyin → *Trigger deploy*. (Yerelde `.env` dosyası kullanılır, Netlify'da UI'dan girilir.)
+7. Site: `https://lotax-tools.netlify.app` · Panel: `https://lotax-tools.netlify.app/admin/index.html`
+
+Domain hazır olduğunda Netlify → *Domain management → Add custom domain* ve `config.yml` içindeki `site_url` değerini yeni domainle değiştirin.
+
 ## Çalıştırma
 
 ```bash
