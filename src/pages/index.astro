@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Header } from "../components/blocks/header";
+import { Hero } from "../components/blocks/hero";
+import { BrandStrip } from "../components/blocks/brand-strip";
+import { Categories } from "../components/blocks/categories";
+import { Campaign } from "../components/blocks/campaign";
+import { Catalog } from "../components/blocks/catalog";
+import { Trust } from "../components/blocks/trust";
+import { CartDrawer } from "../components/blocks/cart-drawer";
+import { Footer } from "../components/blocks/footer";
+---
+
+<Layout>
+  <Header client:load />
+  <CartDrawer client:load />
+  <main>
+    <Hero />
+    <BrandStrip />
+    <Categories client:visible />
+    <Campaign client:visible />
+    <Catalog client:visible />
+    <Trust />
+  </main>
+  <Footer />
+</Layout>

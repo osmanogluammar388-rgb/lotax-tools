@@ -1,0 +1,9 @@
+{
+  "announcement": "1.500 TL üzeri ücretsiz kargo · Türkiye geneli hızlı teslimat",
+  "freeShippingLimit": 1500,
+  "giftLimit": 2500,
+  "campaignTitle": "Sepette ekstra",
+  "campaignAccent": "%10 indirim",
+  "campaignText": "Tüm elektrikli aletlerde geçerli. İndirimli ürünlerin üzerine uygulanır, stoklarla sınırlıdır.",
+  "featuredCode": "LOTAX10"
+}

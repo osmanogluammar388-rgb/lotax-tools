@@ -1,0 +1,124 @@
+# Decap CMS yapılandırması
+# Varsayılan olarak Netlify Identity + Git Gateway kullanır.
+# Başka bir hosting kullanıyorsanız backend bölümünü README'deki alternatiflerle değiştirin.
+backend:
+  name: git-gateway
+  branch: main
+
+# Yayına alırken kendi alan adınızla değiştirin.
+site_url: https://lotax-tools.netlify.app
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: "urunler"
+    label: "Ürünler"
+    label_singular: "Ürün"
+    description: "Ürün adı, fiyat, stok ve rozetleri buradan düzenleyin. Kaydedince site yeniden derlenir."
+    files:
+      - label: "Ürün Kataloğu"
+        name: "products"
+        file: "src/content/products.json"
+        format: json
+        fields:
+          - label: "Ürünler"
+            name: "products"
+            widget: list
+            summary: "{{fields.brand}} — {{fields.name}}"
+            fields:
+              - { label: "ID", name: "id", widget: number, value_type: int, min: 1 }
+              - { label: "Marka", name: "brand", widget: string }
+              - { label: "Ürün adı", name: "name", widget: string }
+              - label: "Kategori"
+                name: "category"
+                widget: select
+                options:
+                  - { label: "Elektrikli Aletler", value: "elektrikli" }
+                  - { label: "El Aletleri", value: "el" }
+                  - { label: "Bağlantı & Sabitleme", value: "baglanti" }
+                  - { label: "Boya & Kimyasal", value: "boya" }
+                  - { label: "Ölçüm & Seviye", value: "olcum" }
+                  - { label: "Temizlik & Bakım", value: "temizlik" }
+              - { label: "Fiyat (TL)", name: "price", widget: number, value_type: int, min: 0 }
+              - { label: "Eski fiyat (TL)", name: "oldPrice", widget: number, value_type: int, min: 0, required: false }
+              - { label: "Puan", name: "rating", widget: number, value_type: float, min: 0, max: 5, default: 4.5 }
+              - { label: "Değerlendirme sayısı", name: "reviews", widget: number, value_type: int, min: 0, default: 0 }
+              - label: "İkon"
+                name: "icon"
+                widget: select
+                default: "drill"
+                options:
+                  - { label: "Matkap", value: "drill" }
+                  - { label: "Çekiç", value: "hammer" }
+                  - { label: "Anahtar", value: "wrench" }
+                  - { label: "Testere", value: "disc" }
+                  - { label: "Ölçüm", value: "ruler" }
+                  - { label: "Boya", value: "paint" }
+                  - { label: "Temizlik", value: "plug" }
+              - label: "Stok durumu"
+                name: "stock"
+                widget: select
+                options:
+                  - { label: "Stokta var", value: "in" }
+                  - { label: "Son ürünler", value: "low" }
+              - label: "Rozet"
+                name: "badge"
+                widget: object
+                required: false
+                fields:
+                  - { label: "Rozet metni", name: "label", widget: string }
+                  - label: "Renk"
+                    name: "tone"
+                    widget: select
+                    options:
+                      - { label: "Kırmızı (indirim)", value: "sale" }
+                      - { label: "Sarı (stok uyarısı)", value: "warning" }
+                      - { label: "Mavi (yeni)", value: "info" }
+                      - { label: "Turuncu (marka)", value: "brand" }
+              - { label: "Resmî garanti", name: "warranty", widget: boolean, default: false }
+
+  - name: "indirim-kodlari"
+    label: "İndirim Kodları"
+    label_singular: "İndirim Kodu"
+    description: "Kupon kodu, indirim tipi ve aktif/pasif durumu buradan yönetin."
+    files:
+      - label: "Kuponlar"
+        name: "coupons"
+        file: "src/content/coupons.json"
+        format: json
+        fields:
+          - label: "Kuponlar"
+            name: "coupons"
+            widget: list
+            summary: "{{fields.code}} — {{fields.value}}"
+            fields:
+              - { label: "Kod", name: "code", widget: string }
+              - label: "İndirim tipi"
+                name: "type"
+                widget: select
+                options:
+                  - { label: "Yüzde (%)", value: "percent" }
+                  - { label: "Sabit tutar (TL)", value: "fixed" }
+              - { label: "Değer", name: "value", widget: number, value_type: float, min: 0 }
+              - { label: "Minimum sepet tutarı (TL)", name: "minTotal", widget: number, value_type: int, min: 0, default: 0 }
+              - { label: "Aktif", name: "active", widget: boolean, default: true }
+              - { label: "Son kullanma tarihi", name: "expires", widget: date, required: false }
+              - { label: "Açıklama", name: "description", widget: string }
+
+  - name: "site-ayarlari"
+    label: "Site Ayarları"
+    description: "Üst bar duyurusu, kargo eşikleri ve kampanya metinleri."
+    files:
+      - label: "Genel Ayarlar"
+        name: "site"
+        file: "src/content/site.json"
+        format: json
+        fields:
+          - { label: "Üst bar duyurusu", name: "announcement", widget: string }
+          - { label: "Ücretsiz kargo eşiği (TL)", name: "freeShippingLimit", widget: number, value_type: int, min: 0 }
+          - { label: "Hediye set eşiği (TL)", name: "giftLimit", widget: number, value_type: int, min: 0 }
+          - { label: "Kampanya başlığı", name: "campaignTitle", widget: string }
+          - { label: "Vurgulanan kelime", name: "campaignAccent", widget: string }
+          - { label: "Kampanya açıklaması", name: "campaignText", widget: text }
+          - { label: "Öne çıkan kupon kodu", name: "featuredCode", widget: string }

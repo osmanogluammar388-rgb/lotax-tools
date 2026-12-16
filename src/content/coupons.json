@@ -1,0 +1,31 @@
+{
+  "coupons": [
+    {
+      "code": "LOTAX10",
+      "type": "percent",
+      "value": 10,
+      "minTotal": 0,
+      "active": true,
+      "expires": "",
+      "description": "Tüm elektrikli aletlerde sepette ekstra %10 indirim."
+    },
+    {
+      "code": "KARGO50",
+      "type": "fixed",
+      "value": 50,
+      "minTotal": 500,
+      "active": true,
+      "expires": "",
+      "description": "500 TL ve üzeri siparişlerde 50 TL indirim."
+    },
+    {
+      "code": "YENI25",
+      "type": "percent",
+      "value": 25,
+      "minTotal": 2500,
+      "active": false,
+      "expires": "",
+      "description": "Yeni üyelere özel kampanya (şimdilik kapalı)."
+    }
+  ]
+}
