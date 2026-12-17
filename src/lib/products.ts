@@ -24,6 +24,7 @@ export interface Product {
   reviews: number;
   icon: string;
   image?: string;
+  shopierUrl?: string;
   stock: "in" | "low";
   badge?: { label: string; tone: "sale" | "warning" | "info" | "brand" };
   warranty?: boolean;

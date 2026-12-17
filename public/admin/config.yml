@@ -42,6 +42,7 @@ collections:
                   - { label: "Ölçüm & Seviye", value: "olcum" }
                   - { label: "Temizlik & Bakım", value: "temizlik" }
               - { label: "Ürün görseli", name: "image", widget: image, required: false }
+              - { label: "Shopier linki", name: "shopierUrl", widget: string, required: false }
               - { label: "Fiyat (TL)", name: "price", widget: number, value_type: int, min: 0 }
               - { label: "Eski fiyat (TL)", name: "oldPrice", widget: number, value_type: int, min: 0, required: false }
               - { label: "Puan", name: "rating", widget: number, value_type: float, min: 0, max: 5, default: 4.5 }
