@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
-  Banknote,
   Check,
   CircleAlert,
   CreditCard,
@@ -25,11 +24,10 @@ import { CART_OPEN_EVENT } from "../../lib/store";
 import { cn } from "../../lib/utils";
 
 type Stage = "cart" | "checkout" | "success";
-type PaymentMethod = "card" | "cod" | "transfer";
+type PaymentMethod = "card" | "transfer";
 
 const paymentOptions: { key: PaymentMethod; label: string; icon: typeof CreditCard }[] = [
   { key: "card", label: "Kart", icon: CreditCard },
-  { key: "cod", label: "Kapıda", icon: Banknote },
   { key: "transfer", label: "Havale", icon: Landmark },
 ];
 
@@ -236,7 +234,7 @@ export function CartDrawer() {
             </p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-body">
               <CreditCard className="size-4 text-brand" />
-              Ödeme: {payment === "card" ? "Kart (iyzico anahtarları eklenmediği için demo mod)" : payment === "cod" ? "Kapıda ödeme" : "Havale/EFT — onay bekleniyor"}
+              Ödeme: {payment === "card" ? "Kart (iyzico anahtarları eklenmediği için demo mod)" : "Havale/EFT — onay bekleniyor"}
             </p>
             <Button className="mt-7 w-full" onClick={() => setOpen(false)}>
               Alışverişe devam et
@@ -416,7 +414,7 @@ export function CartDrawer() {
 
                   <div>
                     <p className="text-xs font-bold text-ink">Ödeme yöntemi</p>
-                    <div className="mt-2 grid grid-cols-3 gap-2">
+                    <div className="mt-2 grid grid-cols-2 gap-2">
                       {paymentOptions.map(({ key, label, icon: Icon }) => (
                         <button
                           key={key}
@@ -441,13 +439,6 @@ export function CartDrawer() {
                       <p>
                         Kart numarası, son kullanma tarihi ve CVV <b className="text-ink">iyzico'nun güvenli ödeme sayfasında</b> alınır. Bu bilgiler sitemize hiç gelmez ve kaydedilmez. Siparişi gönderdiğinde ödeme sayfasına yönlendirilirsin.
                       </p>
-                    </div>
-                  )}
-
-                  {payment === "cod" && (
-                    <div className="flex items-start gap-3 rounded-xl border border-line bg-peach p-4 text-xs text-body">
-                      <Banknote className="size-5 shrink-0 text-brand" />
-                      <p>Kapıda ödeme: kargo teslim edildiğinde nakit veya kart ile ödeme yapılır. Siparişiniz <b className="text-ink">onay bekliyor</b> olarak kaydedilir.</p>
                     </div>
                   )}
 

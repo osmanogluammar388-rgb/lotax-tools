@@ -12,7 +12,7 @@ Yerel ortamda panel açılır ama giriş yapamaz; giriş için hosting tarafınd
 2. Netlify → **Site configuration → Identity → Enable Identity**.
 3. **Identity → Git Gateway → Enable Git Gateway**.
 4. **Identity → Invite users** ile kendi e-postanıza davet gönderin, Identity üzerinden giriş yapın.
-5. `public/admin/config.yml` içindeki `site_url` şu an `https://unique-mooncake-5e02a5.netlify.app`. Gerçek domain `lotax.tools` bağlandığında burayı ve `SITE_URL` değerini ona göre değiştirin.
+5. `public/admin/config.yml` içindeki `site_url` şu an `https://lotax-tools.netlify.app`. Gerçek domain `lotax.tools` bağlandığında burayı ve `SITE_URL` değerini ona göre değiştirin.
 6. Artık `/admin/index.html` → **Ürünler / İndirim Kodları / Site Ayarları** bölümlerinden düzenleme yapabilirsiniz. Kaydetme GitHub'a commit atar, Netlify siteyi otomatik yeniden derler.
 
 > Başka hosting kullanıyorsanız `backend` bölümünü GitHub backend ile değiştirebilirsiniz:
@@ -60,9 +60,9 @@ Kurulum:
 1. [iyzico](https://iyzico.com) → üye iş yeri başvurusu (test için sandbox hesabı yeterli).
 2. iyzico panelinden **API Key** ve **Secret Key** alın. Test için `IYZIPAY_URI=https://sandbox-api.iyzipay.com`, canlı için `https://api.iyzipay.com`.
 3. Netlify → **Site configuration → Environment variables** şunları ekleyin:
-   `IYZIPAY_API_KEY`, `IYZIPAY_SECRET_KEY`, `IYZIPAY_URI`, `SITE_URL=https://unique-mooncake-5e02a5.netlify.app`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+   `IYZIPAY_API_KEY`, `IYZIPAY_SECRET_KEY`, `IYZIPAY_URI`, `SITE_URL=https://lotax-tools.netlify.app`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
 4. Supabase SQL Editor içinde `supabase/schema.sql`'i tekrar çalıştırın (iyzico kolonları `add column if not exists` ile eklenir).
-5. iyzico panelinde **callback URL** alanına `https://unique-mooncake-5e02a5.netlify.app/.netlify/functions/iyzico-callback` girin. (Kod bunu isteğe de gönderir; panelde tanımlı olması zorunludur.)
+5. iyzico panelinde **callback URL** alanına `https://lotax-tools.netlify.app/.netlify/functions/iyzico-callback` girin. (Kod bunu isteğe de gönderir; panelde tanımlı olması zorunludur.)
 6. **Trigger deploy** → kartlı ödeme canlıya geçer. Anahtarlar yoksa Kart seçeneği demo kayıt akışına düşer.
 
 > Netlify site adınız farklıysa `SITE_URL`, `site_url` ve callback URL'ini o adresle değiştirin; aksi halde yönlendirme boş adrese gider.
@@ -71,7 +71,7 @@ Kurulum:
 
 - `PUBLIC_SUPABASE_ANON_KEY` istemcide görünür; normaldir. SQL'de RLS açık ve ziyaretçiye **sadece INSERT** izni verilmiştir.
 - Kupon kontrolü şu an tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Supabase Edge Function'a taşımanız gerekir; aksi halde kodlar gzip ile incelenebilir.
-- Ödeme adımında **Kart / Kapıda / Havale** seçenekleri vardır. Kart seçilirse müşteri iyzico'nun hosted ödeme sayfasına yönlendirilir; **kart numarası, son kullanma ve CVV sitemize hiç gelmez**. Bizim formda sadece iyzico'nun zorunlu kıldığı e-posta, T.C. kimlik no ve şehir alınır.
+- Ödeme adımında **Kart / Havale** seçenekleri vardır (kapıda ödeme kaldırıldı). Kart seçilirse müşteri iyzico'nun hosted ödeme sayfasına yönlendirilir; **kart numarası, son kullanma ve CVV sitemize hiç gelmez**. Bizim formda sadece iyzico'nun zorunlu kıldığı e-posta, T.C. kimlik no ve şehir alınır.
 - `SUPABASE_SERVICE_ROLE_KEY` yalnızca Netlify Function tarafında kullanılır, asla tarayıcıya gönderilmez. RLS açık olduğu için servis anahtarı satır güncellemesini yapabilir.
 - Kupon kontrolü hâlâ tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Function'a taşıyın.
 
@@ -110,9 +110,9 @@ Repo'lar klonlanmadı; sadece gerekli desenler alındı. `lucide-react`, Node SS
 
 ## Yayına alma
 
-Şu an yayın adresi: **https://unique-mooncake-5e02a5.netlify.app**. Marka adı `lotax.tools` olarak kalır; isterseniz sonradan gerçek domain bağlanır.
+Hedef yayın adresi: **https://lotax-tools.netlify.app**. Marka adı `lotax.tools` olarak kalır; isterseniz sonradan gerçek domain bağlanır.
 
-> Netlify site adlarında nokta (`.`) kullanılmaz; `lotax.tools.netlify.app` bir site adı olamaz. Şu anki adres Netlify'ın verdiği `unique-mooncake-5e02a5`. İsterseniz *Change site name* ile `lotax-tools` yapabilirsiniz; o zaman `site_url`, `SITE_URL` ve callback URL'ini de güncelleyin.
+> Netlify site adlarında nokta (`.`) kullanılmaz; `lotax.tools.netlify.app` bir site adı olamaz. Netlify ilk açılışta `unique-mooncake-5e02a5` adını vermişti; *Change site name* ile `lotax-tools` yapıldığında adres yukarıdaki olur. `site_url`, `SITE_URL` ve callback URL'i bu adrese eşitlendi.
 
 1. **GitHub**: `https://github.com/osmanogluammar388-rgb/otomasyondenemetiktok2` repo'su açıldı ve yerel proje buna bağlandı (`origin`). Repo **gizliyse** Netlify GitHub App'in o repo'ya erişimi olmalı; en kolayı repo'yu *Settings → General → Danger Zone → Change visibility → Make public* yapmaktır.
 2. Sonraki değişiklikler için:
@@ -122,10 +122,10 @@ Repo'lar klonlanmadı; sadece gerekli desenler alındı. `lucide-react`, Node SS
    git push
    ```
 3. **Netlify**: repo zaten import edildi ve yayında (*Add new site → Import an existing repository → GitHub* yoluyla). `netlify.toml` build ayarlarını otomatik okur (`npm run build` → `dist`).
-4. **Site adı**: şu an `unique-mooncake-5e02a5`. İsterseniz *Site configuration → Change site name* → `lotax-tools` yapabilirsiniz; ardından adres değişir ve `site_url`/`SITE_URL`/callback güncellenir.
-5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. Panel: `https://unique-mooncake-5e02a5.netlify.app/admin/index.html` (`config.yml` içindeki `site_url` bu adresle eşleşmeli).
+4. **Site adı**: Netlify → *Site configuration → Change site name* → `lotax-tools`. Adres `https://lotax-tools.netlify.app` olur; kod tarafı bu adrese hazır. Name değişikliği sonrası Netlify otomatik deploy tetikler.
+5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. Panel: `https://lotax-tools.netlify.app/admin/index.html` (`config.yml` içindeki `site_url` bu adresle eşleşmeli).
 6. **Supabase + iyzico**: yukarıdaki bölümlere göre environment variable'ları ekleyip *Trigger deploy*.
-7. Site: `https://unique-mooncake-5e02a5.netlify.app` · Panel: `https://unique-mooncake-5e02a5.netlify.app/admin/index.html`
+7. Site: `https://lotax-tools.netlify.app` · Panel: `https://lotax-tools.netlify.app/admin/index.html`
 
 Sonradan gerçek domain'e geçiş: Netlify → *Domain management → Add custom domain* → `lotax.tools`, DNS kayıtlarını yapın, ardından `config.yml`, `SITE_URL` ve iyzico callback URL'ini `https://lotax.tools` olarak güncelleyip push edin.
 
