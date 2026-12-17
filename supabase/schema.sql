@@ -13,10 +13,28 @@ create table if not exists public.orders (
   discount numeric not null default 0,
   total numeric not null,
   coupon text,
+  email text,
+  identity_number text,
+  city text,
   payment_method text not null default 'card',
   payment_status text not null default 'pending',
-  status text not null default 'Yeni'
+  status text not null default 'Yeni',
+  basket_id text,
+  iyzico_token text unique,
+  iyzico_conversation_id text,
+  iyzico_payment_id text,
+  iyzico_signature_verified boolean
 );
+
+-- Mevcut tabloyu kullananlar için eksik kolonlar.
+alter table public.orders add column if not exists email text;
+alter table public.orders add column if not exists identity_number text;
+alter table public.orders add column if not exists city text;
+alter table public.orders add column if not exists basket_id text;
+alter table public.orders add column if not exists iyzico_token text unique;
+alter table public.orders add column if not exists iyzico_conversation_id text;
+alter table public.orders add column if not exists iyzico_payment_id text;
+alter table public.orders add column if not exists iyzico_signature_verified boolean;
 
 alter table public.orders enable row level security;
 

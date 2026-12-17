@@ -39,9 +39,16 @@ export function CartDrawer() {
   const [code, setCode] = useState("");
   const [appliedCode, setAppliedCode] = useState<string | null>(null);
   const [couponMessage, setCouponMessage] = useState<{ ok: boolean; text: string } | null>(null);
-  const [customer, setCustomer] = useState({ name: "", phone: "", address: "", note: "" });
+  const [customer, setCustomer] = useState({
+    name: "",
+    phone: "",
+    address: "",
+    note: "",
+    email: "",
+    identityNumber: "",
+    city: "",
+  });
   const [payment, setPayment] = useState<PaymentMethod>("card");
-  const [card, setCard] = useState({ number: "", holder: "", expiry: "", cvv: "" });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<OrderResult | null>(null);
@@ -63,7 +70,7 @@ export function CartDrawer() {
       setAppliedCode(null);
       setCouponMessage(null);
       setPayment("card");
-      setCard({ number: "", holder: "", expiry: "", cvv: "" });
+      setCustomer({ name: "", phone: "", address: "", note: "", email: "", identityNumber: "", city: "" });
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
@@ -113,14 +120,46 @@ export function CartDrawer() {
     }
     if (
       payment === "card" &&
-      (!card.number.trim() || !card.holder.trim() || !card.expiry.trim() || !card.cvv.trim())
+      (!customer.email.trim() || !customer.identityNumber.trim() || !customer.city.trim())
     ) {
-      setError("Kart numarası, kart üzerindeki isim, son kullanma ve CVV zorunlu.");
+      setError("Kartlı ödeme için e-posta, T.C. kimlik no ve şehir zorunlu.");
       return;
     }
     setSubmitting(true);
     setError("");
     try {
+      if (payment === "card") {
+        const response = await fetch("/.netlify/functions/iyzico-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer_name: customer.name.trim(),
+            phone: customer.phone.trim(),
+            email: customer.email.trim(),
+            identity_number: customer.identityNumber.trim(),
+            city: customer.city.trim(),
+            address: customer.address.trim(),
+            note: customer.note.trim() || undefined,
+            items,
+            subtotal,
+            discount,
+            total,
+            coupon: appliedCode,
+          }),
+        });
+        const data = (await response.json().catch(() => ({}))) as {
+          configured?: boolean;
+          paymentPageUrl?: string | null;
+          error?: string;
+        };
+        if (!response.ok && data.error) throw new Error(data.error);
+        if (data.configured) {
+          if (!data.paymentPageUrl) throw new Error("iyzico ödeme sayfası adresi alınamadı.");
+          window.location.assign(data.paymentPageUrl);
+          return;
+        }
+        // Anahtarlar henüz eklenmediyse demo kayıt akışına devam ediyoruz.
+      }
       const order = await submitOrder({
         customer_name: customer.name.trim(),
         phone: customer.phone.trim(),
@@ -138,8 +177,7 @@ export function CartDrawer() {
       clearCart();
       setAppliedCode(null);
       setCode("");
-      setCustomer({ name: "", phone: "", address: "", note: "" });
-      setCard({ number: "", holder: "", expiry: "", cvv: "" });
+      setCustomer({ name: "", phone: "", address: "", note: "", email: "", identityNumber: "", city: "" });
       setStage("success");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Sipariş gönderilemedi.");
@@ -198,7 +236,7 @@ export function CartDrawer() {
             </p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-body">
               <CreditCard className="size-4 text-brand" />
-              Ödeme: {payment === "card" ? "Kart (demo — gerçek tahsilat yapılmadı)" : payment === "cod" ? "Kapıda ödeme" : "Havale/EFT — onay bekleniyor"}
+              Ödeme: {payment === "card" ? "Kart (iyzico anahtarları eklenmediği için demo mod)" : payment === "cod" ? "Kapıda ödeme" : "Havale/EFT — onay bekleniyor"}
             </p>
             <Button className="mt-7 w-full" onClick={() => setOpen(false)}>
               Alışverişe devam et
@@ -332,10 +370,49 @@ export function CartDrawer() {
                       id="not"
                       value={customer.note}
                       onChange={(event) => setCustomer({ ...customer, note: event.target.value })}
-                      placeholder="Kurye notuvb."
+                      placeholder="Kurye notu vb."
                       className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
                     />
                   </div>
+
+                  {payment === "card" && (
+                    <>
+                      <div>
+                        <label htmlFor="email" className="text-xs font-bold text-ink">E-posta</label>
+                        <input
+                          id="email"
+                          type="email"
+                          value={customer.email}
+                          onChange={(event) => setCustomer({ ...customer, email: event.target.value })}
+                          placeholder="ornek@eposta.com"
+                          className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label htmlFor="kimlik" className="text-xs font-bold text-ink">T.C. Kimlik No</label>
+                          <input
+                            id="kimlik"
+                            inputMode="numeric"
+                            value={customer.identityNumber}
+                            onChange={(event) => setCustomer({ ...customer, identityNumber: event.target.value })}
+                            placeholder="11 haneli"
+                            className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="sehir" className="text-xs font-bold text-ink">Şehir</label>
+                          <input
+                            id="sehir"
+                            value={customer.city}
+                            onChange={(event) => setCustomer({ ...customer, city: event.target.value })}
+                            placeholder="İstanbul"
+                            className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
 
                   <div>
                     <p className="text-xs font-bold text-ink">Ödeme yöntemi</p>
@@ -359,50 +436,10 @@ export function CartDrawer() {
                   </div>
 
                   {payment === "card" && (
-                    <div className="rounded-xl border border-line bg-surface/60 p-4">
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-ink">Kart bilgileri</p>
-                        <span className="flex items-center gap-1 text-[10px] text-muted">
-                          <LockKeyhole className="size-3" /> Demo
-                        </span>
-                      </div>
-                      <div className="mt-3 space-y-2.5">
-                        <input
-                          aria-label="Kart numarası"
-                          value={card.number}
-                          onChange={(event) => setCard({ ...card, number: event.target.value })}
-                          placeholder="0000 0000 0000 0000"
-                          inputMode="numeric"
-                          className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm tracking-wider outline-none focus:border-brand"
-                        />
-                        <input
-                          aria-label="Kart üzerindeki isim"
-                          value={card.holder}
-                          onChange={(event) => setCard({ ...card, holder: event.target.value })}
-                          placeholder="Kart üzerindeki isim"
-                          className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-brand"
-                        />
-                        <div className="grid grid-cols-2 gap-2">
-                          <input
-                            aria-label="Son kullanma tarihi"
-                            value={card.expiry}
-                            onChange={(event) => setCard({ ...card, expiry: event.target.value })}
-                            placeholder="AA/YY"
-                            className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-brand"
-                          />
-                          <input
-                            aria-label="CVV"
-                            value={card.cvv}
-                            onChange={(event) => setCard({ ...card, cvv: event.target.value })}
-                            placeholder="CVV"
-                            inputMode="numeric"
-                            type="password"
-                            className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-brand"
-                          />
-                        </div>
-                      </div>
-                      <p className="mt-3 text-[10px] leading-relaxed text-muted">
-                        Demo alanı: kart bilgileriniz kaydedilmez veya sunucuya gönderilmez. Gerçek tahsilat için ödeme sağlayıcısı bağlanmalı.
+                    <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/60 p-4 text-xs text-body">
+                      <LockKeyhole className="mt-0.5 size-5 shrink-0 text-brand" />
+                      <p>
+                        Kart numarası, son kullanma tarihi ve CVV <b className="text-ink">iyzico'nun güvenli ödeme sayfasında</b> alınır. Bu bilgiler sitemize hiç gelmez ve kaydedilmez. Siparişi gönderdiğinde ödeme sayfasına yönlendirilirsin.
                       </p>
                     </div>
                   )}
@@ -480,7 +517,11 @@ export function CartDrawer() {
                       disabled={submitting}
                     >
                       {submitting ? <LoaderCircle className="size-4 animate-spin" /> : <Check className="size-4" />}
-                      {submitting ? "Gönderiliyor..." : `Siparişi gönder · ${formatPrice(total)} TL`}
+                      {submitting
+                        ? "Yönlendiriliyor..."
+                        : payment === "card"
+                          ? `Güvenli ödemeye geç · ${formatPrice(total)} TL`
+                          : `Siparişi gönder · ${formatPrice(total)} TL`}
                     </Button>
                     <button
                       type="button"
