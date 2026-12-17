@@ -26,8 +26,11 @@ import { cn } from "../../lib/utils";
 type Stage = "cart" | "checkout" | "success";
 type PaymentMethod = "card" | "transfer";
 
+// iyzico anahtarları girilene kadar kart seçeneği gizli; geri açmak için true yapın.
+const CARD_PAYMENT_ENABLED = false;
+
 const paymentOptions: { key: PaymentMethod; label: string; icon: typeof CreditCard }[] = [
-  { key: "card", label: "Kart", icon: CreditCard },
+  ...(CARD_PAYMENT_ENABLED ? [{ key: "card" as const, label: "Kart", icon: CreditCard }] : []),
   { key: "transfer", label: "Havale", icon: Landmark },
 ];
 
@@ -46,7 +49,7 @@ export function CartDrawer() {
     identityNumber: "",
     city: "",
   });
-  const [payment, setPayment] = useState<PaymentMethod>("card");
+  const [payment, setPayment] = useState<PaymentMethod>(CARD_PAYMENT_ENABLED ? "card" : "transfer");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<OrderResult | null>(null);
@@ -67,7 +70,7 @@ export function CartDrawer() {
       setCode("");
       setAppliedCode(null);
       setCouponMessage(null);
-      setPayment("card");
+      setPayment(CARD_PAYMENT_ENABLED ? "card" : "transfer");
       setCustomer({ name: "", phone: "", address: "", note: "", email: "", identityNumber: "", city: "" });
     };
     const onKey = (event: KeyboardEvent) => {
@@ -414,7 +417,10 @@ export function CartDrawer() {
 
                   <div>
                     <p className="text-xs font-bold text-ink">Ödeme yöntemi</p>
-                    <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div
+                      className="mt-2 grid gap-2"
+                      style={{ gridTemplateColumns: `repeat(${paymentOptions.length}, minmax(0, 1fr))` }}
+                    >
                       {paymentOptions.map(({ key, label, icon: Icon }) => (
                         <button
                           key={key}
