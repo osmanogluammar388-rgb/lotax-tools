@@ -263,8 +263,12 @@ export function CartDrawer() {
                     const Icon = productIcon(item.icon);
                     return (
                       <div key={item.id} className="flex gap-3 rounded-xl border border-line p-3">
-                        <span className="grid size-16 shrink-0 place-items-center rounded-lg bg-surface">
-                          <Icon className="size-8 text-brand" strokeWidth={1.5} />
+                        <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-surface">
+                          {item.image ? (
+                            <img src={item.image} alt={item.name} loading="lazy" className="size-full object-contain" />
+                          ) : (
+                            <Icon className="size-8 text-brand" strokeWidth={1.5} />
+                          )}
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="text-[10px] font-bold tracking-wide text-muted uppercase">{item.brand}</p>

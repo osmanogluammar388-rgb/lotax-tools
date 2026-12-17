@@ -186,9 +186,18 @@ function ProductCard({
         >
           <Heart className={cn("size-4", liked && "fill-sale text-sale")} />
         </button>
-        <div className={cn("relative grid size-24 place-items-center rounded-2xl transition-transform group-hover:scale-105", iconTone[product.category])}>
-          <Icon className="size-14" strokeWidth={1.3} />
-        </div>
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            className="relative h-40 w-full rounded-xl object-contain transition-transform group-hover:scale-105"
+          />
+        ) : (
+          <div className={cn("relative grid size-24 place-items-center rounded-2xl transition-transform group-hover:scale-105", iconTone[product.category])}>
+            <Icon className="size-14" strokeWidth={1.3} />
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">

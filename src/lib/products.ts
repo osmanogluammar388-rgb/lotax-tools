@@ -23,6 +23,7 @@ export interface Product {
   rating: number;
   reviews: number;
   icon: string;
+  image?: string;
   stock: "in" | "low";
   badge?: { label: string; tone: "sale" | "warning" | "info" | "brand" };
   warranty?: boolean;
