@@ -12,7 +12,7 @@ Yerel ortamda panel açılır ama giriş yapamaz; giriş için hosting tarafınd
 2. Netlify → **Site configuration → Identity → Enable Identity**.
 3. **Identity → Git Gateway → Enable Git Gateway**.
 4. **Identity → Invite users** ile kendi e-postanıza davet gönderin, Identity üzerinden giriş yapın.
-5. `public/admin/config.yml` içindeki `site_url` marka domaini olan `https://lotax.tools` olarak ayarlıdır. Domain henüz bağlı değilse admin girişi için geçici olarak Netlify adresinizi yazın.
+5. `public/admin/config.yml` içindeki `site_url` şu an `https://lotax-tools.netlify.app`. Gerçek domain `lotax.tools` bağlandığında burayı ve `SITE_URL` değerini ona göre değiştirin.
 6. Artık `/admin/index.html` → **Ürünler / İndirim Kodları / Site Ayarları** bölümlerinden düzenleme yapabilirsiniz. Kaydetme GitHub'a commit atar, Netlify siteyi otomatik yeniden derler.
 
 > Başka hosting kullanıyorsanız `backend` bölümünü GitHub backend ile değiştirebilirsiniz:
@@ -60,12 +60,12 @@ Kurulum:
 1. [iyzico](https://iyzico.com) → üye iş yeri başvurusu (test için sandbox hesabı yeterli).
 2. iyzico panelinden **API Key** ve **Secret Key** alın. Test için `IYZIPAY_URI=https://sandbox-api.iyzipay.com`, canlı için `https://api.iyzipay.com`.
 3. Netlify → **Site configuration → Environment variables** şunları ekleyin:
-   `IYZIPAY_API_KEY`, `IYZIPAY_SECRET_KEY`, `IYZIPAY_URI`, `SITE_URL=https://lotax.tools`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+   `IYZIPAY_API_KEY`, `IYZIPAY_SECRET_KEY`, `IYZIPAY_URI`, `SITE_URL=https://lotax-tools.netlify.app`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
 4. Supabase SQL Editor içinde `supabase/schema.sql`'i tekrar çalıştırın (iyzico kolonları `add column if not exists` ile eklenir).
-5. iyzico panelinde **callback URL** alanına `https://lotax.tools/.netlify/functions/iyzico-callback` girin. (Kod bunu isteğe de gönderir; panelde tanımlı olması zorunludur.)
+5. iyzico panelinde **callback URL** alanına `https://lotax-tools.netlify.app/.netlify/functions/iyzico-callback` girin. (Kod bunu isteğe de gönderir; panelde tanımlı olması zorunludur.)
 6. **Trigger deploy** → kartlı ödeme canlıya geçer. Anahtarlar yoksa Kart seçeneği demo kayıt akışına düşer.
 
-> Domain `lotax.tools` henüz Netlify'a bağlanmadıysa `SITE_URL` değerini geçici olarak `https://<site-adiniz>.netlify.app` yapın; aksi halde callback yönlendirmesi boş adrese gider.
+> Netlify site adınız farklıysa `SITE_URL`, `site_url` ve callback URL'ini o adresle değiştirin; aksi halde yönlendirme boş adrese gider.
 
 ### Güvenlik notu
 
@@ -110,9 +110,11 @@ Repo'lar klonlanmadı; sadece gerekli desenler alındı. `lucide-react`, Node SS
 
 ## Yayına alma
 
-Marka domaini: **lotax.tools**. Netlify ücretsiz `<site-adiniz>.netlify.app` adresini de yedek olarak verir.
+Şu an yayın adresi: **https://lotax-tools.netlify.app**. Marka adı `lotax.tools` olarak kalır; isterseniz sonradan gerçek domain bağlanır.
 
-1. **GitHub**: `https://github.com/osmanogluammar388-rgb/otomasyondenemetiktok2` repo'su açıldı ve yerel proje buna bağlandı (`origin`).
+> Netlify site adlarında nokta (`.`) kullanılmaz; bu yüzden `lotax.tools.netlify.app` yerine `lotax-tools.netlify.app` kullanıyoruz.
+
+1. **GitHub**: `https://github.com/osmanogluammar388-rgb/otomasyondenemetiktok2` repo'su açıldı ve yerel proje buna bağlandı (`origin`). Repo **gizliyse** Netlify GitHub App'in o repo'ya erişimi olmalı; en kolayı repo'yu *Settings → General → Danger Zone → Change visibility → Make public* yapmaktır.
 2. Sonraki değişiklikler için:
    ```bash
    git add .
@@ -120,10 +122,12 @@ Marka domaini: **lotax.tools**. Netlify ücretsiz `<site-adiniz>.netlify.app` ad
    git push
    ```
 3. **Netlify**: *Add new site → Import an existing repository → GitHub* → `otomasyondenemetiktok2` repo'sunu seçin. `netlify.toml` build ayarlarını otomatik okur (`npm run build` → `dist`). **Deploy site**'e basın.
-4. **Domain**: Netlify → *Domain management → Add custom domain* → `lotax.tools` ve `www.lotax.tools` ekleyin, DNS kayıtlarını yapın. `config.yml` içindeki `site_url` zaten `https://lotax.tools`.
-5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. Panel: `https://lotax.tools/admin/index.html`. Domain bağlanmadan önce Netlify adresi üzerinden giriş için `site_url` değerini geçici olarak o adresle değiştirin.
+4. **Site adı**: *Site configuration → Change site name* → `lotax-tools`. Adres `https://lotax-tools.netlify.app` olur.
+5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. Panel: `https://lotax-tools.netlify.app/admin/index.html` (`config.yml` içindeki `site_url` bu adresle eşleşmeli).
 6. **Supabase + iyzico**: yukarıdaki bölümlere göre environment variable'ları ekleyip *Trigger deploy*.
-7. Site: `https://lotax.tools` · Panel: `https://lotax.tools/admin/index.html`
+7. Site: `https://lotax-tools.netlify.app` · Panel: `https://lotax-tools.netlify.app/admin/index.html`
+
+Sonradan gerçek domain'e geçiş: Netlify → *Domain management → Add custom domain* → `lotax.tools`, DNS kayıtlarını yapın, ardından `config.yml`, `SITE_URL` ve iyzico callback URL'ini `https://lotax.tools` olarak güncelleyip push edin.
 
 ## Çalıştırma
 
