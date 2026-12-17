@@ -71,7 +71,7 @@ Kurulum:
 
 - `PUBLIC_SUPABASE_ANON_KEY` istemcide görünür; normaldir. SQL'de RLS açık ve ziyaretçiye **sadece INSERT** izni verilmiştir.
 - Kupon kontrolü şu an tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Supabase Edge Function'a taşımanız gerekir; aksi halde kodlar gzip ile incelenebilir.
-- Ödeme adımında şu an sadece **Havale/EFT** görünür (kapıda ödeme kaldırıldı, Kart geçici gizli). Kart seçeneğini geri açmak için `src/components/blocks/cart-drawer.tsx` içindeki `CARD_PAYMENT_ENABLED = false` değerini `true` yapın. Kart açıkken müşteri iyzico'nun hosted ödeme sayfasına yönlendirilir; **kart numarası, son kullanma ve CVV sitemize hiç gelmez**. Formda sadece iyzico'nun zorunlu kıldığı e-posta, T.C. kimlik no ve şehir alınır.
+- Ödeme adımında şu an sadece **Havale/EFT** görünür (kapıda ödeme kaldırıldı, Kart geçici gizli). Havale'de **T.C. kimlik no** zorunludur ve siparişle birlikte kaydedilir. Kart seçeneğini geri açmak için `src/components/blocks/cart-drawer.tsx` içindeki `CARD_PAYMENT_ENABLED = false` değerini `true` yapın. Kart açıkken müşteri iyzico'nun hosted ödeme sayfasına yönlendirilir; **kart numarası, son kullanma ve CVV sitemize hiç gelmez**. iyzico API'si kartlı ödemede alıcı T.C. kimlik no da istediği için Kart geri açıldığında bu alanı tekrar eklemek gerekir.
 - `SUPABASE_SERVICE_ROLE_KEY` yalnızca Netlify Function tarafında kullanılır, asla tarayıcıya gönderilmez. RLS açık olduğu için servis anahtarı satır güncellemesini yapabilir.
 - Kupon kontrolü hâlâ tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Function'a taşıyın.
 

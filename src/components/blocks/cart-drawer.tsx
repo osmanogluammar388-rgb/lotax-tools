@@ -119,11 +119,12 @@ export function CartDrawer() {
       setError("Ad soyad, telefon ve adres zorunlu.");
       return;
     }
-    if (
-      payment === "card" &&
-      (!customer.email.trim() || !customer.identityNumber.trim() || !customer.city.trim())
-    ) {
-      setError("Kartlı ödeme için e-posta, T.C. kimlik no ve şehir zorunlu.");
+    if (payment === "transfer" && !customer.identityNumber.trim()) {
+      setError("Havale/EFT için T.C. kimlik numarası zorunlu.");
+      return;
+    }
+    if (payment === "card" && (!customer.email.trim() || !customer.city.trim())) {
+      setError("Kartlı ödeme için e-posta ve şehir zorunlu.");
       return;
     }
     setSubmitting(true);
@@ -137,7 +138,7 @@ export function CartDrawer() {
             customer_name: customer.name.trim(),
             phone: customer.phone.trim(),
             email: customer.email.trim(),
-            identity_number: customer.identityNumber.trim(),
+            identity_number: customer.identityNumber.trim() || undefined,
             city: customer.city.trim(),
             address: customer.address.trim(),
             note: customer.note.trim() || undefined,
@@ -165,6 +166,7 @@ export function CartDrawer() {
         customer_name: customer.name.trim(),
         phone: customer.phone.trim(),
         address: customer.address.trim(),
+        identity_number: customer.identityNumber.trim() || undefined,
         note: customer.note.trim() || undefined,
         items,
         subtotal,
@@ -365,6 +367,19 @@ export function CartDrawer() {
                       className="mt-1.5 w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
                     />
                   </div>
+                  {payment === "transfer" && (
+                    <div>
+                      <label htmlFor="kimlik" className="text-xs font-bold text-ink">T.C. Kimlik No</label>
+                      <input
+                        id="kimlik"
+                        inputMode="numeric"
+                        value={customer.identityNumber}
+                        onChange={(event) => setCustomer({ ...customer, identityNumber: event.target.value })}
+                        placeholder="11 haneli"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
+                      />
+                    </div>
+                  )}
                   <div>
                     <label htmlFor="not" className="text-xs font-bold text-ink">Sipariş notu (isteğe bağlı)</label>
                     <input
@@ -389,28 +404,15 @@ export function CartDrawer() {
                           className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
                         />
                       </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <label htmlFor="kimlik" className="text-xs font-bold text-ink">T.C. Kimlik No</label>
-                          <input
-                            id="kimlik"
-                            inputMode="numeric"
-                            value={customer.identityNumber}
-                            onChange={(event) => setCustomer({ ...customer, identityNumber: event.target.value })}
-                            placeholder="11 haneli"
-                            className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
-                          />
-                        </div>
-                        <div>
-                          <label htmlFor="sehir" className="text-xs font-bold text-ink">Şehir</label>
-                          <input
-                            id="sehir"
-                            value={customer.city}
-                            onChange={(event) => setCustomer({ ...customer, city: event.target.value })}
-                            placeholder="İstanbul"
-                            className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
-                          />
-                        </div>
+                      <div>
+                        <label htmlFor="sehir" className="text-xs font-bold text-ink">Şehir</label>
+                        <input
+                          id="sehir"
+                          value={customer.city}
+                          onChange={(event) => setCustomer({ ...customer, city: event.target.value })}
+                          placeholder="İstanbul"
+                          className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
+                        />
                       </div>
                     </>
                   )}

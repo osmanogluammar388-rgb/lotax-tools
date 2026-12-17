@@ -4,6 +4,7 @@ export interface OrderPayload {
   customer_name: string;
   phone: string;
   address: string;
+  identity_number?: string;
   note?: string;
   items: CartItem[];
   subtotal: number;
