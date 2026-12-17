@@ -4,7 +4,7 @@ import Iyzipay from "iyzipay";
 const apiKey = process.env.IYZIPAY_API_KEY;
 const secretKey = process.env.IYZIPAY_SECRET_KEY;
 const uri = process.env.IYZIPAY_URI || "https://sandbox-api.iyzipay.com";
-const siteUrl = (process.env.SITE_URL || "https://lotax-tools.netlify.app").replace(/\/+$/, "");
+const siteUrl = (process.env.SITE_URL || "https://unique-mooncake-5e02a5.netlify.app").replace(/\/+$/, "");
 const supabaseUrl = process.env.SUPABASE_URL?.replace(/\/+$/, "");
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
