@@ -10,6 +10,8 @@ export interface OrderPayload {
   discount: number;
   total: number;
   coupon: string | null;
+  payment_method: "card" | "cod" | "transfer";
+  payment_status: "paid" | "pending";
 }
 
 export interface OrderResult {

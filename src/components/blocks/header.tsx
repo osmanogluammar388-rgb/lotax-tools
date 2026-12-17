@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Search, ShoppingCart, Truck, X } from "lucide-react";
 import { ButtonLink } from "../ui/button";
 import { cartCount, useCart } from "../../lib/cart";
 import { siteSettings } from "../../lib/coupons";
 import { emitCartOpen, emitFilter, emitSearch } from "../../lib/store";
+import { cn } from "../../lib/utils";
 
 const categories = [
   { key: "elektrikli", label: "Elektrikli Aletler" },
@@ -17,8 +18,20 @@ const categories = [
 export function Header() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [bump, setBump] = useState(false);
   const cartItems = useCart();
   const count = cartCount(cartItems);
+  const prevCount = useRef(count);
+
+  useEffect(() => {
+    if (count > prevCount.current) {
+      setBump(true);
+      const timer = window.setTimeout(() => setBump(false), 450);
+      prevCount.current = count;
+      return () => window.clearTimeout(timer);
+    }
+    prevCount.current = count;
+  }, [count]);
 
   function chooseCategory(key: string) {
     emitSearch("");
@@ -90,11 +103,19 @@ export function Header() {
               type="button"
               onClick={emitCartOpen}
               aria-label={`Sepet, ${count} ürün`}
-              className="relative grid size-10 place-items-center rounded-lg border border-line text-ink transition-colors hover:border-brand hover:text-brand"
+              className={cn(
+                "relative grid size-10 place-items-center rounded-lg border border-line text-ink transition-all hover:border-brand hover:text-brand",
+                bump && "scale-110 border-brand text-brand shadow-brand",
+              )}
             >
-              <ShoppingCart className="size-5" />
+              <ShoppingCart className={cn("size-5 transition-transform duration-300", bump && "-rotate-12 scale-110")} />
               {count > 0 && (
-                <span className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-white">
+                <span
+                  className={cn(
+                    "absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-white transition-transform",
+                    bump && "animate-bounce",
+                  )}
+                >
                   {count}
                 </span>
               )}

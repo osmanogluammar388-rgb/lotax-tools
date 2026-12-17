@@ -7,7 +7,7 @@ backend:
 
 # Domain yokken Netlify'in verdiği ücretsiz adresi kullanın.
 # Kendi domain'inizi bağladığınızda burayı da değiştirin.
-site_url: https://lotax-tools.netlify.app
+site_url: https://otomasyondenemetiktok2.netlify.app
 
 media_folder: public/uploads
 public_folder: /uploads

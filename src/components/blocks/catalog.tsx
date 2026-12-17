@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Heart, SearchX, ShoppingCart, SlidersHorizontal, Star } from "lucide-react";
+import { Check, Heart, LoaderCircle, SearchX, ShoppingCart, SlidersHorizontal, Star } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { addToCart } from "../../lib/cart";
@@ -159,7 +159,14 @@ function ProductCard({
   onAdd: (product: Product) => void;
 }) {
   const [liked, setLiked] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
   const Icon = productIcon(product.icon);
+
+  function handleAdd() {
+    onAdd(product);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 900);
+  }
 
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden rounded-2xl transition-all hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lg">
@@ -213,8 +220,16 @@ function ProductCard({
           <span className="text-2xl font-extrabold tracking-tight text-ink">₺{formatPrice(product.price)}</span>
         </div>
 
-        <Button className="mt-4 w-full" onClick={() => onAdd(product)}>
-          <ShoppingCart className="size-4" /> Sepete Ekle
+        <Button
+          className={cn(
+            "mt-4 w-full transition-all duration-300",
+            justAdded && "scale-[1.02] bg-success shadow-none hover:bg-success",
+          )}
+          onClick={handleAdd}
+          disabled={justAdded}
+        >
+          {justAdded ? <Check className="size-4 animate-bounce" /> : <ShoppingCart className="size-4" />}
+          {justAdded ? "Eklendi!" : "Sepete Ekle"}
         </Button>
       </div>
     </article>

@@ -19,7 +19,7 @@ Yerel ortamda panel açılır ama giriş yapamaz; giriş için hosting tarafınd
 > ```yaml
 > backend:
 >   name: github
->   repo: kullanici/lotax-tools
+>   repo: osmanogluammar388-rgb/otomasyondenemetiktok2
 >   branch: main
 >   auth_type: pkce
 > ```
@@ -55,7 +55,7 @@ Anahtarlar boşsa site **demo modunda** çalışır: siparişler tarayıcının 
 
 - `PUBLIC_SUPABASE_ANON_KEY` istemcide görünür; normaldir. SQL'de RLS açık ve ziyaretçiye **sadece INSERT** izni verilmiştir.
 - Kupon kontrolü şu an tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Supabase Edge Function'a taşımanız gerekir; aksi halde kodlar gzip ile incelenebilir.
-- Gerçek ödeme (kart/taksit) henüz yok; sipariş kaydı kapalı devre. Ödeme için iyzico/Stripe entegrasyonu eklenebilir.
+- Ödeme adımında **Kart / Kapıda / Havale** seçenekleri vardır. Kart alanları demo amaçlıdır: kart numarası, isim, son kullanma ve CVV yalnızca form doğrulamasında kullanılır; hiçbir yere kaydedilmez veya gönderilmez. Supabase'e sadece `payment_method` ve `payment_status` yazılır. Gerçek tahsilat için iyzico/Stripe + Edge Function bağlanmalı.
 
 ## Renk sistemi
 
@@ -94,19 +94,18 @@ Repo'lar klonlanmadı; sadece gerekli desenler alındı. `lucide-react`, Node SS
 
 Domain gerekmez; Netlify ücretsiz `<site-adiniz>.netlify.app` adresi verir. Sonradan kendi domain'inizi bağlarsınız.
 
-1. **GitHub**: yeni repo oluşturun (adı örn. `lotax-tools`). Boş repo açın; README/LICENSE eklemeyin.
-2. **Yerel repo hazır** (şu an `main` dalında ilk commit atıldı). Kullanıcı adınızı güncelleyip push edin:
+1. **GitHub**: `https://github.com/osmanogluammar388-rgb/otomasyondenemetiktok2` repo'su açıldı ve yerel proje buna bağlandı (`origin`). İlk sürüm push edildi.
+2. Sonraki değişiklikler için:
    ```bash
-   git config user.name "Adınız"
-   git config user.email "mail@ornek.com"
-   git remote add origin https://github.com/KULLANICI/lotax-tools.git
-   git push -u origin main
+   git add .
+   git commit -m "Aciklama"
+   git push
    ```
-3. **Netlify**: *Add new site → Import an existing repository → GitHub* → repo'yu seçin. `netlify.toml` build ayarlarını otomatik okur (`npm run build` → `dist`). **Deploy site**'e basın.
-4. **Site adı**: *Site configuration → Change site name* → örn. `lotax-tools`. Adresiniz `https://lotax-tools.netlify.app` olur.
-5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. Ardından `public/admin/config.yml` içindeki `site_url` değerini bu adresle değiştirip push edin.
+3. **Netlify**: *Add new site → Import an existing repository → GitHub* → `otomasyondenemetiktok2` repo'sunu seçin. `netlify.toml` build ayarlarını otomatik okur (`npm run build` → `dist`). **Deploy site**'e basın.
+4. **Site adı**: *Site configuration → Change site name* → `otomasyondenemetiktok2` (Netlify varsayılan olarak repo adını önerir). Adresiniz `https://otomasyondenemetiktok2.netlify.app` olur.
+5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. `config.yml` içindeki `site_url` bu adresle hazır; farklı bir site adı seçerseniz orayı güncelleyin.
 6. **Supabase**: proje oluşturun → `supabase/schema.sql` çalıştırın → URL ve anon key'i **Netlify → Site configuration → Environment variables** ekranına ekleyin → *Trigger deploy*. (Yerelde `.env` dosyası kullanılır, Netlify'da UI'dan girilir.)
-7. Site: `https://lotax-tools.netlify.app` · Panel: `https://lotax-tools.netlify.app/admin/index.html`
+7. Site: `https://otomasyondenemetiktok2.netlify.app` · Panel: `https://otomasyondenemetiktok2.netlify.app/admin/index.html`
 
 Domain hazır olduğunda Netlify → *Domain management → Add custom domain* ve `config.yml` içindeki `site_url` değerini yeni domainle değiştirin.
 

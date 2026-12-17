@@ -1,8 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
+  Banknote,
   Check,
   CircleAlert,
+  CreditCard,
+  Landmark,
   LoaderCircle,
+  LockKeyhole,
   Minus,
   PackageCheck,
   Plus,
@@ -21,6 +25,13 @@ import { CART_OPEN_EVENT } from "../../lib/store";
 import { cn } from "../../lib/utils";
 
 type Stage = "cart" | "checkout" | "success";
+type PaymentMethod = "card" | "cod" | "transfer";
+
+const paymentOptions: { key: PaymentMethod; label: string; icon: typeof CreditCard }[] = [
+  { key: "card", label: "Kart", icon: CreditCard },
+  { key: "cod", label: "Kapıda", icon: Banknote },
+  { key: "transfer", label: "Havale", icon: Landmark },
+];
 
 export function CartDrawer() {
   const [open, setOpen] = useState(false);
@@ -29,6 +40,8 @@ export function CartDrawer() {
   const [appliedCode, setAppliedCode] = useState<string | null>(null);
   const [couponMessage, setCouponMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [customer, setCustomer] = useState({ name: "", phone: "", address: "", note: "" });
+  const [payment, setPayment] = useState<PaymentMethod>("card");
+  const [card, setCard] = useState({ number: "", holder: "", expiry: "", cvv: "" });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<OrderResult | null>(null);
@@ -46,6 +59,11 @@ export function CartDrawer() {
       setOpen(true);
       setStage("cart");
       setError("");
+      setCode("");
+      setAppliedCode(null);
+      setCouponMessage(null);
+      setPayment("card");
+      setCard({ number: "", holder: "", expiry: "", cvv: "" });
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
@@ -93,6 +111,13 @@ export function CartDrawer() {
       setError("Ad soyad, telefon ve adres zorunlu.");
       return;
     }
+    if (
+      payment === "card" &&
+      (!card.number.trim() || !card.holder.trim() || !card.expiry.trim() || !card.cvv.trim())
+    ) {
+      setError("Kart numarası, kart üzerindeki isim, son kullanma ve CVV zorunlu.");
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {
@@ -106,12 +131,15 @@ export function CartDrawer() {
         discount,
         total,
         coupon: appliedCode,
+        payment_method: payment,
+        payment_status: payment === "card" ? "paid" : "pending",
       });
       setResult(order);
       clearCart();
       setAppliedCode(null);
       setCode("");
       setCustomer({ name: "", phone: "", address: "", note: "" });
+      setCard({ number: "", holder: "", expiry: "", cvv: "" });
       setStage("success");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Sipariş gönderilemedi.");
@@ -167,6 +195,10 @@ export function CartDrawer() {
               {result?.mode === "demo"
                 ? " Supabase ayarlanmadığı için sipariş demo modunda kaydedildi."
                 : " Siparişiniz Supabase'e gönderildi."}
+            </p>
+            <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-body">
+              <CreditCard className="size-4 text-brand" />
+              Ödeme: {payment === "card" ? "Kart (demo — gerçek tahsilat yapılmadı)" : payment === "cod" ? "Kapıda ödeme" : "Havale/EFT — onay bekleniyor"}
             </p>
             <Button className="mt-7 w-full" onClick={() => setOpen(false)}>
               Alışverişe devam et
@@ -304,6 +336,90 @@ export function CartDrawer() {
                       className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
                     />
                   </div>
+
+                  <div>
+                    <p className="text-xs font-bold text-ink">Ödeme yöntemi</p>
+                    <div className="mt-2 grid grid-cols-3 gap-2">
+                      {paymentOptions.map(({ key, label, icon: Icon }) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => { setPayment(key); setError(""); }}
+                          className={cn(
+                            "flex h-16 flex-col items-center justify-center gap-1 rounded-xl border text-[11px] font-semibold transition-colors",
+                            payment === key
+                              ? "border-brand bg-peach text-brand"
+                              : "border-line text-body hover:border-brand hover:text-brand",
+                          )}
+                        >
+                          <Icon className="size-5" /> {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {payment === "card" && (
+                    <div className="rounded-xl border border-line bg-surface/60 p-4">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-bold text-ink">Kart bilgileri</p>
+                        <span className="flex items-center gap-1 text-[10px] text-muted">
+                          <LockKeyhole className="size-3" /> Demo
+                        </span>
+                      </div>
+                      <div className="mt-3 space-y-2.5">
+                        <input
+                          aria-label="Kart numarası"
+                          value={card.number}
+                          onChange={(event) => setCard({ ...card, number: event.target.value })}
+                          placeholder="0000 0000 0000 0000"
+                          inputMode="numeric"
+                          className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm tracking-wider outline-none focus:border-brand"
+                        />
+                        <input
+                          aria-label="Kart üzerindeki isim"
+                          value={card.holder}
+                          onChange={(event) => setCard({ ...card, holder: event.target.value })}
+                          placeholder="Kart üzerindeki isim"
+                          className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-brand"
+                        />
+                        <div className="grid grid-cols-2 gap-2">
+                          <input
+                            aria-label="Son kullanma tarihi"
+                            value={card.expiry}
+                            onChange={(event) => setCard({ ...card, expiry: event.target.value })}
+                            placeholder="AA/YY"
+                            className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-brand"
+                          />
+                          <input
+                            aria-label="CVV"
+                            value={card.cvv}
+                            onChange={(event) => setCard({ ...card, cvv: event.target.value })}
+                            placeholder="CVV"
+                            inputMode="numeric"
+                            type="password"
+                            className="h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-brand"
+                          />
+                        </div>
+                      </div>
+                      <p className="mt-3 text-[10px] leading-relaxed text-muted">
+                        Demo alanı: kart bilgileriniz kaydedilmez veya sunucuya gönderilmez. Gerçek tahsilat için ödeme sağlayıcısı bağlanmalı.
+                      </p>
+                    </div>
+                  )}
+
+                  {payment === "cod" && (
+                    <div className="flex items-start gap-3 rounded-xl border border-line bg-peach p-4 text-xs text-body">
+                      <Banknote className="size-5 shrink-0 text-brand" />
+                      <p>Kapıda ödeme: kargo teslim edildiğinde nakit veya kart ile ödeme yapılır. Siparişiniz <b className="text-ink">onay bekliyor</b> olarak kaydedilir.</p>
+                    </div>
+                  )}
+
+                  {payment === "transfer" && (
+                    <div className="flex items-start gap-3 rounded-xl border border-line bg-peach p-4 text-xs text-body">
+                      <Landmark className="size-5 shrink-0 text-brand" />
+                      <p>Havale/EFT: ödeme bilgileri sipariş onayından sonra iletilir. Siparişiniz <b className="text-ink">onay bekliyor</b> olarak kaydedilir.</p>
+                    </div>
+                  )}
 
                   <div className="rounded-xl border border-line bg-surface/60 p-4 text-xs">
                     <div className="flex justify-between text-body"><span>Ara toplam</span><span>{formatPrice(subtotal)} TL</span></div>

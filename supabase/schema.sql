@@ -13,6 +13,8 @@ create table if not exists public.orders (
   discount numeric not null default 0,
   total numeric not null,
   coupon text,
+  payment_method text not null default 'card',
+  payment_status text not null default 'pending',
   status text not null default 'Yeni'
 );
 
