@@ -1,21 +1,3 @@
 {
-  "products": [
-    {
-      "oldPrice": 245,
-      "badge": {
-        "label": "231",
-        "tone": "sale"
-      },
-      "brand": "dasdasd",
-      "price": 200,
-      "name": "asd",
-      "stock": "in",
-      "icon": "drill",
-      "reviews": 0,
-      "id": 1,
-      "warranty": false,
-      "rating": 4.5,
-      "category": "elektrikli"
-    }
-  ]
+  "products": []
 }
