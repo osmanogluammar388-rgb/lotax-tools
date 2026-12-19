@@ -107,14 +107,14 @@ Hedef yayın adresi: **https://lotax-tools.pages.dev** (Cloudflare Pages, ücret
 
 > Netlify alt domaini başka hosting'e taşınamaz. Aynı adresi korumak için `lotax.tools` gibi kendi domain'inizi Cloudflare Pages'e bağlamanız gerekir.
 
-1. **GitHub**: `https://github.com/osmanogluammar388-rgb/otomasyondenemetiktok2` repo'su public ve `main` branch'i güncel. Sonraki değişiklikler için:
+1. **GitHub**: `https://github.com/osmanogluammar388-rgb/lotax-tools` repo'su public ve `main` branch'i güncel. Sonraki değişiklikler için:
    ```bash
    git add .
    git commit -m "Aciklama"
    git push
    ```
-2. **Cloudflare Pages**: [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages → Create → Pages → Connect to Git** → GitHub → bu repo. **Project name alanına mutlaka `lotax-tools` yazın**; `*.pages.dev` adresi bu isimden üretilir. Repo adı `otomasyondenemetiktok2` olduğu için varsayılan isim bırakılırsa adres `otomasyondenemetiktok2.pages.dev` olur.
-3. **Build ayarları**: Framework preset **`None`** seçin (`Astro` seçilirse Cloudflare otomatik `astro add cloudflare` çalıştırıp wrangler/adapter ekler; statik site ve Pages Functions kurulumu için gerekmez). Root `/`, build command `npm run build`, build output `dist`. `functions/` klasörü repo kökünde kalmalı; `dist` içine kopyalanmaz, Cloudflare onu ayrıca Functions olarak yayınlar.
+2. **Cloudflare Pages**: [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages → Create → Pages → Connect to Git** → GitHub → bu repo. **Project name alanına mutlaka `lotax-tools` yazın**; `*.pages.dev` adresi bu isimden üretilir. Repo adı da `lotax-tools` olduğu için varsayılan isim zaten doğru gelir.
+3. **Build ayarları**: Framework preset **`None`** seçin (`Astro` seçilirse Cloudflare otomatik `astro add cloudflare` çalıştırıp wrangler/adapter ekler ve deploy adımında `npx wrangler deploy` → `Missing entry-point to Worker script or to assets directory` hatasıyla düşer; statik site ve Pages Functions kurulumu için gerekmez). Root `/`, build command `npm run build`, build output `dist`. `functions/` klasörü repo kökünde kalmalı; `dist` içine kopyalanmaz, Cloudflare onu ayrıca Functions olarak yayınlar. Preset'i değiştirdikten sonra **Deployments → son deploy → Retry deployment** yapın.
 4. **Ortam değişkenleri** (hem Build hem Production/Functions):
    - `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` (boşsa demo modu)
    - `PUBLIC_SHOPIER_PAYMENT_URL=https://www.shopier.com/lotax`

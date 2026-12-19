@@ -3,7 +3,7 @@
 # OAuth uç noktaları: /functions/api/auth.js ve /functions/api/callback.js
 backend:
   name: github
-  repo: osmanogluammar388-rgb/otomasyondenemetiktok2
+  repo: osmanogluammar388-rgb/lotax-tools
   branch: main
   auth_scope: public_repo
   site_domain: https://lotax-tools.pages.dev
