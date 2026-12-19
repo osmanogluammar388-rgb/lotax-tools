@@ -1,13 +1,20 @@
 # Decap CMS yapılandırması
-# Varsayılan olarak Netlify Identity + Git Gateway kullanır.
-# Başka bir hosting kullanıyorsanız backend bölümünü README'deki alternatiflerle değiştirin.
+# Cloudflare Pages + GitHub OAuth ile çalışır (Netlify Identity kullanılmaz).
+# OAuth uç noktaları: /functions/api/auth.js ve /functions/api/callback.js
 backend:
-  name: git-gateway
+  name: github
+  repo: osmanogluammar388-rgb/otomasyondenemetiktok2
   branch: main
+  auth_scope: public_repo
+  site_domain: https://lotax-tools.pages.dev
+  base_url: https://lotax-tools.pages.dev
+  auth_endpoint: /api/auth
 
-# Domain yokken Netlify'in verdiği ücretsiz adresi kullanın.
-# Kendi domain'inizi bağladığınızda burayı da değiştirin.
-site_url: https://lotax-tools.netlify.app
+# Cloudflare Pages'in ücretsiz adresi. Kendi domain'inizi bağlarsanız burayı,
+# backend.base_url, backend.site_domain ve SITE_URL değerlerini birlikte değiştirin.
+site_url: https://lotax-tools.pages.dev
+display_url: https://lotax-tools.pages.dev
+locale: tr
 
 media_folder: public/uploads
 public_folder: /uploads
