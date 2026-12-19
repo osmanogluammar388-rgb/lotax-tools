@@ -1,3 +1,4 @@
+/** @jsxImportSource react */
 import { useEffect, useMemo, useState } from "react";
 import { Check, Heart, LoaderCircle, SearchX, ShoppingCart, SlidersHorizontal, Star, X } from "lucide-react";
 import { Badge } from "../ui/badge";
