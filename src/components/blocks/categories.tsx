@@ -1,16 +1,22 @@
 import { Drill, Hammer, PaintBucket, PlugZap, Ruler, Wrench, type LucideIcon } from "lucide-react";
 import { emitFilter, emitSearch } from "../../lib/store";
+import data from "../../content/products.json";
 
-const categories: { key: string; label: string; count: string; icon: LucideIcon; tone: string }[] = [
-  { key: "elektrikli", label: "Elektrikli Aletler", count: "3.240 ürün", icon: Drill, tone: "bg-brand/10 text-brand" },
-  { key: "el", label: "El Aletleri", count: "2.180 ürün", icon: Hammer, tone: "bg-info/10 text-info" },
-  { key: "baglanti", label: "Bağlantı & Sabitleme", count: "4.650 ürün", icon: Wrench, tone: "bg-success/10 text-success" },
-  { key: "boya", label: "Boya & Kimyasal", count: "980 ürün", icon: PaintBucket, tone: "bg-warning/10 text-warning" },
-  { key: "olcum", label: "Ölçüm & Seviye", count: "740 ürün", icon: Ruler, tone: "bg-sale/10 text-sale" },
-  { key: "temizlik", label: "Temizlik & Bakım", count: "560 ürün", icon: PlugZap, tone: "bg-carbon/10 text-carbon" },
+const categoryConfig: { key: string; label: string; icon: LucideIcon; tone: string }[] = [
+  { key: "elektrikli", label: "Elektrikli Aletler", icon: Drill, tone: "bg-brand/10 text-brand" },
+  { key: "el", label: "El Aletleri", icon: Hammer, tone: "bg-info/10 text-info" },
+  { key: "baglanti", label: "Bağlantı & Sabitleme", icon: Wrench, tone: "bg-success/10 text-success" },
+  { key: "boya", label: "Boya & Kimyasal", icon: PaintBucket, tone: "bg-warning/10 text-warning" },
+  { key: "olcum", label: "Ölçüm & Seviye", icon: Ruler, tone: "bg-sale/10 text-sale" },
+  { key: "temizlik", label: "Temizlik & Bakım", icon: PlugZap, tone: "bg-carbon/10 text-carbon" },
 ];
 
 export function Categories() {
+  const categories = categoryConfig.map((cat) => ({
+    ...cat,
+    count: `${data.products.filter((p) => p.category === cat.key).length} ürün`,
+  }));
+
   function select(key: string) {
     emitSearch("");
     emitFilter(key);
