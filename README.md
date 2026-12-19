@@ -121,7 +121,7 @@ Hedef yayın adresi: **https://lotax-tools.pages.dev** (Cloudflare Pages, ücret
    - `SITE_URL=https://lotax-tools.pages.dev`
    - `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
 5. **GitHub OAuth App**: Homepage ve callback URL'i `https://lotax-tools.pages.dev` olmalı; Client ID/Secret yukarıdaki değişkenlere yazılmalı.
-6. **Deploy**: ilk bağlantı otomatik deploy eder. Sonraki push'lar otomatik yayınlanır. Site: `https://lotax-tools.pages.dev` · Panel: `https://lotax-tools.pages.dev/admin/`.
+6. **Deploy**: ilk bağlantı otomatik deploy eder. Sonraki push'lar otomatik yayınlanır. Cloudflare deploy listesinde **“Empty commit message”** görürsen *Retry deployment* yerine yeni bir commit push et; Cloudflare bazen retry sırasında boş mesajlı deployment oluşturur ve build başlamaz. Site: `https://lotax-tools.pages.dev` · Panel: `https://lotax-tools.pages.dev/admin/`.
 
 Sonradan gerçek domain'e geçiş: Cloudflare Pages → **Custom domains → Add domain** → `lotax.tools` (DNS kayıtları Cloudflare'da yapılır). Ardından `config.yml` içindeki `site_url`, `display_url`, `backend.base_url`, `backend.site_domain`, `.env` / Pages `SITE_URL` ve GitHub OAuth App URL'lerini `https://lotax.tools` olarak güncelleyip push edin.
 
