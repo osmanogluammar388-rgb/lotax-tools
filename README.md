@@ -114,13 +114,15 @@ Hedef yayın adresi: **https://lotax-tools.pages.dev** (Cloudflare Pages, ücret
    git push
    ```
 2. **Cloudflare Pages**: [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages → Create → Pages → Connect to Git** → GitHub → bu repo. **Project name alanına mutlaka `lotax-tools` yazın**; `*.pages.dev` adresi bu isimden üretilir. Repo adı da `lotax-tools` olduğu için varsayılan isim zaten doğru gelir.
-3. **Build ayarları**: Framework preset **`None`** seçin (`Astro` seçilirse Cloudflare otomatik `astro add cloudflare` çalıştırıp wrangler/adapter ekler ve deploy adımında `npx wrangler deploy` → `Missing entry-point to Worker script or to assets directory` hatasıyla düşer; statik site ve Pages Functions kurulumu için gerekmez). Root `/`, build command `npm run build`, build output `dist`. `functions/` klasörü repo kökünde kalmalı; `dist` içine kopyalanmaz, Cloudflare onu ayrıca Functions olarak yayınlar. Preset'i değiştirdikten sonra **Deployments → son deploy → Retry deployment** yapın.
+3. **Build ayarları**: Root `/`, build command `npm run build`, build output `dist`. Cloudflare'ın yeni **Workers Builds** akışında “Framework preset” alanı bulunmaz; deploy adımı `npx wrangler deploy` komutunu çalıştırır. Repo kökündeki `wrangler.jsonc` bu komuta geçerli bir giriş noktası (`worker.js`) ve statik asset klasörü (`dist`) verir, böylece `Missing entry-point to Worker script or to assets directory` hatası oluşmaz. `wrangler.jsonc` olmadan Cloudflare otomatik `astro add cloudflare` çalıştırır ve build patlar. `worker.js`, `/api/auth` ve `/api/callback` yollarını `functions/api/` içindeki handler'lara yönlendirir; diğer yollar `dist` üzerinden statik sunulur. Panelde **Settings → Build → Deploy command** alanı varsa `npx wrangler deploy` olarak kalsın, değiştirmeyin.
 4. **Ortam değişkenleri** (hem Build hem Production/Functions):
    - `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` (boşsa demo modu)
    - `PUBLIC_SHOPIER_PAYMENT_URL=https://www.shopier.com/lotax`
    - `SITE_URL=https://lotax-tools.pages.dev`
    - `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
    - `NODE_VERSION=22`
+   
+   `PUBLIC_*` değerleri derleme sırasında okunur; Workers Builds kullanıyorsanız bunları **Settings → Build → Build variables and secrets** bölümüne de ekleyin. `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` ise Worker çalışma zamanında okunur; **Settings → Variables and Secrets** içinde kalmalı.
 5. **GitHub OAuth App**: Homepage ve callback URL'i `https://lotax-tools.pages.dev` olmalı; Client ID/Secret yukarıdaki değişkenlere yazılmalı.
 6. **Deploy**: ilk bağlantı otomatik deploy eder. Sonraki push'lar otomatik yayınlanır. Cloudflare deploy listesinde **“Empty commit message”** görürsen *Retry deployment* yerine yeni bir commit push et; Cloudflare bazen retry sırasında boş mesajlı deployment oluşturur ve build başlamaz. Site: `https://lotax-tools.pages.dev` · Panel: `https://lotax-tools.pages.dev/admin/`.
 
