@@ -117,3 +117,9 @@
     scroll-behavior: auto !important;
   }
 }
+@layer utilities {
+  .dark {
+    background-color: #09090b;
+    color: #fafafa;
+  }
+}
