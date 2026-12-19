@@ -6,14 +6,14 @@ backend:
   repo: osmanogluammar388-rgb/otomasyondenemetiktok2
   branch: main
   auth_scope: public_repo
-  site_domain: https://otomasyondenemetiktok2.pages.dev
-  base_url: https://otomasyondenemetiktok2.pages.dev
+  site_domain: https://lotax-tools.pages.dev
+  base_url: https://lotax-tools.pages.dev
   auth_endpoint: /api/auth
 
 # Cloudflare Pages'in ücretsiz adresi. Kendi domain'inizi bağlarsanız burayı,
 # backend.base_url, backend.site_domain ve SITE_URL değerlerini birlikte değiştirin.
-site_url: https://otomasyondenemetiktok2.pages.dev
-display_url: https://otomasyondenemetiktok2.pages.dev
+site_url: https://lotax-tools.pages.dev
+display_url: https://lotax-tools.pages.dev
 locale: tr
 
 media_folder: public/uploads

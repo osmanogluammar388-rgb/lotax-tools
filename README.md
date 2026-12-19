@@ -10,11 +10,11 @@ Yayında giriş **GitHub OAuth** ile yapılır; Netlify Identity kullanılmaz. N
 
 1. GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**:
    - **Application name:** `Lotax Tools CMS`
-   - **Homepage URL:** `https://otomasyondenemetiktok2.pages.dev`
-   - **Authorization callback URL:** `https://otomasyondenemetiktok2.pages.dev`
+   - **Homepage URL:** `https://lotax-tools.pages.dev`
+   - **Authorization callback URL:** `https://lotax-tools.pages.dev`
 2. Client ID ve Client Secret değerlerini Cloudflare Pages → **Settings → Environment variables** bölümüne `GITHUB_CLIENT_ID` ve `GITHUB_CLIENT_SECRET` olarak ekleyin (hem build hem Functions ortamı için).
 3. Repo public olduğu için `auth_scope: public_repo` yeterlidir. Repo gizli yapılırsa `repo` olarak değiştirin.
-4. `public/admin/config.yml` içindeki `site_url`, `display_url`, `backend.base_url` ve `backend.site_domain` şu an `https://otomasyondenemetiktok2.pages.dev`. Kendi domain'iniz bağlanırsa dördünü ve `SITE_URL` değerini birlikte güncelleyin.
+4. `public/admin/config.yml` içindeki `site_url`, `display_url`, `backend.base_url` ve `backend.site_domain` şu an `https://lotax-tools.pages.dev`. Kendi domain'iniz bağlanırsa dördünü ve `SITE_URL` değerini birlikte güncelleyin.
 5. Artık `/admin/` → **Ürünler / İndirim Kodları / Site Ayarları** bölümlerinden düzenleme yapabilirsiniz. Kaydetme GitHub'a commit atar, Cloudflare Pages siteyi otomatik yeniden derler.
 
 > OAuth yalnızca production adresinde çalışır. `*.pages.dev` preview URL'leri için ayrı OAuth App gerekir.
@@ -53,7 +53,7 @@ Kurulum:
 
 1. Shopier hesabınızda ürün/ödeme bağlantısını oluşturun.
 2. Cloudflare Pages → **Settings → Environment variables** içine `PUBLIC_SHOPIER_PAYMENT_URL` ekleyin (build ortamında da mevcut olmalı).
-3. `SITE_URL` değerini site adresinizle eşleştirin (`https://otomasyondenemetiktok2.pages.dev`).
+3. `SITE_URL` değerini site adresinizle eşleştirin (`https://lotax-tools.pages.dev`).
 4. Yeni bir commit push edin veya **Deployments → Retry deployment** yapın.
 
 Notlar:
@@ -103,7 +103,7 @@ Repo'lar klonlanmadı; sadece gerekli desenler alındı. `lucide-react`, Node SS
 
 ## Yayına alma
 
-Hedef yayın adresi: **https://otomasyondenemetiktok2.pages.dev** (Cloudflare Pages, ücretsiz plan). Eski `https://lotax-tools.netlify.app` adresi Netlify kredi nedeniyle askıda olduğu için güncel kodu almaz; yeni adres asıl adres kabul edilir.
+Hedef yayın adresi: **https://lotax-tools.pages.dev** (Cloudflare Pages, ücretsiz plan). Eski `https://lotax-tools.netlify.app` adresi Netlify kredi nedeniyle askıda olduğu için güncel kodu almaz; yeni adres asıl adres kabul edilir.
 
 > Netlify alt domaini başka hosting'e taşınamaz. Aynı adresi korumak için `lotax.tools` gibi kendi domain'inizi Cloudflare Pages'e bağlamanız gerekir.
 
@@ -113,15 +113,15 @@ Hedef yayın adresi: **https://otomasyondenemetiktok2.pages.dev** (Cloudflare Pa
    git commit -m "Aciklama"
    git push
    ```
-2. **Cloudflare Pages**: [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages → Create → Pages → Connect to Git** → GitHub → bu repo.
+2. **Cloudflare Pages**: [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages → Create → Pages → Connect to Git** → GitHub → bu repo. **Project name alanına mutlaka `lotax-tools` yazın**; `*.pages.dev` adresi bu isimden üretilir. Repo adı `otomasyondenemetiktok2` olduğu için varsayılan isim bırakılırsa adres `otomasyondenemetiktok2.pages.dev` olur.
 3. **Build ayarları**: Framework preset `Astro` (veya None), root `/`, build command `npm run build`, build output `dist`. `functions/` klasörü repo kökünde kalmalı; `dist` içine kopyalanmaz, Cloudflare onu ayrıca Functions olarak yayınlar.
 4. **Ortam değişkenleri** (hem Build hem Production/Functions):
    - `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` (boşsa demo modu)
    - `PUBLIC_SHOPIER_PAYMENT_URL=https://www.shopier.com/lotax`
-   - `SITE_URL=https://otomasyondenemetiktok2.pages.dev`
+   - `SITE_URL=https://lotax-tools.pages.dev`
    - `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
-5. **GitHub OAuth App**: Homepage ve callback URL'i `https://otomasyondenemetiktok2.pages.dev` olmalı; Client ID/Secret yukarıdaki değişkenlere yazılmalı.
-6. **Deploy**: ilk bağlantı otomatik deploy eder. Sonraki push'lar otomatik yayınlanır. Cloudflare deploy listesinde **“Empty commit message”** görürsen *Retry deployment* yerine yeni bir commit push et; Cloudflare bazen retry sırasında boş mesajlı deployment oluşturur ve build başlamaz. Site: `https://otomasyondenemetiktok2.pages.dev` · Panel: `https://otomasyondenemetiktok2.pages.dev/admin/`.
+5. **GitHub OAuth App**: Homepage ve callback URL'i `https://lotax-tools.pages.dev` olmalı; Client ID/Secret yukarıdaki değişkenlere yazılmalı.
+6. **Deploy**: ilk bağlantı otomatik deploy eder. Sonraki push'lar otomatik yayınlanır. Cloudflare deploy listesinde **“Empty commit message”** görürsen *Retry deployment* yerine yeni bir commit push et; Cloudflare bazen retry sırasında boş mesajlı deployment oluşturur ve build başlamaz. Site: `https://lotax-tools.pages.dev` · Panel: `https://lotax-tools.pages.dev/admin/`.
 
 Sonradan gerçek domain'e geçiş: Cloudflare Pages → **Custom domains → Add domain** → `lotax.tools` (DNS kayıtları Cloudflare'da yapılır). Ardından `config.yml` içindeki `site_url`, `display_url`, `backend.base_url`, `backend.site_domain`, `.env` / Pages `SITE_URL` ve GitHub OAuth App URL'lerini `https://lotax.tools` olarak güncelleyip push edin.
 
