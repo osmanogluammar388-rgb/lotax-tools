@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Search, ShoppingCart, Truck, X } from "lucide-react";
 import { ButtonLink } from "../ui/button";
+import { ThemeToggle } from "../ui/theme-toggle";
 import { cartCount, useCart } from "../../lib/cart";
 import { siteSettings } from "../../lib/coupons";
 import { emitCartOpen, emitFilter, emitSearch } from "../../lib/store";
@@ -120,6 +121,8 @@ export function Header() {
                 </span>
               )}
             </button>
+            
+            <ThemeToggle />
 
             <ButtonLink href="#urunler" size="sm" className="hidden sm:inline-flex">
               Ürünleri Keşfet
