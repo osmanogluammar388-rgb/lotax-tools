@@ -1,52 +1,20 @@
-import { useEffect, useMemo, useState } from "react";
-import { Check, ShoppingCart, X } from "lucide-react";
-import { Button } from "../ui/button";
-import { addToCart } from "../../lib/cart";
-import { formatPrice, products, type CategoryKey, type Product } from "../../lib/products";
-import { cn } from "../../lib/utils";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-export function Catalog() {
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
-
-  function handleAdd(product: Product) {
-    addToCart(product);
-    setToast(product.name);
-    window.setTimeout(() => setToast(null), 2600);
+@layer base {
+  html { 
+    scroll-behavior: smooth; 
+    scroll-padding-top: 7rem; 
   }
+  body { 
+    background-color: #ffffff;
+    color: #09090b;
+    font-family: sans-serif;
+  }
+}
 
-  return (
-    <section id="urunler" className="py-16 container-x">
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {products.map((product) => (
-          <article key={product.id} className="surface-card flex flex-col rounded-2xl p-4 transition-all hover:shadow-lg">
-            <div className="cursor-pointer" onClick={() => setSelectedProduct(product)}>
-              <img src={product.image} alt={product.name} className="h-48 w-full object-contain" />
-              <p className="text-[10px] font-bold text-muted uppercase mt-3">{product.brand}</p>
-              <h3 className="text-sm font-bold text-ink mt-1 line-clamp-2">{product.name}</h3>
-              <p className="mt-2 text-lg font-extrabold text-ink">₺{formatPrice(product.price)}</p>
-            </div>
-            <Button className="mt-4 w-full" onClick={() => handleAdd(product)}>
-              <ShoppingCart className="size-4 mr-2" /> Sepete Ekle
-            </Button>
-          </article>
-        ))}
-      </div>
-
-      {selectedProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedProduct(null)}>
-          <div className="bg-white p-8 rounded-2xl max-w-lg w-full relative" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setSelectedProduct(null)} className="absolute top-4 right-4"><X /></button>
-            <img src={selectedProduct.image} className="w-full h-64 object-contain" />
-            <h2 className="text-2xl font-bold mt-4">{selectedProduct.name}</h2>
-            <p className="mt-2 text-body">{selectedProduct.description || "Açıklama mevcut değil."}</p>
-            <div className="mt-6 flex justify-between items-center">
-              <span className="text-2xl font-bold">₺{formatPrice(selectedProduct.price)}</span>
-              <Button onClick={() => { handleAdd(selectedProduct); setSelectedProduct(null); }}>Sepete Ekle</Button>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-  );
+.dark {
+  background-color: #09090b;
+  color: #fafafa;
 }
