@@ -1,26 +1,23 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Header } from "../components/blocks/header";
-import { Hero } from "../components/blocks/hero";
-import { BrandStrip } from "../components/blocks/brand-strip";
 import { Categories } from "../components/blocks/categories";
-import { Campaign } from "../components/blocks/campaign";
-import { Catalog } from "../components/blocks/catalog";
-import { Trust } from "../components/blocks/trust";
-import { CartDrawer } from "../components/blocks/cart-drawer";
-import { Footer } from "../components/blocks/footer";
 ---
 
-<Layout>
+<Layout title="Lotax Tools | Hırdavat E-Ticaret Sitesi">
   <Header client:load />
-  <CartDrawer client:load />
+  
   <main>
-    <Hero />
-    <BrandStrip />
-    <Categories client:visible />
-    <Campaign client:visible />
-    <Catalog client:visible />
-    <Trust />
+    <section id="ust" class="py-16 text-center">
+      <h1 class="text-5xl font-extrabold text-ink">İşinizi güçlendiren araçlar.</h1>
+      <p class="mt-4 text-body text-lg">Lotax Tools ile profesyonel hırdavat çözümleri.</p>
+    </section>
+
+    <Categories client:load />
+
+    <section id="urunler" class="py-16 container-x">
+      <h2 class="text-3xl font-extrabold text-ink mb-8">Ürünlerimiz</h2>
+      <p class="text-muted">Ürün listesi şu an güncelleniyor.</p>
+    </section>
   </main>
-  <Footer />
 </Layout>
