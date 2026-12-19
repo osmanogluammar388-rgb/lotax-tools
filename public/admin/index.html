@@ -9,6 +9,22 @@
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
+    <script>
+      // Davet/onay/sifre sifirlama tokenlari geldiğinde widget acilsin ve giristen sonra admin'e donsun.
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", function (user) {
+          if (!user) {
+            window.netlifyIdentity.on("login", function () {
+              document.location.href = "/admin/";
+            });
+          }
+          var hash = window.location.hash || "";
+          if (!user && /(invite_token|confirmation_token|recovery_token)=/.test(hash)) {
+            window.netlifyIdentity.open();
+          }
+        });
+      }
+    </script>
     <script src="https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js"></script>
   </body>
 </html>

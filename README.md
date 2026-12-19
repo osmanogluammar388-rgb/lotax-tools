@@ -51,30 +51,28 @@ Sipariş formu ürünleri, ara toplamı, indirimi ve teslimat bilgilerini Supaba
 
 Anahtarlar boşsa site **demo modunda** çalışır: siparişler tarayıcının `localStorage` alanına (`lotax:demo-orders`) kaydedilir, gerçek sipariş olmaz.
 
-## iyzico ile gerçek kart ödeme
+## Shopier ile kart ödeme
 
-Akış: müşteri formu doldurur → `/.netlify/functions/iyzico-checkout` siparişi Supabase'e `pending` olarak yazar ve iyzico Checkout Form oturumu açar → müşteri iyzico sayfasında kartını girer → iyzico `/.netlify/functions/iyzico-callback` adresine döner → function `checkoutForm.retrieve` ile sonucu doğrulayıp siparişi `paid`/`failed` olarak günceller → `/odeme-sonucu/` sayfasına yönlendirir.
+Akış: müşteri formu doldurur → sipariş önce Supabase'e (veya demo modunda tarayıcıya) `pending` olarak kaydedilir → `PUBLIC_SHOPIER_PAYMENT_URL` tanımlıysa müşteri Shopier ödeme sayfasına yönlendirilir. Shopier tarafında kart bilgileri Shopier'da girilir; kart verisi bu siteye gelmez.
 
 Kurulum:
 
-1. [iyzico](https://iyzico.com) → üye iş yeri başvurusu (test için sandbox hesabı yeterli).
-2. iyzico panelinden **API Key** ve **Secret Key** alın. Test için `IYZIPAY_URI=https://sandbox-api.iyzipay.com`, canlı için `https://api.iyzipay.com`.
-3. Netlify → **Site configuration → Environment variables** şunları ekleyin:
-   `IYZIPAY_API_KEY`, `IYZIPAY_SECRET_KEY`, `IYZIPAY_URI`, `SITE_URL=https://lotax-tools.netlify.app`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
-4. Supabase SQL Editor içinde `supabase/schema.sql`'i tekrar çalıştırın (iyzico kolonları `add column if not exists` ile eklenir).
-5. iyzico panelinde **callback URL** alanına `https://lotax-tools.netlify.app/.netlify/functions/iyzico-callback` girin. (Kod bunu isteğe de gönderir; panelde tanımlı olması zorunludur.)
-6. **Trigger deploy** → kartlı ödeme canlıya geçer. Anahtarlar yoksa Kart seçeneği demo kayıt akışına düşer.
+1. Shopier hesabınızda ürün/ödeme bağlantısını oluşturun.
+2. Netlify → **Site configuration → Environment variables** içine `PUBLIC_SHOPIER_PAYMENT_URL` ekleyin.
+3. `SITE_URL` değerini site adresinizle eşleştirin (`https://lotax-tools.netlify.app`).
+4. **Trigger deploy** yapın.
 
-> Netlify site adınız farklıysa `SITE_URL`, `site_url` ve callback URL'ini o adresle değiştirin; aksi halde yönlendirme boş adrese gider.
+Notlar:
+
+- Bu entegrasyon "siparişi kaydet + Shopier linkine yönlendir" modelidir. Shopier callback/webhook ile siparişin otomatik `paid` işaretlenmesi için ayrıca Shopier API/webhook entegrasyonu gerekir.
+- `PUBLIC_SHOPIER_PAYMENT_URL` boşsa sipariş yine kaydedilir; müşteri ödeme linki tanımlanınca bilgilendirilir.
+- Havale/EFT seçeneğinde T.C. kimlik no zorunludur ve siparişle birlikte kaydedilir.
 
 ### Güvenlik notu
 
 - `PUBLIC_SUPABASE_ANON_KEY` istemcide görünür; normaldir. SQL'de RLS açık ve ziyaretçiye **sadece INSERT** izni verilmiştir.
-- Kupon kontrolü şu an tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Supabase Edge Function'a taşımanız gerekir; aksi halde kodlar gzip ile incelenebilir.
-- Ödeme adımında şu an sadece **Havale/EFT** görünür (kapıda ödeme kaldırıldı, Kart geçici gizli). Havale'de **T.C. kimlik no** zorunludur ve siparişle birlikte kaydedilir. Kart seçeneğini geri açmak için `src/components/blocks/cart-drawer.tsx` içindeki `CARD_PAYMENT_ENABLED = false` değerini `true` yapın. Kart açıkken müşteri iyzico'nun hosted ödeme sayfasına yönlendirilir; **kart numarası, son kullanma ve CVV sitemize hiç gelmez**. iyzico API'si kartlı ödemede alıcı T.C. kimlik no da istediği için Kart geri açıldığında bu alanı tekrar eklemek gerekir.
-- **Shopier**: ürün kartına "Shopier'de öde" butonu, CMS'deki **Shopier linki** alanı doluysa görünür. Link yeni sekmede açılır; ödeme Shopier'in kendi ürün sayfasında yapılır. Shopier bireysel üyelik destekler (kimlik + kişisel banka hesabı, şirket gerekmez). Çoklu ürün sepeti Shopier'e otomatik aktarılmaz; ürün linki tek ürün içindir. Tam entegrasyon için Shopier REST API (`/products`, `order.created` webhook) kullanılabilir.
-- `SUPABASE_SERVICE_ROLE_KEY` yalnızca Netlify Function tarafında kullanılır, asla tarayıcıya gönderilmez. RLS açık olduğu için servis anahtarı satır güncellemesini yapabilir.
-- Kupon kontrolü hâlâ tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Function'a taşıyın.
+- `SUPABASE_SERVICE_ROLE_KEY` (kullanılıyorsa) yalnızca sunucu tarafında tutulmalı, tarayıcıya gönderilmemelidir.
+- Kupon kontrolü şu an tarayıcıda yapılır. Ciddi indirimler için kupon doğrulamasını bir Supabase Edge Function/Netlify Function'a taşıyın.
 
 ## Renk sistemi
 
@@ -125,7 +123,7 @@ Hedef yayın adresi: **https://lotax-tools.netlify.app**. Marka adı `lotax.tool
 3. **Netlify**: repo zaten import edildi ve yayında (*Add new site → Import an existing repository → GitHub* yoluyla). `netlify.toml` build ayarlarını otomatik okur (`npm run build` → `dist`).
 4. **Site adı**: Netlify → *Site configuration → Change site name* → `lotax-tools`. Adres `https://lotax-tools.netlify.app` olur; kod tarafı bu adrese hazır. Name değişikliği sonrası Netlify otomatik deploy tetikler.
 5. **Admin girişi**: Identity → Enable Identity, Git Gateway → Enable, *Invite users* ile kendi mailinizi davet edin. Panel: `https://lotax-tools.netlify.app/admin/index.html` (`config.yml` içindeki `site_url` bu adresle eşleşmeli).
-6. **Supabase + iyzico**: yukarıdaki bölümlere göre environment variable'ları ekleyip *Trigger deploy*.
+6. **Supabase + Shopier**: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` ve `PUBLIC_SHOPIER_PAYMENT_URL` değerlerini Netlify env'e ekleyip *Trigger deploy*.
 7. Site: `https://lotax-tools.netlify.app` · Panel: `https://lotax-tools.netlify.app/admin/index.html`
 
 Sonradan gerçek domain'e geçiş: Netlify → *Domain management → Add custom domain* → `lotax.tools`, DNS kayıtlarını yapın, ardından `config.yml`, `SITE_URL` ve iyzico callback URL'ini `https://lotax.tools` olarak güncelleyip push edin.

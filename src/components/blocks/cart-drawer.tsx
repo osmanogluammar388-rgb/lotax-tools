@@ -24,14 +24,11 @@ import { CART_OPEN_EVENT } from "../../lib/store";
 import { cn } from "../../lib/utils";
 
 type Stage = "cart" | "checkout" | "success";
-type PaymentMethod = "card" | "transfer";
-
-// iyzico anahtarları girilene kadar kart seçeneği gizli; geri açmak için true yapın.
-const CARD_PAYMENT_ENABLED = false;
+type PaymentMethod = "shopier" | "transfer";
 
 const paymentOptions: { key: PaymentMethod; label: string; icon: typeof CreditCard }[] = [
-  ...(CARD_PAYMENT_ENABLED ? [{ key: "card" as const, label: "Kart", icon: CreditCard }] : []),
-  { key: "transfer", label: "Havale", icon: Landmark },
+  { key: "shopier", label: "Kart (Shopier)", icon: CreditCard },
+  { key: "transfer", label: "Havale/EFT", icon: Landmark },
 ];
 
 export function CartDrawer() {
@@ -49,7 +46,7 @@ export function CartDrawer() {
     identityNumber: "",
     city: "",
   });
-  const [payment, setPayment] = useState<PaymentMethod>(CARD_PAYMENT_ENABLED ? "card" : "transfer");
+  const [payment, setPayment] = useState<PaymentMethod>("shopier");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<OrderResult | null>(null);
@@ -70,7 +67,7 @@ export function CartDrawer() {
       setCode("");
       setAppliedCode(null);
       setCouponMessage(null);
-      setPayment(CARD_PAYMENT_ENABLED ? "card" : "transfer");
+      setPayment("shopier");
       setCustomer({ name: "", phone: "", address: "", note: "", email: "", identityNumber: "", city: "" });
     };
     const onKey = (event: KeyboardEvent) => {
@@ -123,48 +120,17 @@ export function CartDrawer() {
       setError("Havale/EFT için T.C. kimlik numarası zorunlu.");
       return;
     }
-    if (payment === "card" && (!customer.email.trim() || !customer.city.trim())) {
-      setError("Kartlı ödeme için e-posta ve şehir zorunlu.");
+    if (payment === "shopier" && !customer.email.trim()) {
+      setError("Kart ile ödeme için e-posta zorunlu.");
       return;
     }
     setSubmitting(true);
     setError("");
     try {
-      if (payment === "card") {
-        const response = await fetch("/.netlify/functions/iyzico-checkout", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            customer_name: customer.name.trim(),
-            phone: customer.phone.trim(),
-            email: customer.email.trim(),
-            identity_number: customer.identityNumber.trim() || undefined,
-            city: customer.city.trim(),
-            address: customer.address.trim(),
-            note: customer.note.trim() || undefined,
-            items,
-            subtotal,
-            discount,
-            total,
-            coupon: appliedCode,
-          }),
-        });
-        const data = (await response.json().catch(() => ({}))) as {
-          configured?: boolean;
-          paymentPageUrl?: string | null;
-          error?: string;
-        };
-        if (!response.ok && data.error) throw new Error(data.error);
-        if (data.configured) {
-          if (!data.paymentPageUrl) throw new Error("iyzico ödeme sayfası adresi alınamadı.");
-          window.location.assign(data.paymentPageUrl);
-          return;
-        }
-        // Anahtarlar henüz eklenmediyse demo kayıt akışına devam ediyoruz.
-      }
       const order = await submitOrder({
         customer_name: customer.name.trim(),
         phone: customer.phone.trim(),
+        email: customer.email.trim() || undefined,
         address: customer.address.trim(),
         identity_number: customer.identityNumber.trim() || undefined,
         note: customer.note.trim() || undefined,
@@ -174,9 +140,34 @@ export function CartDrawer() {
         total,
         coupon: appliedCode,
         payment_method: payment,
-        payment_status: payment === "card" ? "paid" : "pending",
+        payment_status: "pending",
       });
       setResult(order);
+
+      const shopierBase = ((import.meta.env.PUBLIC_SHOPIER_PAYMENT_URL as string | undefined) || "").trim();
+      if (payment === "shopier" && shopierBase) {
+        let redirectUrl = "";
+        try {
+          const url = new URL(shopierBase);
+          url.searchParams.set("platform_order_id", String(order.id));
+          url.searchParams.set("amount", String(total));
+          redirectUrl = url.toString();
+        } catch {
+          // Geçersiz URL ise sipariş kaydı korunur, kullanıcı başarı ekranında bilgilendirilir.
+          redirectUrl = "";
+        }
+        clearCart();
+        setAppliedCode(null);
+        setCode("");
+        setCustomer({ name: "", phone: "", address: "", note: "", email: "", identityNumber: "", city: "" });
+        if (redirectUrl) {
+          window.location.href = redirectUrl;
+          return;
+        }
+        setStage("success");
+        return;
+      }
+
       clearCart();
       setAppliedCode(null);
       setCode("");
@@ -237,9 +228,13 @@ export function CartDrawer() {
                 ? " Supabase ayarlanmadığı için sipariş demo modunda kaydedildi."
                 : " Siparişiniz Supabase'e gönderildi."}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-body">
+                        <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-body">
               <CreditCard className="size-4 text-brand" />
-              Ödeme: {payment === "card" ? "Kart (iyzico anahtarları eklenmediği için demo mod)" : "Havale/EFT — onay bekleniyor"}
+              {payment === "shopier"
+                ? (((import.meta.env.PUBLIC_SHOPIER_PAYMENT_URL as string | undefined) || "").trim()
+                    ? "Sipariş alındı. Shopier ödeme sayfasına yönlendirildiniz."
+                    : "Sipariş alındı. Shopier ödeme bağlantısı tanımlanınca ödeme linki iletilecek.")
+                : "Havale/EFT seçildi. Ödeme bilgisi onay sonrası iletilecek."}
             </p>
             <Button className="mt-7 w-full" onClick={() => setOpen(false)}>
               Alışverişe devam et
@@ -395,30 +390,20 @@ export function CartDrawer() {
                     />
                   </div>
 
-                  {payment === "card" && (
-                    <>
-                      <div>
-                        <label htmlFor="email" className="text-xs font-bold text-ink">E-posta</label>
-                        <input
-                          id="email"
-                          type="email"
-                          value={customer.email}
-                          onChange={(event) => setCustomer({ ...customer, email: event.target.value })}
-                          placeholder="ornek@eposta.com"
-                          className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="sehir" className="text-xs font-bold text-ink">Şehir</label>
-                        <input
-                          id="sehir"
-                          value={customer.city}
-                          onChange={(event) => setCustomer({ ...customer, city: event.target.value })}
-                          placeholder="İstanbul"
-                          className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
-                        />
-                      </div>
-                    </>
+                  {payment === "shopier" && (
+                    <div>
+                      <label htmlFor="email" className="text-xs font-bold text-ink">E-posta</label>
+                      <input
+                        id="email"
+                        type="email"
+                        required
+                        value={customer.email}
+                        onChange={(event) => setCustomer({ ...customer, email: event.target.value })}
+                        placeholder="ornek@eposta.com"
+                        className="mt-1.5 h-11 w-full rounded-lg border border-line px-3 text-sm outline-none focus:border-brand"
+                      />
+                      <p className="mt-1.5 text-[11px] text-muted">Sipariş ve Shopier ödeme bağlantısı için gerekli.</p>
+                    </div>
                   )}
 
                   <div>
@@ -445,11 +430,11 @@ export function CartDrawer() {
                     </div>
                   </div>
 
-                  {payment === "card" && (
+                  {payment === "shopier" && (
                     <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/60 p-4 text-xs text-body">
                       <LockKeyhole className="mt-0.5 size-5 shrink-0 text-brand" />
                       <p>
-                        Kart numarası, son kullanma tarihi ve CVV <b className="text-ink">iyzico'nun güvenli ödeme sayfasında</b> alınır. Bu bilgiler sitemize hiç gelmez ve kaydedilmez. Siparişi gönderdiğinde ödeme sayfasına yönlendirilirsin.
+                        Siparişiniz kaydedildikten sonra <b className="text-ink">Shopier güvenli ödeme sayfasına</b> yönlendirilirsiniz. Kart bilgileri sitemize hiç gelmez.
                       </p>
                     </div>
                   )}
@@ -521,9 +506,9 @@ export function CartDrawer() {
                     >
                       {submitting ? <LoaderCircle className="size-4 animate-spin" /> : <Check className="size-4" />}
                       {submitting
-                        ? "Yönlendiriliyor..."
-                        : payment === "card"
-                          ? `Güvenli ödemeye geç · ${formatPrice(total)} TL`
+                        ? "İşleniyor..."
+                        : payment === "shopier"
+                          ? `Siparişi ver ve öde · ${formatPrice(total)} TL`
                           : `Siparişi gönder · ${formatPrice(total)} TL`}
                     </Button>
                     <button

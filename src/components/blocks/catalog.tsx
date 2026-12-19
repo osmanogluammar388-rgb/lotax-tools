@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, ExternalLink, Heart, LoaderCircle, SearchX, ShoppingCart, SlidersHorizontal, Star } from "lucide-react";
+import { Check, Heart, LoaderCircle, SearchX, ShoppingCart, SlidersHorizontal, Star } from "lucide-react";
 import { Badge } from "../ui/badge";
-import { Button, ButtonLink } from "../ui/button";
+import { Button } from "../ui/button";
 import { addToCart } from "../../lib/cart";
 import { categoryLabels, formatPrice, productIcon, products, type CategoryKey, type Product } from "../../lib/products";
 import { FILTER_EVENT, SEARCH_EVENT } from "../../lib/store";
@@ -241,19 +241,7 @@ function ProductCard({
           {justAdded ? "Eklendi!" : "Sepete Ekle"}
         </Button>
 
-        {product.shopierUrl && (
-          <ButtonLink
-            variant="outline"
-            size="sm"
-            href={product.shopierUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 w-full"
-          >
-            Shopier'de öde
-            <ExternalLink className="size-3.5" />
-          </ButtonLink>
-        )}
+
       </div>
     </article>
   );

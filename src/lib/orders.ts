@@ -3,6 +3,7 @@ import type { CartItem } from "./cart";
 export interface OrderPayload {
   customer_name: string;
   phone: string;
+  email?: string;
   address: string;
   identity_number?: string;
   note?: string;
@@ -11,7 +12,7 @@ export interface OrderPayload {
   discount: number;
   total: number;
   coupon: string | null;
-  payment_method: "card" | "transfer";
+  payment_method: "shopier" | "transfer";
   payment_status: "paid" | "pending";
 }
 
