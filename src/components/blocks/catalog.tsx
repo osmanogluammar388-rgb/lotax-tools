@@ -58,19 +58,21 @@ export function Catalog() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((product) => (
-            <article key={product.id} className="surface-card group flex h-full flex-col overflow-hidden rounded-2xl transition-all hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lg cursor-pointer" onClick={() => setSelectedProduct(product)}>
-              <div className="relative grid h-48 place-items-center overflow-hidden bg-white">
-                <img src={product.image} alt={product.name} loading="lazy" className="h-40 w-full object-contain" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {visible.map((product) => (
+            <article key={product.id} className="surface-card group flex h-full flex-col overflow-hidden rounded-2xl p-4 transition-all hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lg">
+              <div className="cursor-pointer" onClick={() => setSelectedProduct(product)}>
+                <img src={product.image} alt={product.name} className="h-40 w-full object-contain" />
+                <p className="text-[10px] font-bold text-muted uppercase mt-3">{product.brand}</p>
+                <h3 className="text-sm font-bold text-ink mt-1 line-clamp-2">{product.name}</h3>
+                <p className="mt-2 text-lg font-extrabold text-ink">₺{formatPrice(product.price)}</p>
               </div>
-              <div className="p-4">
-                <p className="text-[10px] font-bold text-muted uppercase">{product.brand}</p>
-                <h3 className="text-xs font-bold text-ink mt-1 line-clamp-2">{product.name}</h3>
-                <p className="mt-2 text-sm font-extrabold text-ink">₺{formatPrice(product.price)}</p>
-              </div>
+              <Button className="mt-4 w-full" onClick={() => handleAdd(product)}>
+                <ShoppingCart className="size-4 mr-2" /> Sepete Ekle
+              </Button>
             </article>
           ))}
         </div>
-      </div>
 
       {selectedProduct && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedProduct(null)}>
