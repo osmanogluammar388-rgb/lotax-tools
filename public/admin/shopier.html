@@ -133,13 +133,23 @@
         return String(value || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
       }
 
+      async function readJsonResponse(res) {
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch {
+          const preview = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+          throw new Error(preview ? `Sunucu JSON yerine başka yanıt döndürdü: ${preview}` : 'Sunucudan boş/Geçersiz yanıt geldi.');
+        }
+      }
+
       $('fetchBtn').addEventListener('click', async () => {
         $('fetchBtn').disabled = true;
         msg('Shopier mağazası okunuyor…');
         try {
-          const withDesc = $('withDesc').checked ? '&descriptions=1' : '';
-          const res = await fetch('/api/shopier-import' + withDesc);
-          const data = await res.json();
+          const withDesc = $('withDesc').checked ? '?descriptions=1' : '';
+          const res = await fetch('/api/shopier-import' + withDesc, { headers: { accept: 'application/json' } });
+          const data = await readJsonResponse(res);
           if (!res.ok) throw new Error(data.error || 'Ürünler çekilemedi.');
           products = data.products || [];
           render();
