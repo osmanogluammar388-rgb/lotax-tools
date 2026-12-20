@@ -7,6 +7,7 @@ function renderBody(status, content) {
   <body>
     <script>
       const receiveMessage = (message) => {
+        if (message.source !== window.opener) return;
         window.opener.postMessage(
           'authorization:github:${status}:${JSON.stringify(content)}',
           message.origin,
@@ -31,71 +32,66 @@ function page(status, content, clearCookie) {
 
 function readCookie(request, name) {
   const raw = request.headers.get('cookie') || '';
-  const match = raw.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
-  return match ? decodeURIComponent(match[1]) : '';
+  const prefix = `${name}=`;
+  const found = raw.split(';').map((part) => part.trim()).find((part) => part.startsWith(prefix));
+  return found ? found.slice(prefix.length) : '';
+}
+
+function cleanOrigin(value) {
+  if (!value) return '';
+  try {
+    const u = new URL(String(value));
+    return `${u.protocol}//${u.host}`;
+  } catch {
+    return '';
+  }
 }
 
 export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
-  const secure = url.protocol === 'https:' ? 'Secure; ' : '';
-  const clearCookie = `${STATE_COOKIE}=; Path=/api; HttpOnly; ${secure}SameSite=Lax; Max-Age=0`;
+  const siteOrigin = cleanOrigin(env.SITE_URL) || url.origin;
+  const clearCookie = `${STATE_COOKIE}=; Path=/api; HttpOnly; Max-Age=0`;
+
+  const expectedState = readCookie(request, STATE_COOKIE);
+  const state = url.searchParams.get('state') || '';
+  if (!expectedState || state !== expectedState) {
+    return page('error', { message: 'Güvenlik doğrulaması başarısız (state eşleşmiyor). Lütfen tekrar deneyin.' }, clearCookie);
+  }
+
+  const code = url.searchParams.get('code');
+  if (!code) {
+    return page('error', { message: url.searchParams.get('error_description') || 'GitHub yetkilendirme kodu alınamadı.' }, clearCookie);
+  }
 
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
-    return page(
-      'error',
-      { message: 'GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET tanımlı değil.' },
-      clearCookie,
-    );
+    return page('error', { message: 'GitHub OAuth bilgileri tanımlı değil.' }, clearCookie);
   }
 
-  const state = url.searchParams.get('state') || '';
-  const savedState = readCookie(request, STATE_COOKIE);
-  if (!savedState || savedState !== state) {
-    return page('error', { message: 'Güvenlik doğrulaması başarısız (state eşleşmedi).' }, clearCookie);
-  }
-
-  const code = url.searchParams.get('code') || '';
-  if (!code) {
-    return page('error', { message: 'GitHub yetkilendirme kodu alınamadı.' }, clearCookie);
-  }
-
+  const redirectUri = `${siteOrigin}/api/callback`;
   try {
-    const response = await fetch('https://github.com/login/oauth/access_token', {
+    const tokenResponse = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
       headers: {
-        'content-type': 'application/json',
-        'user-agent': 'lotax-decap-oauth',
         accept: 'application/json',
+        'content-type': 'application/json',
+        'user-agent': 'lotax-decap-cms',
       },
       body: JSON.stringify({
         client_id: env.GITHUB_CLIENT_ID,
         client_secret: env.GITHUB_CLIENT_SECRET,
+        redirect_uri: redirectUri,
         code,
-        redirect_uri: `${url.origin}/api/callback`,
       }),
     });
-    const result = await response.json();
 
-    if (result.error || !result.access_token) {
-      return page(
-        'error',
-        {
-          message:
-            result.error_description ||
-            result.error ||
-            'GitHub erişim tokunu alınamadı.',
-        },
-        clearCookie,
-      );
+    const data = await tokenResponse.json();
+    if (!tokenResponse.ok || !data.access_token) {
+      return page('error', { message: data.error_description || 'GitHub erişim belirteci alınamadı.' }, clearCookie);
     }
 
-    return page(
-      'success',
-      { token: result.access_token, provider: 'github' },
-      clearCookie,
-    );
+    return page('success', { token: data.access_token, provider: 'github' }, clearCookie);
   } catch (error) {
-    return page('error', { message: error?.message || 'Bilinmeyen OAuth hatası.' }, clearCookie);
+    return page('error', { message: error instanceof Error ? error.message : 'OAuth işlemi başarısız.' }, clearCookie);
   }
 }

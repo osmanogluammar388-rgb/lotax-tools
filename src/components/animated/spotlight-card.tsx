@@ -28,7 +28,7 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-line bg-white p-6 transition-colors duration-300 hover:border-brand/50",
+        "group relative overflow-hidden rounded-2xl border border-line bg-canvas p-6 transition-colors duration-300 hover:border-brand/50",
         className,
       )}
     >

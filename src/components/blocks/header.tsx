@@ -1,176 +1,169 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Search, ShoppingCart, Truck, X } from "lucide-react";
 import { ButtonLink } from "../ui/button";
+import { ThemeToggle } from "../ui/theme-toggle";
 import { cartCount, useCart } from "../../lib/cart";
 import { siteSettings } from "../../lib/coupons";
-import { emitCartOpen, emitFilter, emitSearch } from "../../lib/store";
-import { cn } from "../../lib/utils";
+import { emitCartOpen, emitSearch } from "../../lib/store";
 
-const categories = [
-  { key: "elektrikli", label: "Elektrikli Aletler" },
-  { key: "el", label: "El Aletleri" },
-  { key: "baglanti", label: "Bağlantı & Sabitleme" },
-  { key: "boya", label: "Boya" },
-  { key: "olcum", label: "Ölçüm" },
-  { key: "temizlik", label: "Temizlik" },
+const nav = [
+  { label: "Elektrikli Aletler", cat: "elektrikli" },
+  { label: "El Aletleri", cat: "el" },
+  { label: "Bağlantı & Sabitleme", cat: "baglanti" },
+  { label: "Boya", cat: "boya" },
+  { label: "Kampanyalar", href: "#kampanyalar" },
 ];
 
 export function Header() {
-  const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const [bump, setBump] = useState(false);
-  const cartItems = useCart();
-  const count = cartCount(cartItems);
-  const prevCount = useRef(count);
+  const [query, setQuery] = useState("");
+  const items = useCart();
+  const count = cartCount(items);
 
   useEffect(() => {
-    if (count > prevCount.current) {
-      setBump(true);
-      const timer = window.setTimeout(() => setBump(false), 450);
-      prevCount.current = count;
-      return () => window.clearTimeout(timer);
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
     }
-    prevCount.current = count;
-  }, [count]);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
-  function chooseCategory(key: string) {
-    emitSearch("");
-    setQuery("");
-    emitFilter(key);
-    setOpen(false);
+  function submitSearch(e: React.FormEvent) {
+    e.preventDefault();
+    emitSearch(query);
     document.querySelector("#urunler")?.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
   }
 
   return (
-    <>
+    <header className="sticky top-0 z-50 bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/85">
       <div className="bg-carbon text-white">
-        <div className="container-x flex h-9 items-center justify-between text-[11px]">
-          <p className="flex items-center gap-2 text-zinc-300">
-            <Truck className="size-3.5 text-brand" />
-            {siteSettings.announcement}
-          </p>
-          <p className="hidden text-zinc-400 sm:block">Türkiye geneli hızlı teslimat · Resmî distribütör garantisi</p>
-          <a href="#kampanyalar" className="font-semibold text-brand hover:text-orange-300">
+        <div className="container-x flex h-10 items-center justify-between gap-4 text-[11px] tracking-wide sm:text-xs">
+          <div className="flex items-center gap-2 text-zinc-300">
+            <Truck className="size-4 text-brand" aria-hidden="true" />
+            <span>{siteSettings.announcement}</span>
+          </div>
+          <a href="#kampanyalar" className="hidden font-medium text-brand hover:text-white sm:inline">
             Kampanyaları gör →
           </a>
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
-        <div className="container-x flex h-18 items-center gap-5">
-          <a href="#ust" className="flex shrink-0 items-center gap-2" aria-label="Lotax Tools ana sayfa">
-            <span className="grid size-9 place-items-center rounded-lg bg-brand text-lg font-black text-white shadow-brand">
-              L
-            </span>
-            <span className="text-lg font-extrabold tracking-tight text-ink">
+      <div className="border-b border-line bg-canvas">
+        <div className="container-x flex h-[72px] items-center gap-4 lg:gap-8">
+          <a href="#" className="flex shrink-0 items-center gap-1 font-extrabold tracking-tight" aria-label="Lotax ana sayfa">
+            <span className="grid size-9 place-items-center rounded-lg bg-brand text-lg text-white">L</span>
+            <span className="text-[1.7rem] leading-none text-ink">
               lotax<span className="text-brand">.tools</span>
             </span>
           </a>
 
-          <nav className="hidden items-center gap-5 lg:flex">
-            {categories.slice(0, 4).map((category) => (
-              <button
-                key={category.key}
-                type="button"
-                onClick={() => chooseCategory(category.key)}
-                className="text-[13px] font-medium text-body transition-colors hover:text-brand"
-              >
-                {category.label}
-              </button>
-            ))}
-            <a href="#kampanyalar" className="text-[13px] font-medium text-body transition-colors hover:text-brand">
-              Kampanyalar
-            </a>
-          </nav>
+          <form onSubmit={submitSearch} className="hidden max-w-xl flex-1 items-center md:flex">
+            <div className="relative w-full">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                type="search"
+                placeholder="Ürün, marka veya kategori ara..."
+                className="h-11 w-full rounded-l-lg border border-r-0 border-line bg-surface pr-4 pl-10 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-brand focus:bg-canvas"
+              />
+            </div>
+            <button type="submit" className="inline-flex h-11 items-center rounded-r-lg bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark">
+              Ara
+            </button>
+          </form>
 
           <div className="ml-auto flex items-center gap-2">
-            <label className="relative hidden md:block">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  emitSearch(event.target.value);
-                }}
-                placeholder="Ürün veya marka ara..."
-                aria-label="Ürün ara"
-                className="h-10 w-52 rounded-lg border border-line bg-surface pr-3 pl-9 text-[13px] text-ink outline-none transition-colors placeholder:text-muted focus:border-brand focus:bg-white xl:w-64"
-              />
-            </label>
-
+            <ThemeToggle />
             <button
               type="button"
-              onClick={emitCartOpen}
+              onClick={() => emitCartOpen()}
+              className="relative inline-flex h-11 items-center gap-2 rounded-lg border border-line px-3 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
               aria-label={`Sepet, ${count} ürün`}
-              className={cn(
-                "relative grid size-10 place-items-center rounded-lg border border-line text-ink transition-all hover:border-brand hover:text-brand",
-                bump && "scale-110 border-brand text-brand shadow-brand",
-              )}
             >
-              <ShoppingCart className={cn("size-5 transition-transform duration-300", bump && "-rotate-12 scale-110")} />
+              <ShoppingCart className="size-5" />
+              <span className="hidden sm:inline">Sepet</span>
               {count > 0 && (
-                <span
-                  className={cn(
-                    "absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-white transition-transform",
-                    bump && "animate-bounce",
-                  )}
-                >
-                  {count}
+                <span className="absolute -top-2 -right-2 grid min-w-5 place-items-center rounded-full bg-brand px-1 py-0.5 text-[10px] font-bold leading-none text-white">
+                  {count > 99 ? "99+" : count}
                 </span>
               )}
             </button>
-
-            <ButtonLink href="#urunler" size="sm" className="hidden sm:inline-flex">
+            <ButtonLink href="#urunler" className="hidden lg:inline-flex" onClick={(e) => { e.preventDefault(); emitSearch(query); document.querySelector('#urunler')?.scrollIntoView({behavior:'smooth'}); }}>
               Ürünleri Keşfet
             </ButtonLink>
-
             <button
               type="button"
-              aria-label="Menüyü aç/kapat"
+              className="inline-flex size-11 items-center justify-center rounded-lg border border-line text-ink md:hidden"
+              aria-label="Menüyü aç"
               aria-expanded={open}
-              onClick={() => setOpen((value) => !value)}
-              className="grid size-10 place-items-center rounded-lg border border-line text-ink lg:hidden"
+              onClick={() => setOpen((v) => !v)}
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
         </div>
 
-        {open && (
-          <div className="border-t border-line bg-white px-5 py-4 lg:hidden">
-            <label className="relative mb-3 block md:hidden">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  emitSearch(event.target.value);
-                }}
-                placeholder="Ürün veya marka ara..."
-                aria-label="Ürün ara"
-                className="h-11 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm outline-none focus:border-brand focus:bg-white"
-              />
-            </label>
-            <div className="flex flex-col gap-1">
-              {categories.map((category) => (
-                <button
-                  key={category.key}
-                  type="button"
-                  onClick={() => chooseCategory(category.key)}
-                  className="rounded-lg px-3 py-2.5 text-left text-sm text-body hover:bg-surface hover:text-brand"
+        <nav className="hidden border-t border-line md:block" aria-label="Ana menü">
+          <ul className="container-x flex items-center gap-7 text-sm font-medium text-body">
+            {nav.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href ?? "#urunler"}
+                  onClick={(e) => {
+                    if (item.cat) {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent("lotax:filter", { detail: { category: item.cat } }));
+                      window.dispatchEvent(new CustomEvent("lotax:search", { detail: { query: "" } }));
+                      document.querySelector("#urunler")?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  className="inline-block border-b-2 border-transparent py-3 transition-colors hover:border-brand hover:text-brand"
                 >
-                  {category.label}
-                </button>
-              ))}
-              <a href="#kampanyalar" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm text-body hover:bg-surface hover:text-brand">
-                Kampanyalar
-              </a>
-            </div>
-          </div>
-        )}
-      </header>
-    </>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      {open && (
+        <div className="border-b border-line bg-canvas px-5 py-4 md:hidden">
+          <form onSubmit={submitSearch} className="mb-4 flex">
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              type="search"
+              placeholder="Ürün ara..."
+              className="h-11 w-full rounded-l-lg border border-r-0 border-line bg-surface px-4 text-sm outline-none focus:border-brand"
+            />
+            <button type="submit" className="h-11 rounded-r-lg bg-brand px-4 text-sm font-semibold text-white">Ara</button>
+          </form>
+          <ul className="flex flex-col">
+            {nav.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href ?? "#urunler"}
+                  className="block border-b border-line py-3 text-sm font-medium text-body last:border-0"
+                  onClick={(e) => {
+                    if (item.cat) {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent("lotax:filter", { detail: { category: item.cat } }));
+                      window.dispatchEvent(new CustomEvent("lotax:search", { detail: { query: "" } }));
+                    }
+                    setOpen(false);
+                    document.querySelector(item.href ?? "#urunler")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }

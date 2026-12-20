@@ -27,6 +27,14 @@
   --shadow-brand: 0 12px 28px -12px rgb(255 107 0 / 0.7);
 }
 
+.dark {
+  --color-canvas: #09090b;
+  --color-surface: #18181b;
+  --color-ink: #fafafa;
+  --color-body: #a1a1aa;
+  --color-line: #27272a;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -49,7 +57,7 @@
     width: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: #fff;
+    background: var(--color-canvas);
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-line);
@@ -64,7 +72,7 @@
   }
 
   .surface-card {
-    background: #fff;
+    background: var(--color-canvas);
     border: 1px solid var(--color-line);
     box-shadow: var(--shadow-card);
   }

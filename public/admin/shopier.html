@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Shopier'den Ürün Çek — Lotax Tools</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { font-family: Inter, system-ui, sans-serif; color: #09090b; background: #f4f4f5; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 28px 16px 60px; }
+      .wrap { max-width: 1080px; margin: 0 auto; }
+      a { color: #ff6b00; font-weight: 600; text-decoration: none; }
+      h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.03em; }
+      h2 { font-size: 16px; margin: 0; }
+      p.sub { color: #52525b; margin: 0 0 22px; font-size: 14px; }
+      .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+      button, .btn { border: 0; border-radius: 10px; padding: 11px 16px; font: inherit; font-weight: 700; cursor: pointer; background: #ff6b00; color: #fff; }
+      button.secondary, .btn.secondary { background: #fff; color: #09090b; border: 1px solid #e4e4e7; }
+      button:disabled { opacity: .55; cursor: not-allowed; }
+      label.chk { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #52525b; }
+      .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 8px 24px -12px rgba(9,9,11,.12); }
+      .msg { border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 14px; display: none; }
+      .msg.ok { display: block; background: #ecfdf5; color: #15803d; }
+      .msg.err { display: block; background: #fef2f2; color: #b91c1c; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e4e4e7; vertical-align: middle; }
+      th { color: #71717a; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+      img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #f4f4f5; }
+      select, input { border: 1px solid #e4e4e7; border-radius: 8px; padding: 7px 8px; font: inherit; font-size: 12px; background: #fff; }
+      .muted { color: #71717a; }
+      .pill { display: inline-block; background: #fff7ed; color: #c2410c; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 700; }
+      code { background: #f4f4f5; border-radius: 6px; padding: 2px 5px; font-size: 12px; }
+      @media (max-width: 700px) { th:nth-child(3), td:nth-child(3) { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p><a href="/admin/">← Yönetim paneline dön</a></p>
+      <h1>Shopier'den Ürünleri Çek</h1>
+      <p class="sub">Mağazadaki ürünleri okur, katalogla eşleştirir ve tek tıkla <code>src/content/products.json</code> dosyasına kaydeder. Değişiklik <code>main</code> branch'ine commit edilir ve site otomatik yeniden yayınlanır.</p>
+
+      <div class="card">
+        <div class="bar">
+          <button id="fetchBtn" type="button">Shopier'den ürünleri çek</button>
+          <label class="chk"><input type="checkbox" id="withDesc" /> Açıklamaları da çek (her ürün sayfasından)</label>
+          <span id="authState" class="pill">GitHub girişi kontrol ediliyor…</span>
+        </div>
+        <div id="msg" class="msg"></div>
+        <p class="sub" id="hint" style="margin:0">Önce <a href="/admin/">yönetim paneline</a> GitHub ile giriş yapmış olman gerekir. Arkadaşının da çekim yapabilmesi için GitHub repo'suna <b>collaborator</b> olarak eklenmesi yeterlidir.</p>
+      </div>
+
+      <div class="card" id="results" style="display:none">
+        <div class="bar" style="justify-content:space-between;margin:0 0 12px">
+          <h2 id="resultTitle">Ürünler</h2>
+          <button id="saveBtn" type="button">Siteye kaydet</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Görsel</th><th>Ürün</th><th>Shopier</th><th>Fiyat</th><th>Kategori</th><th>Açıklama</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const REPO = 'osmanogluammar388-rgb/lotax-tools';
+      const FILE = 'src/content/products.json';
+      const BRANCH = 'main';
+      const CATEGORIES = {
+        elektrikli: 'Elektrikli Aletler', el: 'El Aletleri', baglanti: 'Bağlantı & Sabitleme',
+        boya: 'Boya & Kimyasal', olcum: 'Ölçüm & Seviye', temizlik: 'Temizlik & Bakım',
+      };
+      const $ = (id) => document.getElementById(id);
+      let products = [];
+
+      function msg(text, ok = false) {
+        const el = $('msg');
+        el.textContent = text;
+        el.className = 'msg ' + (ok ? 'ok' : 'err');
+      }
+
+      function getToken() {
+        for (const key of ['decap-cms-user', 'netlify-cms-user', 'cms-user']) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const data = JSON.parse(raw);
+            const token = data.token || data.access_token || (data.user && data.user.token);
+            if (token) return token;
+          } catch {}
+        }
+        return '';
+      }
+
+      const token = getToken();
+      $('authState').textContent = token ? 'GitHub girişi hazır' : 'GitHub girişi yok — önce /admin/ sayfasına giriş yap';
+      $('authState').style.background = token ? '#ecfdf5' : '#fef2f2';
+      $('authState').style.color = token ? '#15803d' : '#b91c1c';
+
+      function decodeB64(b64) {
+        const bin = atob(String(b64).replace(/\s/g, ''));
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      }
+      function encodeB64(text) {
+        const bytes = new TextEncoder().encode(text);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      }
+
+      function render() {
+        $('results').style.display = 'block';
+        $('resultTitle').textContent = `${products.length} ürün çekildi`;
+        $('rows').innerHTML = products.map((p, i) => `
+          <tr>
+            <td>${p.image ? `<img src="${p.image}" alt="" loading="lazy">` : ''}</td>
+            <td><b>${escapeHtml(p.name)}</b><br><span class="muted">${escapeHtml(p.brand || 'lotax')}</span></td>
+            <td><a href="${p.shopierUrl}" target="_blank" rel="noopener">Görüntüle ↗</a></td>
+            <td>${new Intl.NumberFormat('tr-TR').format(p.price)} TL</td>
+            <td><select data-i="${i}" class="cat">${Object.entries(CATEGORIES).map(([v, l]) => `<option value="${v}" ${p.category === v ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+            <td class="muted">${p.description ? escapeHtml(p.description.slice(0, 80)) + '…' : '—'}</td>
+          </tr>`).join('');
+        $('rows').querySelectorAll('.cat').forEach((sel) => sel.addEventListener('change', (e) => {
+          products[Number(e.target.dataset.i)].category = e.target.value;
+        }));
+      }
+
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+      }
+
+      $('fetchBtn').addEventListener('click', async () => {
+        $('fetchBtn').disabled = true;
+        msg('Shopier mağazası okunuyor…');
+        try {
+          const withDesc = $('withDesc').checked ? '&descriptions=1' : '';
+          const res = await fetch('/api/shopier-import' + withDesc);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Ürünler çekilemedi.');
+          products = data.products || [];
+          render();
+          msg(`${products.length} ürün çekildi. Kategorileri kontrol edip “Siteye kaydet” ile yayınlayabilirsin.`, true);
+        } catch (e) {
+          msg(e.message || 'Bir hata oluştu.');
+        } finally {
+          $('fetchBtn').disabled = false;
+        }
+      });
+
+      $('saveBtn').addEventListener('click', async () => {
+        if (!token) { msg('GitHub girişi bulunamadı. Önce /admin/ sayfasından giriş yap.'); return; }
+        $('saveBtn').disabled = true;
+        msg('Mevcut katalog okunuyor…');
+        try {
+          const headers = { Authorization: `token ${token}`, Accept: 'application/vnd.github+json' };
+          const api = `https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`;
+          const current = await fetch(api, { headers });
+          if (!current.ok) throw new Error(`GitHub dosyası okunamadı (${current.status}).`);
+          const meta = await current.json();
+          const catalog = JSON.parse(decodeB64(meta.content));
+          const list = Array.isArray(catalog.products) ? catalog.products : [];
+
+          for (const item of products) {
+            const existing = list.find((p) => p.shopierUrl === item.shopierUrl || p.name === item.name);
+            if (existing) {
+              existing.name = item.name;
+              existing.image = item.image || existing.image;
+              existing.price = item.price || existing.price;
+              existing.category = item.category || existing.category;
+              if (item.description) existing.description = item.description;
+              existing.shopierUrl = item.shopierUrl;
+            } else {
+              list.push({
+                id: Math.max(0, ...list.map((p) => Number(p.id) || 0)) + 1,
+                brand: 'lotax', name: item.name, category: item.category || 'el',
+                image: item.image || '', price: item.price, oldPrice: null,
+                rating: 4.5, reviews: 0, icon: 'drill', stock: 'in', warranty: false,
+                shopierUrl: item.shopierUrl, description: item.description || '',
+              });
+            }
+          }
+
+          msg('Değişiklikler GitHub\'a gönderiliyor…');
+          const put = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE}`, {
+            method: 'PUT',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: `Shopier ürünleri güncellendi (${products.length} ürün)`,
+              content: encodeB64(JSON.stringify({ products: list }, null, 2)),
+              sha: meta.sha,
+              branch: BRANCH,
+            }),
+          });
+          if (!put.ok) {
+            const err = await put.json().catch(() => ({}));
+            throw new Error(err.message || `GitHub kaydetme hatası (${put.status}).`);
+          }
+          msg(`${products.length} ürün kaydedildi. Site birkaç dakika içinde yeniden yayınlanacak.`, true);
+        } catch (e) {
+          msg(e.message || 'Kaydedilemedi.');
+        } finally {
+          $('saveBtn').disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

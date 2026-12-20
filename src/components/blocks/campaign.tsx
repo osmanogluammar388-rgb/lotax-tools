@@ -40,7 +40,7 @@ export function Campaign() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-lg border border-dashed border-brand/50 bg-white px-4 py-2.5 font-mono text-sm font-bold tracking-widest text-ink">
+              <span className="rounded-lg border border-dashed border-brand/50 bg-canvas px-4 py-2.5 font-mono text-sm font-bold tracking-widest text-ink">
                 {code}
               </span>
               <button

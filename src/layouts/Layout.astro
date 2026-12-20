@@ -32,7 +32,16 @@ const {
     <meta property="og:type" content="website" />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-white text-ink">
+  <body class="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink)]">
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("lotax:theme");
+          const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch {}
+      })();
+    </script>
     <slot />
     <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script is:inline>

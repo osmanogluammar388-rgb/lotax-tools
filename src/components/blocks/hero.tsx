@@ -86,7 +86,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-xl border border-line bg-white px-4 py-3 shadow-lg sm:flex">
+          <div className="absolute -bottom-5 -left-4 hidden items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3 shadow-lg sm:flex">
             <span className="grid size-9 place-items-center rounded-lg bg-success/10 text-success">
               <Truck className="size-5" />
             </span>

@@ -9,5 +9,17 @@
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.8.0/dist/decap-cms.js"></script>
+    <script>
+      // Decap panelinin üzerinde sabit "Shopier'den Çek" kısayolu.
+      setInterval(function () {
+        if (document.getElementById("lotax-shopier-link")) return;
+        var link = document.createElement("a");
+        link.id = "lotax-shopier-link";
+        link.href = "/admin/shopier.html";
+        link.textContent = "Shopier'den Çek";
+        link.style.cssText = "position:fixed;bottom:18px;right:18px;z-index:99999;background:#ff6b00;color:#fff;padding:12px 16px;border-radius:12px;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px -10px rgba(255,107,0,.9)";
+        document.body.appendChild(link);
+      }, 800);
+    </script>
   </body>
 </html>
