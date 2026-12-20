@@ -8,7 +8,7 @@ const categoryConfig: { key: string; label: string; icon: LucideIcon; tone: stri
   { key: "baglanti", label: "Bağlantı & Sabitleme", icon: Wrench, tone: "bg-success/10 text-success" },
   { key: "boya", label: "Boya & Kimyasal", icon: PaintBucket, tone: "bg-warning/10 text-warning" },
   { key: "olcum", label: "Ölçüm & Seviye", icon: Ruler, tone: "bg-sale/10 text-sale" },
-  { key: "temizlik", label: "Temizlik & Bakım", icon: PlugZap, tone: "bg-carbon/10 text-carbon" },
+  { key: "temizlik", label: "Temizlik & Bakım", icon: PlugZap, tone: "bg-zinc-500/10 text-body" },
 ];
 
 export function Categories() {

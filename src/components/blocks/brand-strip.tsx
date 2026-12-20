@@ -12,7 +12,7 @@ export function BrandStrip() {
             {brands.map((brand, index) => (
               <span
                 key={`${brand}-${index}`}
-                className="whitespace-nowrap text-xl font-black tracking-[0.12em] text-carbon/35 transition-colors hover:text-carbon/70"
+                className="whitespace-nowrap text-xl font-black tracking-[0.12em] text-muted/70 transition-colors hover:text-ink/70"
               >
                 {brand}
               </span>

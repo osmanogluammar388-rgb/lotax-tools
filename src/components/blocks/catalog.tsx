@@ -15,7 +15,7 @@ const iconTone: Record<CategoryKey, string> = {
   baglanti: "bg-success/10 text-success",
   boya: "bg-warning/10 text-warning",
   olcum: "bg-sale/10 text-sale",
-  temizlik: "bg-carbon/10 text-carbon",
+  temizlik: "bg-zinc-500/10 text-body",
 };
 
 type Sort = "recommended" | "price-asc" | "price-desc" | "rating";
@@ -169,20 +169,20 @@ function ProductCard({ product, onAdd, onOpen }: { product: Product; onAdd: (pro
       role="button"
       aria-label={`${product.name} detayını aç`}
     >
-      <div className="relative grid h-48 place-items-center overflow-hidden bg-gradient-to-br from-canvas to-surface">
+      <div className="relative grid h-56 place-items-center overflow-hidden bg-gradient-to-br from-canvas to-surface p-2">
         <div aria-hidden="true" className="absolute inset-0 opacity-60 [background-image:radial-gradient(#e4e4e7_1px,transparent_1px)] [background-size:18px_18px]" />
-        {product.badge && <Badge tone={product.badge.tone} className="absolute top-3 left-3 rounded px-2.5 py-1.5">{product.badge.label}</Badge>}
+        {product.badge && <Badge tone={product.badge.tone} className="absolute top-3 left-3 z-10 rounded px-2.5 py-1.5">{product.badge.label}</Badge>}
         <button
           type="button"
           aria-label="Favorilere ekle"
           aria-pressed={liked}
           onClick={(e) => { e.stopPropagation(); setLiked((v) => !v); }}
-          className="absolute top-3 right-3 grid size-8 place-items-center rounded-lg bg-canvas text-muted shadow-sm transition-colors hover:text-sale"
+          className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-lg bg-canvas text-muted shadow-sm transition-colors hover:text-sale"
         >
           <Heart className={cn("size-4", liked && "fill-sale text-sale")} />
         </button>
         {product.image ? (
-          <img src={product.image} alt={product.name} loading="lazy" className="relative h-40 w-full object-contain p-3 transition-transform group-hover:scale-105" />
+          <img src={product.image} alt={product.name} loading="lazy" className="relative h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
         ) : (
           <div className={cn("relative grid size-24 place-items-center rounded-2xl transition-transform group-hover:scale-105", iconTone[product.category])}>
             <Icon className="size-14" strokeWidth={1.3} />
@@ -249,9 +249,9 @@ function ProductModal({ product, onClose, onAdd }: { product: Product; onClose: 
           <button onClick={onClose} aria-label="Kapat" className="grid size-9 place-items-center rounded-lg border border-line text-body hover:text-ink"><X className="size-5" /></button>
         </div>
         <div className="grid gap-6 p-5 md:grid-cols-2 md:p-7">
-          <div className="grid min-h-[280px] place-items-center overflow-hidden rounded-2xl bg-surface p-6">
+          <div className="grid min-h-[320px] place-items-center overflow-hidden rounded-2xl bg-surface p-3">
             {product.image ? (
-              <img src={product.image} alt={product.name} className="max-h-[360px] w-full object-contain" />
+              <img src={product.image} alt={product.name} className="max-h-[420px] w-full object-contain" />
             ) : (
               <div className={cn("grid size-32 place-items-center rounded-3xl", iconTone[product.category])}><Icon className="size-20" strokeWidth={1.2} /></div>
             )}
