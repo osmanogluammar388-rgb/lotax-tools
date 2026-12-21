@@ -1,4 +1,7 @@
-const brands = ["BOSCH", "MAKITA", "DeWALT", "STANLEY", "WÜRTH", "HILTI", "METABO", "KÄRCHER", "BOSCH", "MAKITA", "DeWALT", "STANLEY", "WÜRTH", "HILTI", "METABO", "KÄRCHER"];
+import { products } from "../../lib/products";
+
+const uniqueBrands = [...new Set(products.map((product) => product.brand).filter(Boolean))];
+const brands = uniqueBrands.length > 0 ? uniqueBrands : ["SGS", "Lotax", "Fixed"];
 
 export function BrandStrip() {
   return (
@@ -9,7 +12,7 @@ export function BrandStrip() {
         </p>
         <div className="mask-fade-x mt-6 overflow-hidden">
           <div className="flex w-max animate-marquee items-center gap-16">
-            {brands.map((brand, index) => (
+            {[...brands, ...brands].map((brand, index) => (
               <span
                 key={`${brand}-${index}`}
                 className="whitespace-nowrap text-xl font-black tracking-[0.12em] text-muted/70 transition-colors hover:text-ink/70"

@@ -2,9 +2,9 @@
   "products": [
     {
       "id": 1,
-      "brand": "⚡",
-      "name": "⚡ Şeffaf Saplı Kontrol Kalemi",
-      "category": "el",
+      "brand": "Lotax",
+      "name": "Şeffaf Saplı Kontrol Kalemi",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_fa683ec6cb09b322fbd703a06af7f9b3.jpeg",
       "price": 350,
       "oldPrice": null,
@@ -14,13 +14,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433892",
-      "description": "Ürün Özellikleri\n▪️ Işıklı faz göstergesi\n▪️ Şeffaf ve ergonomik tutma sapı\n▪️ Düz metal kontrol ucu\n▪️ Metal temas noktası\n▪️ Hafif ve kompakt tasarım\n▪️ Kolay taşınabilir yapı\n▪️ Elektrik bakım ve kontrol işlerine uygun"
+      "description": "Ürün Özellikleri\n▪️ Işıklı faz göstergesi\n▪️ Şeffaf ve ergonomik tutma sapı\n▪️ Düz metal kontrol ucu\n▪️ Metal temas noktası\n▪️ Hafif ve kompakt tasarım\n▪️ Kolay taşınabilir yapı\n▪️ Elektrik bakım ve kontrol işlerine uygun",
+      "featured": false
     },
     {
       "id": 2,
-      "brand": "Gönen",
+      "brand": "Gönen Döküm",
       "name": "Gönen Döküm Ahşap Saplı Beyaz Kauçuk Tokmak",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_24112199b6a11ad4e06a0dfba4c78afe.jpeg",
       "price": 750,
       "oldPrice": null,
@@ -29,13 +30,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54433800"
+      "shopierUrl": "https://www.shopier.com/lotax/54433800",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 3,
-      "brand": "7",
-      "name": "7 Parça Profesyonel Tornavida Seti –",
-      "category": "elektrikli",
+      "brand": "Lotax",
+      "name": "7 Parça Profesyonel Tornavida Seti",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_b4a9c5271a05655546f7a122a3992f8a.jpeg",
       "price": 1550,
       "oldPrice": null,
@@ -45,13 +48,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433765",
-      "description": "Ürün Özellikleri\n▪️ 7 parça tornavida seti\n▪️ Düz ve yıldız uç çeşitleri\n▪️ Sağlam metal mil yapısı\n▪️ Ergonomik siyah-sarı tutma sapı\n▪️ Anahtarla sıkmaya uygun altıgen bağlantı bölümü\n▪️ Farklı uzunluk ve uç seçenekleri\n▪️ Düzenli saklama ve taşıma çantası\n▪️ Profesyonel ve günlük kullanıma uygun tasarım"
+      "description": "Ürün Özellikleri\n▪️ 7 parça tornavida seti\n▪️ Düz ve yıldız uç çeşitleri\n▪️ Sağlam metal mil yapısı\n▪️ Ergonomik siyah-sarı tutma sapı\n▪️ Anahtarla sıkmaya uygun altıgen bağlantı bölümü\n▪️ Farklı uzunluk ve uç seçenekleri\n▪️ Düzenli saklama ve taşıma çantası\n▪️ Profesyonel ve günlük kullanıma uygun tasarım",
+      "featured": false
     },
     {
       "id": 4,
       "brand": "İzeltaş",
       "name": "İzeltaş 4 mm Lokma Uçlu Tornavida",
-      "category": "el",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_a9a3980ebe8187363abb40246a3bf3d6.jpeg",
       "price": 650,
       "oldPrice": null,
@@ -61,13 +65,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433705",
-      "description": "Ürün Özellikleri\n▪️ Marka: İzeltaş\n▪️ Lokma ölçüsü: 4 mm\n▪️ Krom vanadyum çelik (Cr-V)\n▪️ Ergonomik kırmızı sap\n▪️ Altıgen lokma uç\n▪️ Uzun ve sağlam metal mil\n▪️ Asma delikli sap tasarımı\n▪️ Hassas montaj ve sökme işlemlerine uygun"
+      "description": "Ürün Özellikleri\n▪️ Marka: İzeltaş\n▪️ Lokma ölçüsü: 4 mm\n▪️ Krom vanadyum çelik (Cr-V)\n▪️ Ergonomik kırmızı sap\n▪️ Altıgen lokma uç\n▪️ Uzun ve sağlam metal mil\n▪️ Asma delikli sap tasarımı\n▪️ Hassas montaj ve sökme işlemlerine uygun",
+      "featured": false
     },
     {
       "id": 5,
       "brand": "POWER",
       "name": "POWER Düz Uçlu Tornavida – 7100/63",
-      "category": "el",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_a81bc0cc6c3c9b6d7ddf4af7099e2b3d.jpeg",
       "price": 350,
       "oldPrice": null,
@@ -77,13 +82,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433637",
-      "description": "Ürün Özellikleri\n▪️ Marka: POWER\n▪️ Ürün kodu: 7100/63\n▪️ Ölçü: 1,2 × 6,5 × 125 mm\n▪️ Krom vanadyum (Cr-V) çelik mil\n▪️ Düz uçlu tasarım\n▪️ Ergonomik kırmızı-siyah sap\n▪️ Rahat ve kontrollü kavrama\n▪️ Asma delikli sap tasarımı\n▪️ Profesyonel ve günlük kullanıma uygun"
+      "description": "Ürün Özellikleri\n▪️ Marka: POWER\n▪️ Ürün kodu: 7100/63\n▪️ Ölçü: 1,2 × 6,5 × 125 mm\n▪️ Krom vanadyum (Cr-V) çelik mil\n▪️ Düz uçlu tasarım\n▪️ Ergonomik kırmızı-siyah sap\n▪️ Rahat ve kontrollü kavrama\n▪️ Asma delikli sap tasarımı\n▪️ Profesyonel ve günlük kullanıma uygun",
+      "featured": false
     },
     {
       "id": 6,
       "brand": "SOMAFIX",
       "name": "SOMAFIX Düz Uçlu Tornavida 5×125 mm",
-      "category": "el",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_52be0b3b6b261231ef229d818e6468dc.jpeg",
       "price": 370,
       "oldPrice": null,
@@ -93,13 +99,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433607",
-      "description": "Ürün Özellikleri\n▪️ Marka: SOMAFIX\n▪️ Ölçü: 5×125 mm\n▪️ Düz uçlu tasarım\n▪️ Şeffaf turuncu sap\n▪️ Metal mil yapısı\n▪️ Rahat ve ergonomik kavrama\n▪️ Asma delikli sap tasarımı\n▪️ Profesyonel ve günlük kullanıma uygun"
+      "description": "Ürün Özellikleri\n▪️ Marka: SOMAFIX\n▪️ Ölçü: 5×125 mm\n▪️ Düz uçlu tasarım\n▪️ Şeffaf turuncu sap\n▪️ Metal mil yapısı\n▪️ Rahat ve ergonomik kavrama\n▪️ Asma delikli sap tasarımı\n▪️ Profesyonel ve günlük kullanıma uygun",
+      "featured": false
     },
     {
       "id": 7,
-      "brand": "Turuncu",
+      "brand": "Lotax",
       "name": "Turuncu Saplı Düz Uçlu Tornavida",
-      "category": "el",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_2b530c869fb86921c72717e2527856ec.jpeg",
       "price": 370,
       "oldPrice": null,
@@ -109,13 +116,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433581",
-      "description": "Ürün Özellikleri\n▪️ Düz uçlu tasarım\n▪️ Sağlam metal mil\n▪️ Altıgen mil yapısı\n▪️ Turuncu ergonomik sap\n▪️ Dokulu ve rahat kavrama yüzeyi\n▪️ Güçlü sap ve mil bağlantısı\n▪️ Profesyonel ve günlük kullanıma uygun"
+      "description": "Ürün Özellikleri\n▪️ Düz uçlu tasarım\n▪️ Sağlam metal mil\n▪️ Altıgen mil yapısı\n▪️ Turuncu ergonomik sap\n▪️ Dokulu ve rahat kavrama yüzeyi\n▪️ Güçlü sap ve mil bağlantısı\n▪️ Profesyonel ve günlük kullanıma uygun",
+      "featured": false
     },
     {
       "id": 8,
       "brand": "AZM",
       "name": "AZM Kırmızı Saplı Yıldız Uçlu Tornavida",
-      "category": "el",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_2b5b23a4f9413203b7ed501cf4c9610f.jpeg",
       "price": 245,
       "oldPrice": null,
@@ -125,13 +133,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433436",
-      "description": "Ürün Özellikleri\n▪️ Marka: AZM\n▪️ Yıldız uçlu tasarım\n▪️ Sağlam metal mil yapısı\n▪️ Ergonomik kırmızı plastik sap\n▪️ Rahat ve kontrollü kavrama\n▪️ Asma delikli sap tasarımı\n▪️ Pratik kullanım ve kolay saklama"
+      "description": "Ürün Özellikleri\n▪️ Marka: AZM\n▪️ Yıldız uçlu tasarım\n▪️ Sağlam metal mil yapısı\n▪️ Ergonomik kırmızı plastik sap\n▪️ Rahat ve kontrollü kavrama\n▪️ Asma delikli sap tasarımı\n▪️ Pratik kullanım ve kolay saklama",
+      "featured": false
     },
     {
       "id": 9,
-      "brand": "Sarı",
+      "brand": "Lotax",
       "name": "Sarı Saplı Düz Uçlu Tornavida",
-      "category": "el",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_0b384bda2caf924721029061de9fbaa9.jpeg",
       "price": 500,
       "oldPrice": null,
@@ -141,13 +150,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54433369",
-      "description": "Ürün Özellikleri\n▪️ Düz uçlu tornavida tasarımı\n▪️ Sağlam metal mil\n▪️ Ergonomik sarı plastik sap\n▪️ Kaymayı azaltan dokulu tutma yüzeyi\n▪️ Altıgen mil ve metal arka başlık\n▪️ Rahat kavrama ve kontrollü kullanım\n▪️ Profesyonel ve günlük kullanıma uygu"
+      "description": "Ürün Özellikleri\n▪️ Düz uçlu tornavida tasarımı\n▪️ Sağlam metal mil\n▪️ Ergonomik sarı plastik sap\n▪️ Kaymayı azaltan dokulu tutma yüzeyi\n▪️ Altıgen mil ve metal arka başlık\n▪️ Rahat kavrama ve kontrollü kullanım\n▪️ Profesyonel ve günlük kullanıma uygu",
+      "featured": false
     },
     {
       "id": 10,
-      "brand": "İZELTAŞ",
+      "brand": "İzeltaş",
       "name": "İZELTAŞ Ahşap Saplı Plastik Tokmak",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f08bcc6d7f9137ae67c8a021388e5a1e.jpeg",
       "price": 1100,
       "oldPrice": null,
@@ -156,13 +166,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54430968"
+      "shopierUrl": "https://www.shopier.com/lotax/54430968",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 11,
-      "brand": "İZELTAŞ",
+      "brand": "İzeltaş",
       "name": "İZELTAŞ Ahşap Saplı Plastik Tokmak",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f08bcc6d7f9137ae67c8a021388e5a1e.jpeg",
       "price": 1100,
       "oldPrice": null,
@@ -171,13 +183,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54430968"
+      "shopierUrl": "https://www.shopier.com/lotax/54430968",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 12,
       "brand": "SGS",
       "name": "SGS Profesyonel Körüklü Kauçuk Dizlik – SGS6225",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_c2feb5cbe2bbb97633f1307a953591cb.jpeg",
       "price": 1880,
       "oldPrice": null,
@@ -187,13 +201,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54430941",
-      "description": "Ürün Özellikleri\n▪️ Marka: SGS\n▪️ Ürün kodu: SGS6225\n▪️ Dayanıklı kauçuk malzeme\n▪️ Körüklü ve esnek tasarım\n▪️ Darbe emici yapı\n▪️ Dizlerdeki baskıyı azaltmaya yardımcı olur\n▪️ Kayışlı sabitleme sistemi\n▪️ Hafif ve ergonomik tasarım\n▪️ Profesyonel kullanıma uygun"
+      "description": "Ürün Özellikleri\n▪️ Marka: SGS\n▪️ Ürün kodu: SGS6225\n▪️ Dayanıklı kauçuk malzeme\n▪️ Körüklü ve esnek tasarım\n▪️ Darbe emici yapı\n▪️ Dizlerdeki baskıyı azaltmaya yardımcı olur\n▪️ Kayışlı sabitleme sistemi\n▪️ Hafif ve ergonomik tasarım\n▪️ Profesyonel kullanıma uygun",
+      "featured": false
     },
     {
       "id": 13,
       "brand": "SGS",
       "name": "SGS Köşe Gönye Seti 150 mm (ABS) – SGS2090",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_47bae3c0e3c4ed140937610af9c5deb5.webp",
       "price": 950,
       "oldPrice": null,
@@ -203,13 +218,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416509",
-      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2090\n Ölçü: 150 mm\n Malzeme: Dayanıklı ABS plastik\n 90° köşe hizalama\n Ayarlanabilir sıkma mekanizması\n Hafif ve ergonomik tasarım\n Kolay ve pratik kullanım"
+      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2090\n Ölçü: 150 mm\n Malzeme: Dayanıklı ABS plastik\n 90° köşe hizalama\n Ayarlanabilir sıkma mekanizması\n Hafif ve ergonomik tasarım\n Kolay ve pratik kullanım",
+      "featured": false
     },
     {
       "id": 14,
       "brand": "SGS",
       "name": "SGS Köşe Gönye Seti 200 mm (ABS) – SGS2091",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_29043f33f5c179a436c853b7274124fe.webp",
       "price": 1450,
       "oldPrice": null,
@@ -219,13 +235,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416483",
-      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2091\n Ölçü: 200 mm\n Dayanıklı ABS plastik gövde\n 90° köşe hizalama\n Ayarlanabilir sıkıştırma sistemi\n Ergonomik ve pratik tasarım\n Profesyonel ve hobi kullanımına uygun"
+      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2091\n Ölçü: 200 mm\n Dayanıklı ABS plastik gövde\n 90° köşe hizalama\n Ayarlanabilir sıkıştırma sistemi\n Ergonomik ve pratik tasarım\n Profesyonel ve hobi kullanımına uygun",
+      "featured": false
     },
     {
       "id": 15,
       "brand": "SGS",
       "name": "SGS M14 – 110 mm Elmas Mermer ve Granit Delme Panç (SGS2782)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f2e6d490d9ff7ea671e5babd1f6a4a48.webp",
       "price": 2000,
       "oldPrice": null,
@@ -235,13 +252,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416363",
-      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2782\n Delme çapı: 110 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Geniş çaplı delme kapasitesi\n Hassas ve kontrollü delme\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun tasarım\n Koruyucu plastik ambalaj"
+      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2782\n Delme çapı: 110 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Geniş çaplı delme kapasitesi\n Hassas ve kontrollü delme\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun tasarım\n Koruyucu plastik ambalaj",
+      "featured": false
     },
     {
       "id": 16,
       "brand": "SGS",
       "name": "SGS M14 – 90 mm Elmas Mermer ve Granit Delme Panç (SGS2780)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f64184874de020e43d365400a5f3d31d.webp",
       "price": 1800,
       "oldPrice": null,
@@ -251,13 +269,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416339",
-      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2780\n Delme çapı: 90 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Geniş çaplı delme kapasitesi\n Hassas ve kontrollü delme\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun tasarım\n Koruyucu plastik ambalaj"
+      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2780\n Delme çapı: 90 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Geniş çaplı delme kapasitesi\n Hassas ve kontrollü delme\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun tasarım\n Koruyucu plastik ambalaj",
+      "featured": false
     },
     {
       "id": 17,
       "brand": "SGS",
       "name": "SGS M14 – 70 mm Elmas Mermer ve Granit Delme Panç (SGS2778)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_21bad47db3a87956e7a0d8a9440bd785.webp",
       "price": 1650,
       "oldPrice": null,
@@ -267,13 +286,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416319",
-      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2778\n Delme çapı: 70 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Sert yüzeylerde etkili delme\n Hassas ve kontrollü uygulama\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj"
+      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2778\n Delme çapı: 70 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Sert yüzeylerde etkili delme\n Hassas ve kontrollü uygulama\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj",
+      "featured": false
     },
     {
       "id": 18,
       "brand": "SGS",
       "name": "SGS M14 – 65 mm Elmas Mermer ve Granit Delme Panç (SGS2747)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_02b4854ec77bfcd42a89e83abff50c58.webp",
       "price": 1600,
       "oldPrice": null,
@@ -283,13 +303,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416295",
-      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2747\n Delme çapı: 65 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Sert yüzeylerde etkili delme\n Hassas ve kontrollü uygulama\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj"
+      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2747\n Delme çapı: 65 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Sert yüzeylerde etkili delme\n Hassas ve kontrollü uygulama\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj",
+      "featured": false
     },
     {
       "id": 19,
       "brand": "SGS",
       "name": "SGS M14 – 55 mm Elmas Mermer ve Granit Delme Panç (SGS2745)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_e90ed74c9dac5460982650fae1efb615.webp",
       "price": 1450,
       "oldPrice": null,
@@ -299,13 +320,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416278",
-      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2745\n Delme çapı: 55 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Hassas ve kontrollü delme\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj"
+      "description": "Ürün Özellikleri\n Marka: SGS\n Ürün kodu: SGS2745\n Delme çapı: 55 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Hassas ve kontrollü delme\n Uyumlu spiral taşlama makineleriyle kullanım\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj",
+      "featured": false
     },
     {
       "id": 20,
       "brand": "SGS",
       "name": "SGS M14 – 50 mm Elmas Mermer ve Granit Delme Panç (SGS2744)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_271a46263c1b941abffcfc5a9af9b645.webp",
       "price": 1300,
       "oldPrice": null,
@@ -315,13 +337,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54416266",
-      "description": "Ürün Özellikleri\n Marka: SGS\nÜrün kodu: SGS2744\n elme çapı: 50 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Sert yüzeylerde etkili delme\n Hassas ve kontrollü uygulama\n Uyumlu spiral taşlama makinelerine bağlantı\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj"
+      "description": "Ürün Özellikleri\n Marka: SGS\nÜrün kodu: SGS2744\n elme çapı: 50 mm\n Bağlantı tipi: M14\n Vakum lehimli elmas kaplama\n Dayanıklı metal gövde\n Sert yüzeylerde etkili delme\n Hassas ve kontrollü uygulama\n Uyumlu spiral taşlama makinelerine bağlantı\n Profesyonel kullanıma uygun\n Koruyucu plastik ambalaj",
+      "featured": false
     },
     {
       "id": 21,
       "brand": "SGS",
       "name": "SGS M14 – 40 mm Elmas Mermer ve Granit Delme Panç (SGS2742)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_2e2622f7cafd963a0e19b78deb14b7ab.webp",
       "price": 1100,
       "oldPrice": null,
@@ -330,13 +353,15 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416250"
+      "shopierUrl": "https://www.shopier.com/lotax/54416250",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 22,
       "brand": "SGS",
       "name": "SGS M14 – 35 mm Elmas Mermer ve Granit Delme Panç (SGS2741)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_e30b9810383f97fced5ba6fe537a02d8.webp",
       "price": 900,
       "oldPrice": null,
@@ -345,13 +370,15 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416238"
+      "shopierUrl": "https://www.shopier.com/lotax/54416238",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 23,
       "brand": "SGS",
       "name": "SGS M14 – 33 mm Elmas Mermer ve Granit Delme Panç (SGS2740)",
-      "category": "elektrikli",
+      "category": "seramik-kesme",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_51e37815d3ea29700fc7a73d9413fc74.webp",
       "price": 950,
       "oldPrice": null,
@@ -360,13 +387,15 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416195"
+      "shopierUrl": "https://www.shopier.com/lotax/54416195",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 24,
       "brand": "SGS",
       "name": "SGS 45° Sulu Pah Kesim Aparatı 180 mm (SGS1891)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_b7168d8a750f7a0712b718b89dcf5a38.webp",
       "price": 1800,
       "oldPrice": null,
@@ -375,13 +404,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416145"
+      "shopierUrl": "https://www.shopier.com/lotax/54416145",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 25,
       "brand": "SGS",
       "name": "SGS 45° Sulu Pah Kesim Aparatı 290 mm (SGS1890)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_1b5d11a8810e1807f6d9f4cf335611ec.webp",
       "price": 2600,
       "oldPrice": null,
@@ -390,13 +421,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416098"
+      "shopierUrl": "https://www.shopier.com/lotax/54416098",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 26,
       "brand": "SGS",
       "name": "SGS Kapalı Kauçuk Saplı Seramik Malası 10×10 – 40 cm (SGS3611)",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_bea2a16c472dd787efa3bf5a96810b16.webp",
       "price": 350,
       "oldPrice": null,
@@ -405,13 +438,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416073"
+      "shopierUrl": "https://www.shopier.com/lotax/54416073",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 27,
       "brand": "SGS",
       "name": "SGS Kauçuk Saplı Seramik Malası 10×10 – 30 cm (SGS3607)",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_d6ff933f087f97be228de05753964ae4.webp",
       "price": 325,
       "oldPrice": null,
@@ -420,13 +455,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416046"
+      "shopierUrl": "https://www.shopier.com/lotax/54416046",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 28,
       "brand": "SGS",
       "name": "SGS Kauçuk Saplı Seramik Malası 8×8 – 35 cm (SGS3606)",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_e3e3d7aee2f973f51d4e32c4dfc28f05.webp",
       "price": 470,
       "oldPrice": null,
@@ -435,13 +472,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54416017"
+      "shopierUrl": "https://www.shopier.com/lotax/54416017",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 29,
       "brand": "SGS",
       "name": "SGS Uzun Derz Malası 11,5 × 38,5 cm (SGS1255)",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_8733b669787807cb3ea446214610ab58.webp",
       "price": 475,
       "oldPrice": null,
@@ -450,13 +489,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54415980"
+      "shopierUrl": "https://www.shopier.com/lotax/54415980",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 30,
       "brand": "SGS",
       "name": "SGS Kısa Derz Malası 11,5 × 28 cm (SGS1254)",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_4e13dcf5063253ef1a5518dc8e535c43.webp",
       "price": 370,
       "oldPrice": null,
@@ -465,13 +506,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54415951"
+      "shopierUrl": "https://www.shopier.com/lotax/54415951",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 31,
       "brand": "SGS",
       "name": "SGS Derz Kazıma Aparatı (SGS6186)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_aaaa3efb54c8c3ec7913769fb8cf57ef.webp",
       "price": 245,
       "oldPrice": null,
@@ -480,13 +523,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54415889"
+      "shopierUrl": "https://www.shopier.com/lotax/54415889",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 32,
       "brand": "SGS",
       "name": "SGS Çok Amaçlı Elastik Tokmak No:50 (SGS117)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_c819afb8149dd1fe58f36dfe72ca882c.webp",
       "price": 250,
       "oldPrice": null,
@@ -495,13 +540,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54415775"
+      "shopierUrl": "https://www.shopier.com/lotax/54415775",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 33,
       "brand": "SGS",
       "name": "SGS Profesyonel Plastik Tokmak No:70 (SGS141)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_378f8cdc10df12057a91fa799c47b384.webp",
       "price": 350,
       "oldPrice": null,
@@ -510,13 +557,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54415753"
+      "shopierUrl": "https://www.shopier.com/lotax/54415753",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 34,
       "brand": "SGS",
       "name": "SGS Profesyonel Plastik Tokmak No:60 (SGS110)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_277867b9e1a927594266eb499cb27349.webp",
       "price": 320,
       "oldPrice": null,
@@ -525,13 +574,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54415700"
+      "shopierUrl": "https://www.shopier.com/lotax/54415700",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 35,
       "brand": "SGS",
       "name": "SGS Profesyonel Plastik Tokmak No:50 (SGS109)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_7b3f943db173d33f8a48533ebaf2301b.webp",
       "price": 270,
       "oldPrice": null,
@@ -540,13 +591,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54415639"
+      "shopierUrl": "https://www.shopier.com/lotax/54415639",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 36,
       "brand": "SGS",
       "name": "SGS Temassız Voltaj Kontrol Kalemi (SGS726)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_d7e3a8b2e6bf9d42bc41a481f8c6f7f9.webp",
       "price": 270,
       "oldPrice": null,
@@ -555,13 +608,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54413947"
+      "shopierUrl": "https://www.shopier.com/lotax/54413947",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 37,
       "brand": "SGS",
       "name": "SGS Profesyonel Kontrol Kalemi 110–250 V (SGS725)",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_8190d66ca84df268eb22b8ca0a02d57a.webp",
       "price": 250,
       "oldPrice": null,
@@ -570,13 +625,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54413834"
+      "shopierUrl": "https://www.shopier.com/lotax/54413834",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 38,
       "brand": "SGS",
       "name": "SGS 5’li Tornavida Seti – Soft Series (SGS1645)",
-      "category": "el",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_7e7ac34c2556206a6ce38faf37355b92.webp",
       "price": 650,
       "oldPrice": null,
@@ -585,13 +642,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54413734"
+      "shopierUrl": "https://www.shopier.com/lotax/54413734",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 39,
       "brand": "SGS",
       "name": "SGS 6×150 mm Yıldız Tornavida – Soft Series (SGS1659)",
-      "category": "baglanti",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_35a75dbb740d9a9eb9d50270fd7ac46e.webp",
       "price": 245,
       "oldPrice": null,
@@ -600,13 +659,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54413684"
+      "shopierUrl": "https://www.shopier.com/lotax/54413684",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 40,
       "brand": "SGS",
       "name": "SGS 6×125 mm Yıldız Tornavida – Soft Series (SGS1658)",
-      "category": "baglanti",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_8b2a9fc8870bcf270db69c5fe2777618.webp",
       "price": 220,
       "oldPrice": null,
@@ -615,13 +676,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54413655"
+      "shopierUrl": "https://www.shopier.com/lotax/54413655",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 41,
       "brand": "SGS",
       "name": "SGS 4×125 mm Düz Tornavida – Soft Series (SGS1633)",
-      "category": "baglanti",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_eb6d6c378e556947cbcf9e51575b1856.webp",
       "price": 200,
       "oldPrice": null,
@@ -630,13 +693,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54413604"
+      "shopierUrl": "https://www.shopier.com/lotax/54413604",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 42,
       "brand": "SGS",
       "name": "SGS 5×100 mm Düz Tornavida – Soft Series (SGS1634)",
-      "category": "baglanti",
+      "category": "tornavida",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_a47dd2bb10e94edf3a50aa2011c22e4a.webp",
       "price": 200,
       "oldPrice": null,
@@ -645,13 +710,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54413474"
+      "shopierUrl": "https://www.shopier.com/lotax/54413474",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 43,
       "brand": "SGS",
       "name": "SGS Tırfıl Mala 10 × 37,5 cm (Uzun) – SGS982",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_2684e721386077df923f30d26c0a5325.jpeg",
       "price": 420,
       "oldPrice": null,
@@ -660,13 +727,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54403384"
+      "shopierUrl": "https://www.shopier.com/lotax/54403384",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 44,
       "brand": "SGS",
       "name": "SGS Tırfıl Mala 15 × 23 cm (Kısa) – SGS981",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_e233142945f6782479ab321b96497085.jpeg",
       "price": 320,
       "oldPrice": null,
@@ -675,13 +744,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54403281"
+      "shopierUrl": "https://www.shopier.com/lotax/54403281",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 45,
       "brand": "SGS",
       "name": "SGS Alçı Malası Kauçuk Saplı 35 cm – SGS3601",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_9c2ceeeb3aec36c5b9d1b922164592a5.jpeg",
       "price": 350,
       "oldPrice": null,
@@ -690,13 +761,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54403224"
+      "shopierUrl": "https://www.shopier.com/lotax/54403224",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 46,
       "brand": "SGS",
       "name": "SGS ALÇI MALASI KAUÇUK SAPLI 30CM",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_a88877b41b3775d93205d1065e85ba4e.jpeg",
       "price": 320,
       "oldPrice": null,
@@ -705,13 +778,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54403149"
+      "shopierUrl": "https://www.shopier.com/lotax/54403149",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 47,
       "brand": "SGS",
       "name": "SGS KALETERASİT MALASI PROFESYONEL",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f3d1c79344f632a73657081d25532d19.jpeg",
       "price": 270,
       "oldPrice": null,
@@ -720,13 +795,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54403069"
+      "shopierUrl": "https://www.shopier.com/lotax/54403069",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 48,
       "brand": "SGS",
       "name": "SGS DUVARCI MALASI NO:20 – SGS390",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_6ce7f09a29c12336e0532a669f31904e.jpeg",
       "price": 220,
       "oldPrice": null,
@@ -735,13 +812,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54403005"
+      "shopierUrl": "https://www.shopier.com/lotax/54403005",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 49,
       "brand": "SGS",
       "name": "SGS SIVA MALASI NO:24 – SGS385",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_805470204d5d1f15410a9808f385f115.jpeg",
       "price": 250,
       "oldPrice": null,
@@ -750,13 +829,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402963"
+      "shopierUrl": "https://www.shopier.com/lotax/54402963",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 50,
       "brand": "SGS",
       "name": "SGS SIVA MALASI NO:22 – SGS384",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_6515caa76bb2080d02876ee0b7cd4aff.jpeg",
       "price": 235,
       "oldPrice": null,
@@ -765,13 +846,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402924"
+      "shopierUrl": "https://www.shopier.com/lotax/54402924",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 51,
       "brand": "SGS",
       "name": "SGS SIVA MALASI NO:20 – SGS383",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_3844be10cd5f6104d2d568dae275ab4a.jpeg",
       "price": 220,
       "oldPrice": null,
@@ -780,13 +863,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402896"
+      "shopierUrl": "https://www.shopier.com/lotax/54402896",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 52,
       "brand": "SGS",
       "name": "SGS SIVA MALASI NO:18",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_6982366e0088534c3bbcb1e574db73b3.jpeg",
       "price": 205,
       "oldPrice": null,
@@ -795,13 +880,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402842"
+      "shopierUrl": "https://www.shopier.com/lotax/54402842",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 53,
       "brand": "SGS",
       "name": "SGS SIVA MALASI NO:16 – SGS380",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_ef0b9f0ae5691099af34d2550326f600.jpeg",
       "price": 180,
       "oldPrice": null,
@@ -810,13 +897,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402807"
+      "shopierUrl": "https://www.shopier.com/lotax/54402807",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 54,
       "brand": "SGS",
       "name": "SGS SERPME FIRÇASI",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_a8b865f5d319a4a33074ce5fba45cd4f.jpeg",
       "price": 199,
       "oldPrice": null,
@@ -825,13 +914,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402648"
+      "shopierUrl": "https://www.shopier.com/lotax/54402648",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 55,
       "brand": "SGS",
       "name": "SGS MACUN KÜREĞİ (AHŞAP SAP 20CM)",
-      "category": "el",
+      "category": "yapi-kimyasal",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_060d45196b5757bba7ebf881bd2daebf.jpeg",
       "price": 420,
       "oldPrice": null,
@@ -840,13 +931,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402607"
+      "shopierUrl": "https://www.shopier.com/lotax/54402607",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 56,
       "brand": "SGS",
       "name": "SGS ZIMPARA MALASI – SGS1111",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f05aeacfc4ef4c6714b6eda34e759bbe.jpeg",
       "price": 300,
       "oldPrice": null,
@@ -855,13 +948,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402505"
+      "shopierUrl": "https://www.shopier.com/lotax/54402505",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 57,
       "brand": "SGS",
       "name": "SGS SİLİKON MASTİK DERZ ÇEKME APARATI",
-      "category": "el",
+      "category": "yapi-kimyasal",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_2e175ab05388ce538ed23e00574d14be.jpeg",
       "price": 150,
       "oldPrice": null,
@@ -870,13 +965,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402407"
+      "shopierUrl": "https://www.shopier.com/lotax/54402407",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 58,
       "brand": "SGS",
       "name": "SGS SERPME KÜREĞİ",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_5a79e291b5db1fc11ea8b8fcb611f49d.jpeg",
       "price": 250,
       "oldPrice": null,
@@ -885,13 +982,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402273"
+      "shopierUrl": "https://www.shopier.com/lotax/54402273",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 59,
       "brand": "SGS",
       "name": "SGS SIVACI KÜREĞİ (SARI)",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_2b34a4fb48d6ad791832e16adf3255cc.jpeg",
       "price": 530,
       "oldPrice": null,
@@ -900,13 +999,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402220"
+      "shopierUrl": "https://www.shopier.com/lotax/54402220",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 60,
       "brand": "SGS",
       "name": "SGS SIVA VE ALÇI TEKNESİ 35 LT SİYAH",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_3dc85b95c22662e550c00893f305ab5a.jpeg",
       "price": 370,
       "oldPrice": null,
@@ -915,13 +1016,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402137"
+      "shopierUrl": "https://www.shopier.com/lotax/54402137",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 61,
       "brand": "SGS",
       "name": "SGS SIVA VE ALÇI TEKNESİ 35 LİTRE",
-      "category": "el",
+      "category": "alci-siva",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_46192d9a7f1cae9aba1c80cfa330f849.jpeg",
       "price": 520,
       "oldPrice": null,
@@ -930,13 +1033,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402109"
+      "shopierUrl": "https://www.shopier.com/lotax/54402109",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 62,
       "brand": "SGS",
       "name": "SGS 42 LT ELASTİK KOVA",
-      "category": "el",
+      "category": "temizlik",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_227cce56d86ad9cdcb3fc60d02d9ced7.jpeg",
       "price": 550,
       "oldPrice": null,
@@ -945,13 +1050,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402058"
+      "shopierUrl": "https://www.shopier.com/lotax/54402058",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 63,
       "brand": "SGS",
       "name": "SGS 16 LT ELASTİK KOVA",
-      "category": "el",
+      "category": "temizlik",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_5b7eb0fd29b37dd6e4ad1d51fcb6985a.jpeg",
       "price": 430,
       "oldPrice": null,
@@ -960,13 +1067,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54402002"
+      "shopierUrl": "https://www.shopier.com/lotax/54402002",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 64,
       "brand": "SGS",
       "name": "SGS COMBO 5 SET",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_4846874b886a93089f4f2e2d60535116.jpeg",
       "price": 20500,
       "oldPrice": null,
@@ -975,7 +1084,9 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54393152"
+      "shopierUrl": "https://www.shopier.com/lotax/54393152",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 65,
@@ -990,13 +1101,15 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54393014"
+      "shopierUrl": "https://www.shopier.com/lotax/54393014",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 66,
       "brand": "SGS",
       "name": "SGS270 Boya, Alçı ve Tutkal Karıştırıcı M14 120x600 mm",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_83710f15547cd8e11232779ef4ee2413.jpeg",
       "price": 550,
       "oldPrice": null,
@@ -1005,13 +1118,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54392432"
+      "shopierUrl": "https://www.shopier.com/lotax/54392432",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 67,
       "brand": "SGS",
       "name": "SGS266 Boya ve Alçı Karıştırıcı SDS 100x500 mm (Lama)",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_fb037c0557d6630789f1cc6b28482d4d.jpeg",
       "price": 350,
       "oldPrice": null,
@@ -1020,13 +1135,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54392376"
+      "shopierUrl": "https://www.shopier.com/lotax/54392376",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 68,
       "brand": "SGS",
       "name": "SGS265 Boya ve Alçı Karıştırıcı SDS Plus 80x400 mm (Lama)",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f4efec153288ace1231a275599a91269.jpeg",
       "price": 350,
       "oldPrice": null,
@@ -1035,13 +1152,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54392331"
+      "shopierUrl": "https://www.shopier.com/lotax/54392331",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 69,
       "brand": "SGS",
       "name": "SGS6020 Saten Boya Rulosu 20 cm",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_c264283d4c3c52c39b4a82c03eb38eb8.jpeg",
       "price": 300,
       "oldPrice": null,
@@ -1050,13 +1169,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54392272"
+      "shopierUrl": "https://www.shopier.com/lotax/54392272",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 70,
       "brand": "SGS",
       "name": "SGS4104 Profesyonel Kestirme Fırça 3 No – Plastik Saplı",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_084c54316bd3786091ece4b334aac89c.jpeg",
       "price": 275,
       "oldPrice": null,
@@ -1065,13 +1186,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54392180"
+      "shopierUrl": "https://www.shopier.com/lotax/54392180",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 71,
       "brand": "SGS",
       "name": "SGS4124 – Profesyonel Robot Fırça 4″",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_69ab50883238e5a8821d27d0415459ae.jpeg",
       "price": 300,
       "oldPrice": null,
@@ -1080,13 +1203,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54392134"
+      "shopierUrl": "https://www.shopier.com/lotax/54392134",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 72,
       "brand": "SGS",
       "name": "SGS4114 – Profesyonel Kestirme Fırça 4″ (Ahşap Saplı)",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_69a8acf88fc50908bce5312f173bf352.jpeg",
       "price": 270,
       "oldPrice": null,
@@ -1095,13 +1220,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54392082"
+      "shopierUrl": "https://www.shopier.com/lotax/54392082",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 73,
       "brand": "SGS",
       "name": "SGS587 – 150 mm Paslanmaz Çelik Ispatula (Soft Series)",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_87f0f4cda9f62b7d3cca2c20a86ee475.jpeg",
       "price": 300,
       "oldPrice": null,
@@ -1110,13 +1237,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391973"
+      "shopierUrl": "https://www.shopier.com/lotax/54391973",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 74,
       "brand": "SGS",
       "name": "SGS586 – 125 mm Paslanmaz Çelik Boyacı Ispatulası (Soft Series)",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_7bd67dbbbfb8623b200394d412dfd8ef.jpeg",
       "price": 275,
       "oldPrice": null,
@@ -1125,13 +1254,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391923"
+      "shopierUrl": "https://www.shopier.com/lotax/54391923",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 75,
       "brand": "SGS",
       "name": "SGS585 – Paslanmaz Çelik Boyacı Ispatulası (Soft Series)",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_fda86b34fdbabfd78a35522e0cc681af.jpeg",
       "price": 250,
       "oldPrice": null,
@@ -1140,13 +1271,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391855"
+      "shopierUrl": "https://www.shopier.com/lotax/54391855",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 76,
       "brand": "SGS",
       "name": "SGS584 Paslanmaz Çelik Boyacı Ispatulası 75 mm – Soft Series",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_cfe5a140ed06543bf36195fc47db21a3.jpeg",
       "price": 225,
       "oldPrice": null,
@@ -1155,13 +1288,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391805"
+      "shopierUrl": "https://www.shopier.com/lotax/54391805",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 77,
       "brand": "SGS",
       "name": "SGS583 Paslanmaz Çelik Boyacı Ispatulası 60 mm – Soft Series",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_67169c995a3620d28114a531a5ba5fb9.jpeg",
       "price": 200,
       "oldPrice": null,
@@ -1170,13 +1305,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391756"
+      "shopierUrl": "https://www.shopier.com/lotax/54391756",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 78,
       "brand": "SGS",
       "name": "SGS582 Paslanmaz Çelik Boyacı Ispatulası 50 mm – Soft Series",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_d6dd4521fa3e92bd9b5f96727c3c56a7.jpeg",
       "price": 175,
       "oldPrice": null,
@@ -1185,13 +1322,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391701"
+      "shopierUrl": "https://www.shopier.com/lotax/54391701",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 79,
       "brand": "SGS",
       "name": "SGS581 Paslanmaz Çelik Boyacı Ispatulası 40 mm – Soft Series",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_dde02a44da85ad50f62a02e7188fc948.jpeg",
       "price": 150,
       "oldPrice": null,
@@ -1200,13 +1339,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391444"
+      "shopierUrl": "https://www.shopier.com/lotax/54391444",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 80,
       "brand": "SGS",
       "name": "SGS407 Kazıma Raspası 20 cm",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f27248b4d4252a1c11bf7e3b933de139.jpeg",
       "price": 480,
       "oldPrice": null,
@@ -1215,13 +1356,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391372"
+      "shopierUrl": "https://www.shopier.com/lotax/54391372",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 81,
       "brand": "SGS",
       "name": "SGS406 – 10 cm Kazıma Raspası",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_75d8fe63e37e0bac922cc10e7054ab68.jpeg",
       "price": 350,
       "oldPrice": null,
@@ -1230,13 +1373,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391289"
+      "shopierUrl": "https://www.shopier.com/lotax/54391289",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 82,
       "brand": "SGS",
       "name": "SGS PLUS SGS5399 4&#039;ü 1 Arada Dijital Akü Takviye Cihazı",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_20d754ded6f570e46c4ca23cc03eb4e8.jpeg",
       "price": 5500,
       "oldPrice": null,
@@ -1245,13 +1390,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54391059"
+      "shopierUrl": "https://www.shopier.com/lotax/54391059",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 83,
       "brand": "FIXED",
       "name": "FIXED F345 Epoksi Kimyasal Dübel 345 ml – Yüksek Mukavemetli Ankraj Yapıştırıcısı",
-      "category": "baglanti",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_39cbc9b6d355818a9a0d6f4a36fe3300.jpeg",
       "price": 380,
       "oldPrice": null,
@@ -1260,13 +1407,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54390868"
+      "shopierUrl": "https://www.shopier.com/lotax/54390868",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 84,
       "brand": "FIXED",
       "name": "FIXED F345 EPOKSİ KİMYASAL DÜBEL – 345 ML",
-      "category": "baglanti",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_4a2c1beab7b1bc7303a7aa3f1f4b3b7f.jpeg",
       "price": 300,
       "oldPrice": null,
@@ -1275,13 +1424,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54390825"
+      "shopierUrl": "https://www.shopier.com/lotax/54390825",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 85,
       "brand": "FIXED",
       "name": "FIXED F2500 Parlat Çok Amaçlı Mucize Temizleme ve Parlatma Pastası 500 gr",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_27cdb1c0dbb6584e2df7e01fc320a362.jpeg",
       "price": 250,
       "oldPrice": null,
@@ -1290,13 +1441,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54390586"
+      "shopierUrl": "https://www.shopier.com/lotax/54390586",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 86,
       "brand": "SGS",
       "name": "SGS YÜKSEK BASINÇLI YIKAMA MAKİNASI 1800 WATT 150 BAR",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_c1e4df9f8075ea2aa260a7bf37589db1.jpeg",
       "price": 8900,
       "oldPrice": null,
@@ -1305,13 +1458,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54390431"
+      "shopierUrl": "https://www.shopier.com/lotax/54390431",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 87,
       "brand": "SGS",
       "name": "SGS AKÜLÜ BASINÇLI YIKAMA MAKİNESİ SETİ 30BAR 435PSI 1*2.0Ah",
-      "category": "el",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_081a03027a80cc91fbfd376f202d9e33.jpeg",
       "price": 6100,
       "oldPrice": null,
@@ -1320,13 +1475,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54389291"
+      "shopierUrl": "https://www.shopier.com/lotax/54389291",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 88,
       "brand": "SGS",
       "name": "Sgs F1200 Araç Yıkama Köpük Pompası 2 Lt",
-      "category": "el",
+      "category": "yapi-kimyasal",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_5f8a8636f49a93fa0ef785914e353f90.jpeg",
       "price": 480,
       "oldPrice": null,
@@ -1335,13 +1492,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54386418"
+      "shopierUrl": "https://www.shopier.com/lotax/54386418",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 89,
-      "brand": "SGS",
+      "brand": "Fixed",
       "name": "Sgs Fixed High-Tack 290ml F460",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_a61ca04d5f7ade9ac6e26731ff922c75.webp",
       "price": 250,
       "oldPrice": null,
@@ -1350,13 +1509,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54378281"
+      "shopierUrl": "https://www.shopier.com/lotax/54378281",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 90,
-      "brand": "SGS",
+      "brand": "Fixed",
       "name": "Sgs FİXED FREN BALATA TEMİZLEME SPREYİ ( 500 ML )",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_986ae8e02a33fb4349959b2adcd4a4af.webp",
       "price": 300,
       "oldPrice": null,
@@ -1365,13 +1526,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54378229"
+      "shopierUrl": "https://www.shopier.com/lotax/54378229",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 91,
       "brand": "SGS",
       "name": "Sgs F172 Boya Sökücü Çıkartıcı Sprey 400Ml",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_01036af202d7318059406424f69f7553.webp",
       "price": 410,
       "oldPrice": null,
@@ -1380,13 +1543,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54378160"
+      "shopierUrl": "https://www.shopier.com/lotax/54378160",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 92,
       "brand": "SGS",
       "name": "Sgs F-440 Pas Sökücü Sprey 400 ml – Sıkışmış Civata Somun Açıcı, Temizler ve Korur",
-      "category": "el",
+      "category": "oto-bakim",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_e2f4aa95d53829f8d7fdf7953358ee99.webp",
       "price": 350,
       "oldPrice": null,
@@ -1395,13 +1560,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54378118"
+      "shopierUrl": "https://www.shopier.com/lotax/54378118",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 93,
       "brand": "Fixed",
       "name": "Fixed F-240 Pas Sökücü, Yağlayıcı Ve Koruyucu Bakım Spreyi 200 Ml",
-      "category": "temizlik",
+      "category": "oto-bakim",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_4b72ef1b314d81a51eaf76f8bb17adae.webp",
       "price": 280,
       "oldPrice": null,
@@ -1410,13 +1577,15 @@
       "icon": "plug",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54378085"
+      "shopierUrl": "https://www.shopier.com/lotax/54378085",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 94,
       "brand": "Fixed",
       "name": "Fixed F165 Sıvı Gres Spreyi 400 ml - Oto Sanayi, Menteşe ve Rulman İçin Kalıcı Yağlayıcı",
-      "category": "temizlik",
+      "category": "oto-bakim",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_1079b2e86ce485906f9cb99cb732e985.webp",
       "price": 270,
       "oldPrice": null,
@@ -1425,13 +1594,15 @@
       "icon": "plug",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54378015"
+      "shopierUrl": "https://www.shopier.com/lotax/54378015",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 95,
-      "brand": "SGS",
+      "brand": "Fixed",
       "name": "Sgs Fixed Pas Sökücü Ve Yağlayici Multi 7 Faktör Sprey 200 ml (Cobra)",
-      "category": "temizlik",
+      "category": "oto-bakim",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_6690375b59b6e3bfcc6d90a5343e0a31.webp",
       "price": 300,
       "oldPrice": null,
@@ -1440,13 +1611,15 @@
       "icon": "plug",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54377973"
+      "shopierUrl": "https://www.shopier.com/lotax/54377973",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 96,
-      "brand": "SGS",
+      "brand": "Fixed",
       "name": "Sgs Fixed Sızdırmazlık Spreyi 400 ml",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_86a06c0dce992e5b3a8878c841bbc28a.webp",
       "price": 400,
       "oldPrice": null,
@@ -1455,13 +1628,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54377913"
+      "shopierUrl": "https://www.shopier.com/lotax/54377913",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 97,
-      "brand": "SGS",
+      "brand": "Fixed",
       "name": "SGS Fixed F167 Zincir Yağlayıcı 400 ml",
-      "category": "temizlik",
+      "category": "oto-bakim",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_261ca5b942179b06f881c9ee3956d61e.webp",
       "price": 250,
       "oldPrice": null,
@@ -1470,7 +1645,9 @@
       "icon": "plug",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54377852"
+      "shopierUrl": "https://www.shopier.com/lotax/54377852",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 98,
@@ -1485,7 +1662,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54357198"
+      "shopierUrl": "https://www.shopier.com/lotax/54357198",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 99,
@@ -1500,7 +1679,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54357163"
+      "shopierUrl": "https://www.shopier.com/lotax/54357163",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 100,
@@ -1515,7 +1696,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356947"
+      "shopierUrl": "https://www.shopier.com/lotax/54356947",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 101,
@@ -1530,7 +1713,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356924"
+      "shopierUrl": "https://www.shopier.com/lotax/54356924",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 102,
@@ -1545,7 +1730,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356886"
+      "shopierUrl": "https://www.shopier.com/lotax/54356886",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 103,
@@ -1560,7 +1747,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356847"
+      "shopierUrl": "https://www.shopier.com/lotax/54356847",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 104,
@@ -1575,7 +1764,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356688"
+      "shopierUrl": "https://www.shopier.com/lotax/54356688",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 105,
@@ -1590,7 +1781,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356588"
+      "shopierUrl": "https://www.shopier.com/lotax/54356588",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 106,
@@ -1605,7 +1798,9 @@
       "icon": "drill",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356473"
+      "shopierUrl": "https://www.shopier.com/lotax/54356473",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 107,
@@ -1620,13 +1815,15 @@
       "icon": "plug",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356047"
+      "shopierUrl": "https://www.shopier.com/lotax/54356047",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 108,
       "brand": "FIXED",
       "name": "FIXED Motor Temizleyici — F160 (Engine Cleaner) ⚙️",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_7014f08b6ff89c332067c7efcc636463.webp",
       "price": 250,
       "oldPrice": null,
@@ -1635,13 +1832,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54356004"
+      "shopierUrl": "https://www.shopier.com/lotax/54356004",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 109,
-      "brand": "FİXED",
+      "brand": "Fixed",
       "name": "FİXED FIXED SİLİKON SPREY 400ML",
-      "category": "el",
+      "category": "yapi-kimyasal",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_cc12121adb93f787e4d2ed94f174d588.webp",
       "price": 250,
       "oldPrice": null,
@@ -1650,13 +1849,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54355969"
+      "shopierUrl": "https://www.shopier.com/lotax/54355969",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 110,
       "brand": "SGS",
       "name": "SGS ENDÜSTRİYEL METAL ÇEKPAS 55 CM",
-      "category": "el",
+      "category": "el-aletleri",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_431a05ea2da2a3c823db779f9ee3e00b.webp",
       "price": 350,
       "oldPrice": null,
@@ -1665,13 +1866,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54355839"
+      "shopierUrl": "https://www.shopier.com/lotax/54355839",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 111,
-      "brand": "FİXED",
+      "brand": "Fixed",
       "name": "FİXED SPEEDY OTOMATİK MOP TEMİZLİK SETİ",
-      "category": "el",
+      "category": "temizlik",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_bd5943a9d5ebac72ee83e57a55df245b.webp",
       "price": 500,
       "oldPrice": null,
@@ -1680,13 +1883,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54355776"
+      "shopierUrl": "https://www.shopier.com/lotax/54355776",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 112,
       "brand": "SGS",
       "name": "SGS ÇALI FIRÇASI 40CM",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_3b6eb8e6bf8ccb4657ac69b282a760c3.webp",
       "price": 200,
       "oldPrice": null,
@@ -1695,13 +1900,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54355739"
+      "shopierUrl": "https://www.shopier.com/lotax/54355739",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 113,
       "brand": "SGS",
       "name": "SGS HALI FIRÇASI VANTUZLU",
-      "category": "el",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_a9ef8f68bdc7cd04757b04b1962f293e.webp",
       "price": 200,
       "oldPrice": null,
@@ -1710,13 +1917,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54355662"
+      "shopierUrl": "https://www.shopier.com/lotax/54355662",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 114,
       "brand": "SGS",
       "name": "SGS Profesyonel Oto Fırçası (SGS4165) ✨",
-      "category": "boya",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_33280971e3e51eb055a5009684764f7b.webp",
       "price": 325,
       "oldPrice": null,
@@ -1725,13 +1934,15 @@
       "icon": "paint",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54354989"
+      "shopierUrl": "https://www.shopier.com/lotax/54354989",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 115,
       "brand": "SGS",
       "name": "SGS MEGA OTO FIRÇASI PROFESYONEL 20cm",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_8da0b12590ea9e853e7fc18be8fffb3d.webp",
       "price": 350,
       "oldPrice": null,
@@ -1740,13 +1951,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54353297"
+      "shopierUrl": "https://www.shopier.com/lotax/54353297",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 116,
       "brand": "SGS",
       "name": "SGS4213 SGS FIRÇALI FARAŞ EL TİPİ",
-      "category": "el",
+      "category": "boyaci",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_cb47cf6ea0bf3ec7eacde6a18136ec40.webp",
       "price": 200,
       "oldPrice": null,
@@ -1755,11 +1968,13 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54352953"
+      "shopierUrl": "https://www.shopier.com/lotax/54352953",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 117,
-      "brand": "POWER",
+      "brand": "Natujen",
       "name": "Natujen Çok Amaçlı Deterjan — Arap Sabunu + Soda Power ✨",
       "category": "temizlik",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_e3ee75aa4822579b782f8e9625b25d16.jpeg",
@@ -1770,13 +1985,15 @@
       "icon": "plug",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54352607"
+      "shopierUrl": "https://www.shopier.com/lotax/54352607",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 118,
       "brand": "Natujen",
       "name": "Natujen Beyaz Köpük Genel Amaçlı Temizleyici ✨",
-      "category": "el",
+      "category": "yapi-kimyasal",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_6b83a1fc8e9f19e8f231039277508ac6.webp",
       "price": 250,
       "oldPrice": null,
@@ -1785,13 +2002,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54349509"
+      "shopierUrl": "https://www.shopier.com/lotax/54349509",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 119,
       "brand": "SGS",
       "name": "SGS PLUS Şarjlı Hava Kompresörü — 12V 6.0 Ah ⚡",
-      "category": "el",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_3332b67df646b58c98ed334dd0a6f0d1.webp",
       "price": 1950,
       "oldPrice": null,
@@ -1800,13 +2019,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54349083"
+      "shopierUrl": "https://www.shopier.com/lotax/54349083",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 120,
       "brand": "SGS",
       "name": "SGS PLUS X-TECH Profesyonel Akülü Darbeli Somun Sıkma",
-      "category": "el",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_f4b0b4594c84e7e8103faae25c2c7588.webp",
       "price": 7550,
       "oldPrice": null,
@@ -1815,13 +2036,15 @@
       "icon": "wrench",
       "stock": "in",
       "warranty": false,
-      "shopierUrl": "https://www.shopier.com/lotax/54348838"
+      "shopierUrl": "https://www.shopier.com/lotax/54348838",
+      "featured": false,
+      "description": ""
     },
     {
       "id": 121,
-      "brand": "lotax",
+      "brand": "Lotax",
       "name": "SGS5423 Akülü Vakumlu Vantuz 3.7V 1.6 Ah – 100 kg",
-      "category": "elektrikli",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_cfb6cfd6d929f577116c9e6f18e65668.webp",
       "price": 4500,
       "oldPrice": null,
@@ -1831,13 +2054,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54448278",
-      "description": "Ürün Özellikleri\n marka: SGS\n Ürün kodu: SGS5423\n Akü voltajı: 3.7V\n Akü kapasitesi: 1.6 Ah\n Maksimum taşıma kapasitesi: 100 kg\n Elektrikli vakum sistemi\n Dijital gösterge\n Type-C şarj bağlantısı\n Ergonomik tutma kolu\n Kablosuz kullanım kolaylığı\n Özel taşıma çantası"
+      "description": "Ürün Özellikleri\n marka: SGS\n Ürün kodu: SGS5423\n Akü voltajı: 3.7V\n Akü kapasitesi: 1.6 Ah\n Maksimum taşıma kapasitesi: 100 kg\n Elektrikli vakum sistemi\n Dijital gösterge\n Type-C şarj bağlantısı\n Ergonomik tutma kolu\n Kablosuz kullanım kolaylığı\n Özel taşıma çantası",
+      "featured": false
     },
     {
       "id": 122,
-      "brand": "lotax",
+      "brand": "Lotax",
       "name": "SGS5415 Akülü Seramik ve Granit Titreşimli Vantuz 180 mm – 20V 2.0 Ah",
-      "category": "elektrikli",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_db685a322423dc80b61335eefa3ea7f5.webp",
       "price": 7500,
       "oldPrice": null,
@@ -1847,13 +2071,18 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54448178",
-      "description": "Ürün Özellikleri\n Marka: SGS Plus\n Ürün kodu: SGS5415\n Akü voltajı: 20V\n Akü kapasitesi: 2.0 Ah\n Vantuz çapı: 180 mm\n Lityum iyon batarya\n Titreşimli çalışma sistemi\n Ergonomik tutma kolu\n Kablosuz kullanım kolaylığı\n Profesyonel kullanıma uygun tasarım"
+      "description": "Ürün Özellikleri\n Marka: SGS Plus\n Ürün kodu: SGS5415\n Akü voltajı: 20V\n Akü kapasitesi: 2.0 Ah\n Vantuz çapı: 180 mm\n Lityum iyon batarya\n Titreşimli çalışma sistemi\n Ergonomik tutma kolu\n Kablosuz kullanım kolaylığı\n Profesyonel kullanıma uygun tasarım",
+      "featured": true,
+      "badge": {
+        "label": "Haftanın Ürünü",
+        "tone": "sale"
+      }
     },
     {
       "id": 123,
-      "brand": "lotax",
+      "brand": "Lotax",
       "name": "SGS5422YP Akülü Vantuz Yedek Batarya 7.4V 2.0 Ah",
-      "category": "elektrikli",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_0cfeb78eb207d2dde6fd40862facfe67.webp",
       "price": 1950,
       "oldPrice": null,
@@ -1863,13 +2092,14 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54448084",
-      "description": "Ürün Özellikleri\n Marka: SGS Plus\n Ürün kodu: SGS5422YP\n Akü voltajı: 7.4V\n Akü kapasitesi: 2.0 Ah\n Batarya tipi: Lityum iyon (Li-ion)\n Şarj edilebilir batarya\n Kolay takılıp çıkarılabilir tasarım\n Yedek batarya olarak kullanım imkânı"
+      "description": "Ürün Özellikleri\n Marka: SGS Plus\n Ürün kodu: SGS5422YP\n Akü voltajı: 7.4V\n Akü kapasitesi: 2.0 Ah\n Batarya tipi: Lityum iyon (Li-ion)\n Şarj edilebilir batarya\n Kolay takılıp çıkarılabilir tasarım\n Yedek batarya olarak kullanım imkânı",
+      "featured": false
     },
     {
       "id": 124,
-      "brand": "lotax",
+      "brand": "Lotax",
       "name": "SGS5422 Akülü Vakumlu Vantuz 7.4V 2.0 Ah – 250 kg",
-      "category": "elektrikli",
+      "category": "akulu",
       "image": "https://cdn.shopier.app/pictures_mid/Lotax_19365d5b5a9f1fb9e380a48f25e2f322.webp",
       "price": 5700,
       "oldPrice": null,
@@ -1879,7 +2109,8 @@
       "stock": "in",
       "warranty": false,
       "shopierUrl": "https://www.shopier.com/lotax/54448016",
-      "description": "Ürün Özellikleri\n Marka: SGS Plus\n ürün kodu: SGS5422\n Akü voltajı: 7.4V\n Akü kapasitesi: 2.0 Ah\n Maksimum taşıma kapasitesi: 250 kg\n Çift motorlu vakum sistemi\n Dijital gösterge\n Lityum iyon akü\n Ergonomik tutma kolu\n Özel taşıma çantası"
+      "description": "Ürün Özellikleri\n Marka: SGS Plus\n ürün kodu: SGS5422\n Akü voltajı: 7.4V\n Akü kapasitesi: 2.0 Ah\n Maksimum taşıma kapasitesi: 250 kg\n Çift motorlu vakum sistemi\n Dijital gösterge\n Lityum iyon akü\n Ergonomik tutma kolu\n Özel taşıma çantası",
+      "featured": false
     }
   ]
 }

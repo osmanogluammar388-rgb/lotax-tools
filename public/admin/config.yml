@@ -42,7 +42,17 @@ collections:
                 name: "category"
                 widget: select
                 options:
-                  - { label: "Elektrikli Aletler", value: "elektrikli" }
+                  - { label: "Elektrikli El Aletleri", value: "elektrikli" }
+                  - { label: "Ak?l? El Aletleri", value: "akulu" }
+                  - { label: "El Aletleri", value: "el-aletleri" }
+                  - { label: "Tornavida ?e?itleri", value: "tornavida" }
+                  - { label: "Boyac? El Aletleri", value: "boyaci" }
+                  - { label: "Al?? ve S?vac? El Aletleri", value: "alci-siva" }
+                  - { label: "Yap? Kimyasallar?", value: "yapi-kimyasal" }
+                  - { label: "Oto Bak?m ve Temizlik", value: "oto-bakim" }
+                  - { label: "Temizlik Ekipmanlar?", value: "temizlik" }
+                  - { label: "Seramik Kesme Makineleri", value: "seramik-kesme" }
+              - { label: "Elektrikli Aletler", value: "elektrikli" }
                   - { label: "El Aletleri", value: "el" }
                   - { label: "Bağlantı & Sabitleme", value: "baglanti" }
                   - { label: "Boya & Kimyasal", value: "boya" }

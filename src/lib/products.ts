@@ -11,7 +11,17 @@ import {
 } from "lucide-react";
 import content from "../content/products.json";
 
-export type CategoryKey = "elektrikli" | "el" | "baglanti" | "boya" | "temizlik";
+export type CategoryKey =
+  | "elektrikli"
+  | "akulu"
+  | "el-aletleri"
+  | "tornavida"
+  | "boyaci"
+  | "alci-siva"
+  | "yapi-kimyasal"
+  | "oto-bakim"
+  | "temizlik"
+  | "seramik-kesme";
 
 export interface Product {
   id: number;
@@ -29,9 +39,9 @@ export interface Product {
   stock: "in" | "low";
   badge?: { label: string; tone: "sale" | "warning" | "info" | "brand" };
   warranty?: boolean;
+  featured?: boolean;
 }
 
-/** Decap CMS'den gelen ikon adını Lucide bileşenine çevirir. */
 const iconMap: Record<string, LucideIcon> = {
   drill: Drill,
   hammer: Hammer,
@@ -46,16 +56,20 @@ export function productIcon(name: string): LucideIcon {
   return iconMap[name] ?? Package;
 }
 
-/** CMS tarafından yazılan JSON, çalışma zamanında bu listeye dönüşür. */
 export const products: Product[] = content.products as Product[];
 
 export const categoryLabels: Record<CategoryKey | "all", string> = {
   all: "Tüm Ürünler",
-  elektrikli: "Elektrikli Aletler",
-  el: "El Aletleri",
-  baglanti: "Bağlantı & Sabitleme",
-  boya: "Boya & Kimyasal",
-  temizlik: "Temizlik & Bakım",
+  elektrikli: "Elektrikli El Aletleri",
+  akulu: "Akülü El Aletleri",
+  "el-aletleri": "El Aletleri",
+  tornavida: "Tornavida Çeşitleri",
+  boyaci: "Boyacı El Aletleri",
+  "alci-siva": "Alçı ve Sıvacı El Aletleri",
+  "yapi-kimyasal": "Yapı Kimyasalları",
+  "oto-bakim": "Oto Bakım ve Temizlik",
+  temizlik: "Temizlik Ekipmanları",
+  "seramik-kesme": "Seramik Kesme Makineleri",
 };
 
 export function formatPrice(value: number) {

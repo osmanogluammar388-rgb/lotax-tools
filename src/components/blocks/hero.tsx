@@ -1,6 +1,9 @@
-import { ArrowRight, BadgeCheck, Drill, Hammer, ShoppingCart, Star, Truck, Wrench } from "lucide-react";
+import { ArrowRight, BadgeCheck, ShoppingCart, Star, Truck } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { ButtonLink } from "../ui/button";
+import { formatPrice, products } from "../../lib/products";
+
+const featured = products.find((product) => product.featured) ?? products[0];
 
 export function Hero() {
   return (
@@ -19,29 +22,22 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-body md:text-lg">
-            Elektrikli aletlerden el aletlerine, bağlantı malzemelerinden boyaya kadar
-            binlerce ürünü resmî garantiyle, hızlı kargoyla kapınızda.
+            Elektrikli aletlerden el aletlerine, bağlantı malzemelerinden boya ve temizlik ürünlerine kadar ihtiyacınız olan her şey Lotax Tools’ta.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="#urunler" size="lg">
               Ürünleri keşfet <ArrowRight className="size-4" />
             </ButtonLink>
-            <ButtonLink href="#kampanyalar" variant="outline" size="lg">
-              Kampanyaları gör
-            </ButtonLink>
+            <a href="#kategoriler" className="inline-flex h-12 items-center justify-center rounded-lg border border-line bg-canvas px-6 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand">
+              Kategoriler
+            </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-line pt-6 text-[13px] text-body">
-            <span className="flex items-center gap-2">
-              <Truck className="size-4 text-brand" /> 1.500 TL üzeri ücretsiz kargo
-            </span>
-            <span className="flex items-center gap-2">
-              <BadgeCheck className="size-4 text-brand" /> Resmî distribütör garantisi
-            </span>
-            <span className="flex items-center gap-2">
-              <Wrench className="size-4 text-brand" /> 12.000+ ürün çeşidi
-            </span>
+          <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium text-body">
+            <span className="flex items-center gap-2"><BadgeCheck className="size-4 text-success" /> Resmî garanti</span>
+            <span className="flex items-center gap-2"><Truck className="size-4 text-brand" /> Hızlı kargo</span>
+            <span className="flex items-center gap-2"><Star className="size-4 fill-amber-400 text-amber-400" /> 4.8+ puan</span>
           </div>
         </div>
 
@@ -49,37 +45,32 @@ export function Hero() {
           <div aria-hidden="true" className="absolute -inset-4 rounded-[36px] bg-brand/15 blur-2xl" />
           <div className="relative overflow-hidden rounded-[28px] border border-carbon bg-carbon p-7 text-white shadow-2xl md:p-9">
             <div aria-hidden="true" className="absolute -top-24 -right-20 size-64 rounded-full bg-brand/25 blur-2xl" />
-            <div className="relative flex items-start justify-between">
+            <div className="relative flex items-start justify-between gap-3">
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.2em] text-zinc-400 uppercase">Haftanın ürünü</p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight">Bosch GSR 18V-55</h2>
-                <p className="mt-1 text-sm text-zinc-400">Akülü Matkap / Tornavida Seti</p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight">{featured.brand} {featured.name}</h2>
               </div>
-              <Badge tone="sale" className="rounded-full px-3 py-1.5">%19 İNDİRİM</Badge>
+              {featured.badge && <Badge tone={featured.badge.tone} className="rounded-full px-3 py-1.5">{featured.badge.label}</Badge>}
             </div>
 
-            <div className="relative my-10 grid place-items-center">
-              <div className="absolute size-52 rounded-full border border-white/10 md:size-64" />
-              <div className="absolute size-36 rounded-full bg-brand/20 blur-xl" />
-              <div className="animate-float-slow grid size-32 place-items-center rounded-3xl bg-brand shadow-brand md:size-40">
-                <Drill className="size-20 text-white md:size-24" strokeWidth={1.4} />
-              </div>
+            <div className="relative my-8 grid min-h-56 place-items-center">
+              <div aria-hidden="true" className="absolute size-52 rounded-full border border-white/10 md:size-64" />
+              {featured.image ? (
+                <img src={featured.image} alt={featured.name} className="relative max-h-64 w-full object-contain" />
+              ) : (
+                <div className="relative text-center text-zinc-300">{featured.name}</div>
+              )}
             </div>
 
             <div className="relative flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-6">
               <div>
-                <p className="text-xs text-zinc-400">
-                  <span className="line-through">₺7.999</span>
-                </p>
-                <p className="text-3xl font-extrabold tracking-tight">₺6.499</p>
+                <p className="text-3xl font-extrabold tracking-tight">₺{formatPrice(featured.price)}</p>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-400">
-                  <Star className="size-3.5 fill-amber-400 text-amber-400" /> 4.8 · 214 değerlendirme
+                  <Star className="size-3.5 fill-amber-400 text-amber-400" /> {featured.rating.toFixed(1)} · {featured.reviews} değerlendirme
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="grid size-10 place-items-center rounded-lg bg-white/10 text-zinc-300"><Hammer className="size-5" /></span>
-                <span className="grid size-10 place-items-center rounded-lg bg-white/10 text-zinc-300"><Wrench className="size-5" /></span>
-                <ButtonLink href="#urunler" size="icon" aria-label="Sepete ekle" className="size-11 rounded-lg">
+                <ButtonLink href={featured.shopierUrl ?? "#urunler"} size="icon" aria-label="Shopier'da gör" className="size-11 rounded-lg">
                   <ShoppingCart className="size-5" />
                 </ButtonLink>
               </div>
@@ -92,7 +83,7 @@ export function Hero() {
             </span>
             <div>
               <p className="text-xs font-bold text-ink">Bugün kargo</p>
-              <p className="text-[11px] text-muted">17:00'ye kadar siparişler</p>
+              <p className="text-[11px] text-muted">Stokla sınırlı</p>
             </div>
           </div>
         </div>

@@ -1,13 +1,18 @@
-import { Drill, Hammer, PaintBucket, PlugZap, Ruler, Wrench, type LucideIcon } from "lucide-react";
+﻿import { Battery, CarFront, Drill, Grid2X2, Hammer, PaintBucket, PlugZap, Ruler, Scissors, Wrench, type LucideIcon } from "lucide-react";
 import { emitFilter, emitSearch } from "../../lib/store";
 import data from "../../content/products.json";
 
 const categoryConfig: { key: string; label: string; icon: LucideIcon; tone: string }[] = [
-  { key: "elektrikli", label: "Elektrikli Aletler", icon: Drill, tone: "bg-brand/10 text-brand" },
-  { key: "el", label: "El Aletleri", icon: Hammer, tone: "bg-info/10 text-info" },
-  { key: "baglanti", label: "Bağlantı & Sabitleme", icon: Wrench, tone: "bg-success/10 text-success" },
-  { key: "boya", label: "Boya & Kimyasal", icon: PaintBucket, tone: "bg-warning/10 text-warning" },
-  { key: "temizlik", label: "Temizlik & Bakım", icon: PlugZap, tone: "bg-zinc-500/10 text-body" },
+  { key: "elektrikli", label: "Elektrikli El Aletleri", icon: Drill, tone: "bg-brand/10 text-brand" },
+  { key: "akulu", label: "Akülü El Aletleri", icon: Battery, tone: "bg-emerald-500/10 text-emerald-600" },
+  { key: "el-aletleri", label: "El Aletleri", icon: Hammer, tone: "bg-info/10 text-info" },
+  { key: "tornavida", label: "Tornavida Çeşitleri", icon: Wrench, tone: "bg-cyan-500/10 text-cyan-600" },
+  { key: "boyaci", label: "Boyacı El Aletleri", icon: PaintBucket, tone: "bg-warning/10 text-warning" },
+  { key: "alci-siva", label: "Alçı ve Sıvacı El Aletleri", icon: Ruler, tone: "bg-amber-500/10 text-amber-600" },
+  { key: "yapi-kimyasal", label: "Yapı Kimyasalları", icon: PlugZap, tone: "bg-violet-500/10 text-violet-600" },
+  { key: "oto-bakim", label: "Oto Bakım ve Temizlik", icon: CarFront, tone: "bg-sky-500/10 text-sky-600" },
+  { key: "temizlik", label: "Temizlik Ekipmanları", icon: Scissors, tone: "bg-zinc-500/10 text-body" },
+  { key: "seramik-kesme", label: "Seramik Kesme Makineleri", icon: Grid2X2, tone: "bg-rose-500/10 text-rose-600" },
 ];
 
 export function Categories() {
@@ -40,7 +45,7 @@ export function Categories() {
         </button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {categories.map(({ key, label, count, icon: Icon, tone }) => (
           <button
             key={key}

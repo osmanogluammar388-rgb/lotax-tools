@@ -70,8 +70,11 @@
       const FILE = 'src/content/products.json';
       const BRANCH = 'main';
       const CATEGORIES = {
-        elektrikli: 'Elektrikli Aletler', el: 'El Aletleri', baglanti: 'Bağlantı & Sabitleme',
-        boya: 'Boya & Kimyasal', temizlik: 'Temizlik & Bakım',
+        elektrikli: 'Elektrikli El Aletleri', akulu: 'Ak?l? El Aletleri',
+        'el-aletleri': 'El Aletleri', tornavida: 'Tornavida ?e?itleri',
+        boyaci: 'Boyac? El Aletleri', 'alci-siva': 'Al?? ve S?vac? El Aletleri',
+        'yapi-kimyasal': 'Yap? Kimyasallar?', 'oto-bakim': 'Oto Bak?m ve Temizlik',
+        temizlik: 'Temizlik Ekipmanlar?', 'seramik-kesme': 'Seramik Kesme Makineleri',
       };
       const $ = (id) => document.getElementById(id);
       let products = [];
@@ -186,7 +189,7 @@
             } else {
               list.push({
                 id: Math.max(0, ...list.map((p) => Number(p.id) || 0)) + 1,
-                brand: 'lotax', name: item.name, category: item.category || 'el',
+                brand: 'lotax', name: item.name, category: item.category || 'el-aletleri',
                 image: item.image || '', price: item.price, oldPrice: null,
                 rating: 4.5, reviews: 0, icon: 'drill', stock: 'in', warranty: false,
                 shopierUrl: item.shopierUrl, description: item.description || '',

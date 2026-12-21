@@ -2,7 +2,6 @@
 
 const STORE_URL = 'https://www.shopier.com/lotax';
 
-// MaÄŸaza sayfasÄ±ndaki Ã¼rÃ¼n kartlarÄ±ndan alanlarÄ± Ã§Ä±karÄ±r.
 function parseStore(html) {
   const products = [];
   const seen = new Set();
@@ -28,7 +27,7 @@ function parseStore(html) {
 
 function parseCategories(html) {
   const match = html.match(/const\s+\$categories\s*=\s*(\{[\s\S]{0,4000}?\});/i);
-  if (!match) return {};
+  if (!match) return [];
   try {
     const parsed = JSON.parse(match[1]);
     return Object.values(parsed).map(decodeHtml);
@@ -37,15 +36,19 @@ function parseCategories(html) {
   }
 }
 
-// ÃœrÃ¼n adÄ±na gÃ¶re kategori tahmini (panelde deÄŸiÅŸtirilebilir).
 export function guessCategory(name) {
-  const value = String(name).toLocaleLowerCase('tr-TR');
-  if (/vantuz|matkap|darbeli|kirdÃ¶|tornavida seti|akÃ¼lÃ¼|testere|zÄ±mpara|polisaj|kesici|frez|delme|pala|hilti/i.test(value)) return 'elektrikli';
-  if (/tornavida|anahtar|Ã§ekiÃ§|karga|pense|kerpeten|lutye|metro|kÃ¼rek|mallet|tokmak|bÄ±Ã§ak|maket/i.test(value)) return 'el';
-  if (/kablo|fiÅŸ|priz|soket|baÄŸlantÄ±|vida|dÃ¼bel|braket|klips|kelepÃ§e|contro|klemens/i.test(value)) return 'baglanti';
-  if (/boya|vernik|astar|tiner|silikon|sprey|yaÄŸ|temizleyici|kimyasal|macun|alÃ§Ä±/i.test(value)) return 'boya';
-  if (/temizlik|sÃ¼pÃ¼rge|fÄ±rÃ§a|bez|sÃ¼nger|paspas|kova|toz|hava|vakum|tozalma/i.test(value)) return 'temizlik';
-  return 'el';
+  const v = String(name).toLocaleLowerCase('tr-TR');
+  if (/seramik kesme|fayans kesme|mermer kesme|elmas.*panç|elmas.*panc|panç|panc/.test(v)) return 'seramik-kesme';
+  if (/akülü|akulu|vantuz|şarjlı|sarjli/.test(v)) return 'akulu';
+  if (/tornavida/.test(v)) return 'tornavida';
+  if (/karıştırıcı|karistirici|boya|astar|vernik|tiner|fırça|firca|rulo|mala|spatula|badana/.test(v)) return 'boyaci';
+  if (/alçı|alci|sıva|siva/.test(v)) return 'alci-siva';
+  if (/silikon|tutkal|köpük|kopuk|poliüretan|kimyasal|çimento|cimento|harç|harc/.test(v)) return 'yapi-kimyasal';
+  if (/pas sökücü|pas sokucu|yağlayıcı|yaglayici|sıvı gres|sivi gres|koruyucu|wd-?40|çok amaçlı|cok amacli|kontak sprey|fren/.test(v)) return 'oto-bakim';
+  if (/süpürge|supurge|temizlik|paspas|kova|bez|deterjan/.test(v)) return 'temizlik';
+  if (/matkap|taşlama|taslama|zımpara|zimbra|daire testere|dekupaj|kırıcı|kirici|delici|kaynak|lazer/.test(v)) return 'elektrikli';
+  if (/gönye|gonye|metre|terazi|açı ölçer|kumpas|cetvel/.test(v)) return 'el-aletleri';
+  return 'el-aletleri';
 }
 
 async function fetchDescription(product) {
@@ -62,7 +65,7 @@ async function fetchDescription(product) {
       if (text.length > 2) return { ...product, description: text };
     }
   } catch {
-    // ÃœrÃ¼n sayfasÄ± eriÅŸilemezse kart bilgileriyle devam et.
+    // Ürün sayfasına erişilemezse kart bilgileriyle devam et.
   }
   return product;
 }
@@ -76,13 +79,18 @@ export async function onRequest(context) {
     const { html } = await fetchShopierHtml(STORE_URL);
     let products = parseStore(html);
     if (!products.length) {
-      return jsonResponse({ error: 'Shopier maÄŸaza sayfasÄ±nda Ã¼rÃ¼n bulunamadÄ±.', products: [] }, 502);
+      return jsonResponse({ error: 'Shopier mağaza sayfasında ürün bulunamadı.', products: [] }, 502);
     }
 
-    products = products.map((product) => ({ ...product, category: guessCategory(product.name), brand: 'lotax', stock: 'in', icon: 'drill' }));
+    products = products.map((product) => ({
+      ...product,
+      category: guessCategory(product.name),
+      brand: 'Lotax',
+      stock: 'in',
+      icon: 'drill',
+    }));
 
     if (withDescriptions) {
-      // MaÄŸaza sayfasÄ±ndaki Ã¼rÃ¼nler iÃ§in aÃ§Ä±klamalarÄ± makul sayÄ±da paralel istekle al.
       const batchSize = 6;
       for (let i = 0; i < products.length; i += batchSize) {
         const batch = products.slice(i, i + batchSize);
@@ -98,6 +106,6 @@ export async function onRequest(context) {
       products,
     });
   } catch (error) {
-    return jsonResponse({ error: error instanceof Error ? error.message : 'Shopier Ã¼rÃ¼nleri Ã§ekilemedi.', products: [] }, 502);
+    return jsonResponse({ error: error instanceof Error ? error.message : 'Shopier verisi alınamadı.', products: [] }, 502);
   }
 }

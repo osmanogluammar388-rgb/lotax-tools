@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import { Check, ExternalLink, Heart, SearchX, ShoppingCart, Star, X } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
@@ -7,14 +7,31 @@ import { categoryLabels, formatPrice, productIcon, products, type CategoryKey, t
 import { emitFilter, emitSearch, FILTER_EVENT, SEARCH_EVENT } from "../../lib/store";
 import { cn } from "../../lib/utils";
 
-const tabs: (CategoryKey | "all")[] = ["all", "elektrikli", "el", "baglanti", "boya", "temizlik"];
+const tabs: (CategoryKey | "all")[] = [
+  "all",
+  "elektrikli",
+  "akulu",
+  "el-aletleri",
+  "tornavida",
+  "boyaci",
+  "alci-siva",
+  "yapi-kimyasal",
+  "oto-bakim",
+  "temizlik",
+  "seramik-kesme",
+];
 
 const iconTone: Record<CategoryKey, string> = {
   elektrikli: "bg-brand/10 text-brand",
-  el: "bg-info/10 text-info",
-  baglanti: "bg-success/10 text-success",
-  boya: "bg-warning/10 text-warning",
+  akulu: "bg-emerald-500/10 text-emerald-600",
+  "el-aletleri": "bg-info/10 text-info",
+  tornavida: "bg-cyan-500/10 text-cyan-600",
+  boyaci: "bg-warning/10 text-warning",
+  "alci-siva": "bg-amber-500/10 text-amber-600",
+  "yapi-kimyasal": "bg-violet-500/10 text-violet-600",
+  "oto-bakim": "bg-sky-500/10 text-sky-600",
   temizlik: "bg-zinc-500/10 text-body",
+  "seramik-kesme": "bg-rose-500/10 text-rose-600",
 };
 
 type Sort = "recommended" | "price-asc" | "price-desc" | "rating";
@@ -75,23 +92,23 @@ export function Catalog() {
       <div className="container-x">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-bold tracking-[0.18em] text-brand uppercase">Ürün kataloğu</p>
+            <p className="text-xs font-bold tracking-[0.18em] text-brand uppercase">ÃœrÃ¼n kataloÄŸu</p>
             <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
-              Güçlü ekipman, <span className="text-brand">doğru fiyat.</span>
+              GÃ¼Ã§lÃ¼ ekipman, <span className="text-brand">doÄŸru fiyat.</span>
             </h2>
-            <p className="mt-2 text-sm text-body">{visible.length} ürün listeleniyor.</p>
+            <p className="mt-2 text-sm text-body">{visible.length} Ã¼rÃ¼n listeleniyor.</p>
           </div>
           <label className="flex items-center gap-2 text-sm text-body">
-            <span className="shrink-0 font-medium">Sırala:</span>
+            <span className="shrink-0 font-medium">SÄ±rala:</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
               className="h-10 rounded-lg border border-line bg-canvas px-3 text-sm text-ink outline-none focus:border-brand"
             >
-              <option value="recommended">Önerilen</option>
+              <option value="recommended">Ã–nerilen</option>
               <option value="price-asc">Fiyat: artan</option>
               <option value="price-desc">Fiyat: azalan</option>
-              <option value="rating">Puana göre</option>
+              <option value="rating">Puana gÃ¶re</option>
             </select>
           </label>
         </div>
@@ -121,8 +138,8 @@ export function Catalog() {
         ) : (
           <div className="mt-12 flex flex-col items-center rounded-2xl border border-dashed border-line bg-canvas px-6 py-16 text-center">
             <SearchX className="size-10 text-muted" />
-            <p className="mt-4 font-semibold text-ink">Sonuç bulunamadı</p>
-            <p className="mt-1 text-sm text-body">Farklı bir arama terimi veya kategori deneyin.</p>
+            <p className="mt-4 font-semibold text-ink">SonuÃ§ bulunamadÄ±</p>
+            <p className="mt-1 text-sm text-body">FarklÄ± bir arama terimi veya kategori deneyin.</p>
             <Button variant="outline" className="mt-5" onClick={() => { setCategory("all"); setQuery(""); emitSearch(""); emitFilter("all"); }}>
               Filtreleri temizle
             </Button>
@@ -166,9 +183,9 @@ function ProductCard({ product, onAdd, onOpen }: { product: Product; onAdd: (pro
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } }}
       tabIndex={0}
       role="button"
-      aria-label={`${product.name} detayını aç`}
+      aria-label={`${product.name} detayÄ±nÄ± aÃ§`}
     >
-      <div className="relative grid h-56 place-items-center overflow-hidden bg-gradient-to-br from-canvas to-surface p-2">
+      <div className="relative grid h-64 place-items-center overflow-hidden bg-gradient-to-br from-canvas to-surface p-3 sm:h-72">
         <div aria-hidden="true" className="absolute inset-0 opacity-60 [background-image:radial-gradient(#e4e4e7_1px,transparent_1px)] [background-size:18px_18px]" />
         {product.badge && <Badge tone={product.badge.tone} className="absolute top-3 left-3 z-10 rounded px-2.5 py-1.5">{product.badge.label}</Badge>}
         <button
@@ -181,7 +198,7 @@ function ProductCard({ product, onAdd, onOpen }: { product: Product; onAdd: (pro
           <Heart className={cn("size-4", liked && "fill-sale text-sale")} />
         </button>
         {product.image ? (
-          <img src={product.image} alt={product.name} loading="lazy" className="relative h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+          <img src={product.image} alt={product.name} loading="lazy" className="relative h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-[1.03]" />
         ) : (
           <div className={cn("relative grid size-24 place-items-center rounded-2xl transition-transform group-hover:scale-105", iconTone[product.category])}>
             <Icon className="size-14" strokeWidth={1.3} />
@@ -200,13 +217,13 @@ function ProductCard({ product, onAdd, onOpen }: { product: Product; onAdd: (pro
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className={cn("inline-flex items-center gap-1.5 text-[11px] font-semibold", product.stock === "in" ? "text-success" : "text-warning")}>
             <span className="size-1.5 rounded-full bg-current" />
-            {product.stock === "in" ? "Stokta var" : "Son ürünler"}
+            {product.stock === "in" ? "Stokta var" : "Son Ã¼rÃ¼nler"}
           </span>
-          {product.warranty && <Badge tone="info" className="rounded px-1.5 py-0.5 font-medium">Resmî garanti</Badge>}
+          {product.warranty && <Badge tone="info" className="rounded px-1.5 py-0.5 font-medium">ResmÃ® garanti</Badge>}
         </div>
         <div className="mt-4 flex items-end gap-2 border-t border-line pt-4">
-          {product.oldPrice && <span className="text-xs text-muted line-through">₺{formatPrice(product.oldPrice)}</span>}
-          <span className="text-2xl font-extrabold tracking-tight text-ink">₺{formatPrice(product.price)}</span>
+          {product.oldPrice && <span className="text-xs text-muted line-through">â‚º{formatPrice(product.oldPrice)}</span>}
+          <span className="text-2xl font-extrabold tracking-tight text-ink">â‚º{formatPrice(product.price)}</span>
         </div>
         <Button className={cn("mt-4 w-full transition-all duration-300", justAdded && "scale-[1.02] bg-success shadow-none hover:bg-success")} onClick={handleAdd} disabled={justAdded}>
           {justAdded ? <Check className="size-4 animate-bounce" /> : <ShoppingCart className="size-4" />}
@@ -231,11 +248,11 @@ function ProductModal({ product, onClose, onAdd }: { product: Product; onClose: 
     fetch(`/api/product-description?url=${encodeURIComponent(product.shopierUrl)}`)
       .then(async (r) => {
         const data = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error((data as { error?: string }).error || "Açıklama alınamadı");
+        if (!r.ok) throw new Error((data as { error?: string }).error || "AÃ§Ä±klama alÄ±namadÄ±");
         return data as { description?: string };
       })
-      .then((data) => { if (!cancelled) setDesc(data.description || "Bu ürün için açıklama bulunamadı."); })
-      .catch((e) => { if (!cancelled) setDescError(e instanceof Error ? e.message : "Açıklama yüklenemedi."); })
+      .then((data) => { if (!cancelled) setDesc(data.description || "Bu Ã¼rÃ¼n iÃ§in aÃ§Ä±klama bulunamadÄ±."); })
+      .catch((e) => { if (!cancelled) setDescError(e instanceof Error ? e.message : "AÃ§Ä±klama yÃ¼klenemedi."); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [product.description, product.shopierUrl]);
@@ -260,24 +277,24 @@ function ProductModal({ product, onClose, onAdd }: { product: Product; onClose: 
             <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink">{product.name}</h2>
             <div className="mt-3 flex items-center gap-2">
               <div className="flex items-center gap-1 text-amber-400"><Star className="size-4 fill-current" /><span className="text-sm font-semibold text-ink">{product.rating.toFixed(1)}</span></div>
-              <span className="text-sm text-muted">({product.reviews} değerlendirme)</span>
+              <span className="text-sm text-muted">({product.reviews} deÄŸerlendirme)</span>
               <span className={cn("ml-auto inline-flex items-center gap-1.5 text-xs font-semibold", product.stock === "in" ? "text-success" : "text-warning")}>
-                <span className="size-1.5 rounded-full bg-current" />{product.stock === "in" ? "Stokta var" : "Son ürünler"}
+                <span className="size-1.5 rounded-full bg-current" />{product.stock === "in" ? "Stokta var" : "Son Ã¼rÃ¼nler"}
               </span>
             </div>
             <div className="mt-5 flex items-end gap-3">
-              {product.oldPrice && <span className="text-base text-muted line-through">₺{formatPrice(product.oldPrice)}</span>}
-              <span className="text-3xl font-extrabold tracking-tight text-ink">₺{formatPrice(product.price)}</span>
+              {product.oldPrice && <span className="text-base text-muted line-through">â‚º{formatPrice(product.oldPrice)}</span>}
+              <span className="text-3xl font-extrabold tracking-tight text-ink">â‚º{formatPrice(product.price)}</span>
             </div>
 
             <div className="mt-5 rounded-xl border border-line bg-surface/50 p-4">
-              <p className="text-xs font-bold tracking-wide text-ink uppercase">Ürün açıklaması</p>
+              <p className="text-xs font-bold tracking-wide text-ink uppercase">ÃœrÃ¼n aÃ§Ä±klamasÄ±</p>
               {loading ? (
-                <p className="mt-2 text-sm text-muted">Açıklama Shopier'dan yükleniyor...</p>
+                <p className="mt-2 text-sm text-muted">AÃ§Ä±klama Shopier'dan yÃ¼kleniyor...</p>
               ) : descError ? (
                 <p className="mt-2 text-sm text-sale">{descError}</p>
               ) : (
-                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-body">{desc || "Bu ürün için açıklama henüz eklenmemiş."}</p>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-body">{desc || "Bu Ã¼rÃ¼n iÃ§in aÃ§Ä±klama henÃ¼z eklenmemiÅŸ."}</p>
               )}
             </div>
 
@@ -287,7 +304,7 @@ function ProductModal({ product, onClose, onAdd }: { product: Product; onClose: 
               </Button>
               {product.shopierUrl && (
                 <a href={product.shopierUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-ink hover:border-brand hover:text-brand">
-                  Shopier'da gör <ExternalLink className="size-4" />
+                  Shopier'da gÃ¶r <ExternalLink className="size-4" />
                 </a>
               )}
             </div>
