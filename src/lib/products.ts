@@ -11,17 +11,7 @@ import {
 } from "lucide-react";
 import content from "../content/products.json";
 
-export type CategoryKey =
-  | "elektrikli"
-  | "akulu"
-  | "el-aletleri"
-  | "tornavida"
-  | "boyaci"
-  | "alci-siva"
-  | "yapi-kimyasal"
-  | "oto-bakim"
-  | "temizlik"
-  | "seramik-kesme";
+export type CategoryKey = string;
 
 export interface Product {
   id: number;
@@ -58,7 +48,7 @@ export function productIcon(name: string): LucideIcon {
 
 export const products: Product[] = content.products as Product[];
 
-export const categoryLabels: Record<CategoryKey | "all", string> = {
+export const categoryLabels: Record<string, string> = {
   all: "Tüm Ürünler",
   elektrikli: "Elektrikli El Aletleri",
   akulu: "Akülü El Aletleri",
@@ -70,7 +60,16 @@ export const categoryLabels: Record<CategoryKey | "all", string> = {
   "oto-bakim": "Oto Bakım ve Temizlik",
   temizlik: "Temizlik Ekipmanları",
   "seramik-kesme": "Seramik Kesme Makineleri",
+  "seramik-uygulama": "Seramik Uygulama Ekipmanları",
 };
+
+/** Sitede gerçekten ürünü olan kategoriler; Shopier'dan çekince otomatik güncellenir. */
+export const categoryList = [...new Set(products.map((product) => product.category))];
+
+export function categoryLabel(key: string): string {
+  if (categoryLabels[key]) return categoryLabels[key];
+  return key.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toLocaleUpperCase("tr-TR"));
+}
 
 export function formatPrice(value: number) {
   return new Intl.NumberFormat("tr-TR").format(value);
