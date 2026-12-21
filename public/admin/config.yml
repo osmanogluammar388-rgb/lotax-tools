@@ -46,7 +46,6 @@ collections:
                   - { label: "El Aletleri", value: "el" }
                   - { label: "Bağlantı & Sabitleme", value: "baglanti" }
                   - { label: "Boya & Kimyasal", value: "boya" }
-                  - { label: "Ölçüm & Seviye", value: "olcum" }
                   - { label: "Temizlik & Bakım", value: "temizlik" }
               - { label: "Ürün görseli", name: "image", widget: image, required: false }
               - { label: "Shopier ürün linki", name: "shopierUrl", widget: string, required: false }

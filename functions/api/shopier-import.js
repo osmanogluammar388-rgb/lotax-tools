@@ -1,8 +1,8 @@
-import { decodeHtml, fetchShopierHtml, jsonResponse } from './_proxy-shopier.js';
+﻿import { decodeHtml, fetchShopierHtml, jsonResponse } from './_proxy-shopier.js';
 
 const STORE_URL = 'https://www.shopier.com/lotax';
 
-// Mağaza sayfasındaki ürün kartlarından alanları çıkarır.
+// MaÄŸaza sayfasÄ±ndaki Ã¼rÃ¼n kartlarÄ±ndan alanlarÄ± Ã§Ä±karÄ±r.
 function parseStore(html) {
   const products = [];
   const seen = new Set();
@@ -37,15 +37,14 @@ function parseCategories(html) {
   }
 }
 
-// Ürün adına göre kategori tahmini (panelde değiştirilebilir).
+// ÃœrÃ¼n adÄ±na gÃ¶re kategori tahmini (panelde deÄŸiÅŸtirilebilir).
 export function guessCategory(name) {
   const value = String(name).toLocaleLowerCase('tr-TR');
-  if (/vantuz|matkap|darbeli|kirdö|tornavida seti|akülü|testere|zımpara|polisaj|kesici|frez|delme|pala|hilti/i.test(value)) return 'elektrikli';
-  if (/tornavida|anahtar|çekiç|karga|pense|kerpeten|lutye|metro|kürek|mallet|tokmak|bıçak|maket/i.test(value)) return 'el';
-  if (/kablo|fiş|priz|soket|bağlantı|vida|dübel|braket|klips|kelepçe|contro|klemens/i.test(value)) return 'baglanti';
-  if (/boya|vernik|astar|tiner|silikon|sprey|yağ|temizleyici|kimyasal|macun|alçı/i.test(value)) return 'boya';
-  if (/ölçer|seviye|lazer|metre|kumpas|angle| açı|pusula|termometre|nimetsu|nişan/i.test(value)) return 'olcum';
-  if (/temizlik|süpürge|fırça|bez|sünger|paspas|kova|toz|hava|vakum|tozalma/i.test(value)) return 'temizlik';
+  if (/vantuz|matkap|darbeli|kirdÃ¶|tornavida seti|akÃ¼lÃ¼|testere|zÄ±mpara|polisaj|kesici|frez|delme|pala|hilti/i.test(value)) return 'elektrikli';
+  if (/tornavida|anahtar|Ã§ekiÃ§|karga|pense|kerpeten|lutye|metro|kÃ¼rek|mallet|tokmak|bÄ±Ã§ak|maket/i.test(value)) return 'el';
+  if (/kablo|fiÅŸ|priz|soket|baÄŸlantÄ±|vida|dÃ¼bel|braket|klips|kelepÃ§e|contro|klemens/i.test(value)) return 'baglanti';
+  if (/boya|vernik|astar|tiner|silikon|sprey|yaÄŸ|temizleyici|kimyasal|macun|alÃ§Ä±/i.test(value)) return 'boya';
+  if (/temizlik|sÃ¼pÃ¼rge|fÄ±rÃ§a|bez|sÃ¼nger|paspas|kova|toz|hava|vakum|tozalma/i.test(value)) return 'temizlik';
   return 'el';
 }
 
@@ -63,7 +62,7 @@ async function fetchDescription(product) {
       if (text.length > 2) return { ...product, description: text };
     }
   } catch {
-    // Ürün sayfası erişilemezse kart bilgileriyle devam et.
+    // ÃœrÃ¼n sayfasÄ± eriÅŸilemezse kart bilgileriyle devam et.
   }
   return product;
 }
@@ -77,13 +76,13 @@ export async function onRequest(context) {
     const { html } = await fetchShopierHtml(STORE_URL);
     let products = parseStore(html);
     if (!products.length) {
-      return jsonResponse({ error: 'Shopier mağaza sayfasında ürün bulunamadı.', products: [] }, 502);
+      return jsonResponse({ error: 'Shopier maÄŸaza sayfasÄ±nda Ã¼rÃ¼n bulunamadÄ±.', products: [] }, 502);
     }
 
     products = products.map((product) => ({ ...product, category: guessCategory(product.name), brand: 'lotax', stock: 'in', icon: 'drill' }));
 
     if (withDescriptions) {
-      // Mağaza sayfasındaki ürünler için açıklamaları makul sayıda paralel istekle al.
+      // MaÄŸaza sayfasÄ±ndaki Ã¼rÃ¼nler iÃ§in aÃ§Ä±klamalarÄ± makul sayÄ±da paralel istekle al.
       const batchSize = 6;
       for (let i = 0; i < products.length; i += batchSize) {
         const batch = products.slice(i, i + batchSize);
@@ -99,6 +98,6 @@ export async function onRequest(context) {
       products,
     });
   } catch (error) {
-    return jsonResponse({ error: error instanceof Error ? error.message : 'Shopier ürünleri çekilemedi.', products: [] }, 502);
+    return jsonResponse({ error: error instanceof Error ? error.message : 'Shopier Ã¼rÃ¼nleri Ã§ekilemedi.', products: [] }, 502);
   }
 }

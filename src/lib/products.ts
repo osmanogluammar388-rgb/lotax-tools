@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import content from "../content/products.json";
 
-export type CategoryKey = "elektrikli" | "el" | "baglanti" | "boya" | "olcum" | "temizlik";
+export type CategoryKey = "elektrikli" | "el" | "baglanti" | "boya" | "temizlik";
 
 export interface Product {
   id: number;
@@ -55,7 +55,6 @@ export const categoryLabels: Record<CategoryKey | "all", string> = {
   el: "El Aletleri",
   baglanti: "Bağlantı & Sabitleme",
   boya: "Boya & Kimyasal",
-  olcum: "Ölçüm & Seviye",
   temizlik: "Temizlik & Bakım",
 };
 

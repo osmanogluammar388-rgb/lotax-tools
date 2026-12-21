@@ -4,7 +4,7 @@ import { ButtonLink } from "../ui/button";
 
 export function Hero() {
   return (
-    <section id="ust" className="relative overflow-hidden border-b border-line bg-gradient-to-b from-peach via-white to-white">
+    <section id="ust" className="relative overflow-hidden border-b border-line bg-gradient-to-b from-peach via-canvas to-canvas">
       <div aria-hidden="true" className="absolute -top-40 -right-32 size-[520px] rounded-full bg-brand/10 blur-3xl" />
       <div aria-hidden="true" className="absolute bottom-0 left-1/4 h-32 w-[600px] rounded-full bg-surface blur-3xl" />
 

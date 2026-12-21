@@ -10,7 +10,8 @@ const nav = [
   { label: "Elektrikli Aletler", cat: "elektrikli" },
   { label: "El Aletleri", cat: "el" },
   { label: "Bağlantı & Sabitleme", cat: "baglanti" },
-  { label: "Boya", cat: "boya" },
+  { label: "Boya & Kimyasal", cat: "boya" },
+  { label: "Temizlik & Bakım", cat: "temizlik" },
   { label: "Kampanyalar", href: "#kampanyalar" },
 ];
 

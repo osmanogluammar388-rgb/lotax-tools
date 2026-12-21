@@ -7,14 +7,13 @@ import { categoryLabels, formatPrice, productIcon, products, type CategoryKey, t
 import { emitFilter, emitSearch, FILTER_EVENT, SEARCH_EVENT } from "../../lib/store";
 import { cn } from "../../lib/utils";
 
-const tabs: (CategoryKey | "all")[] = ["all", "elektrikli", "el", "baglanti", "boya", "olcum", "temizlik"];
+const tabs: (CategoryKey | "all")[] = ["all", "elektrikli", "el", "baglanti", "boya", "temizlik"];
 
 const iconTone: Record<CategoryKey, string> = {
   elektrikli: "bg-brand/10 text-brand",
   el: "bg-info/10 text-info",
   baglanti: "bg-success/10 text-success",
   boya: "bg-warning/10 text-warning",
-  olcum: "bg-sale/10 text-sale",
   temizlik: "bg-zinc-500/10 text-body",
 };
 
